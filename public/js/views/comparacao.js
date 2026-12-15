@@ -1120,7 +1120,7 @@ function secaoPrecoEntrada(dados, insumos, usadas, congelado, perm) {
             <div style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
               ${noFoco ? '<b style="color:var(--gold-d);">●</b> ' : ''}${esc(i.nome)}</div>
             <div class="texto-mini">${esc(cls.curto)}
-              ${importado ? ` · valor aduaneiro ${brl(E.valorAduaneiro(i, dados.cambio))}` : (padrao ? ` · padrão ${brl(padrao)}` : '')}</div>
+              ${importado ? ` · valor aduaneiro ${brl(E.valorAduaneiro(i, dados.cambio).total)}` : (padrao ? ` · padrão ${brl(padrao)}` : '')}</div>
           </div>
           <input class="inp-num" style="width:86px;" type="number" step="0.0001" min="0" value="${num(valor, 4).replace(/\./g, '').replace(',', '.')}"
             data-tipo="insumo" data-ref="${esc(i.id)}" data-campo="${campo}" data-numerico="1" ${liberado ? '' : 'disabled'}
