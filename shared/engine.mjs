@@ -1857,10 +1857,12 @@ export function responderAnalise(ctx, pedido = {}) {
   // Resolução da intenção: identificador explícito ou palavras-chave da pergunta
   let analise = pedido.analise && catalogo.find((a) => a.id === pedido.analise);
   if (!analise && pergunta) {
-    const p = pergunta.toLowerCase();
+    // sem acentos dos dois lados: «câmbio» casa com «cambi», «preço» com «preç»
+    const semAcento = (t) => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const p = semAcento(pergunta);
     let melhor = null, melhorPontos = 0;
     for (const a of catalogo) {
-      const pontos = a.palavras.reduce((acc, w) => acc + (p.includes(w) ? 1 : 0), 0);
+      const pontos = a.palavras.reduce((acc, w) => acc + (p.includes(semAcento(w)) ? 1 : 0), 0);
       if (pontos > melhorPontos) { melhor = a; melhorPontos = pontos; }
     }
     analise = melhor;

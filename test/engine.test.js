@@ -628,6 +628,9 @@ test('RF-080 · RF-082 — resposta cita produtos e valores do contexto e traz a
   }
   const livre = E.responderAnalise(ctx, { pergunta: 'qual o efeito do dólar no resultado?' });
   assert.strictEqual(livre.analise, 'cambial', 'pergunta livre é roteada por palavras-chave');
+  // acentos não atrapalham o roteamento: «câmbio» e «preço»
+  assert.strictEqual(E.responderAnalise(ctx, { pergunta: 'Qual o efeito do câmbio na Água Mineral?' }).analise, 'cambial');
+  assert.strictEqual(E.responderAnalise(ctx, { pergunta: 'E se o preco de saida subir?' }).analise, 'precoMix');
   assert.ok(livre.blocos.some((b) => b.tipo === 'texto' && /Pergunta analisada/.test(b.texto)));
 });
 
