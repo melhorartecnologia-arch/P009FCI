@@ -8,3 +8,7 @@ pgdata/
 
 # ambiente e voz baixados pelo gerador do guia em áudio
 .audio-build/
+
+# quadros e áudio intermediários do gerador do vídeo
+.video-build/
+scripts/video/__pycache__/
