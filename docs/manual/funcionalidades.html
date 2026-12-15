@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Manual de Funcionalidades · Simulador FCI</title>
+<style>
+  :root{--gold:#B38335;--gold-d:#8f6825;--gold-soft:#f4ecdd;--ink:#272525;--ink-2:#5c5854;--ink-3:#8b8681;
+        --line:#e4ded2;--line-2:#efeae0;--panel-2:#faf8f3;--ok:#2f6b46;--ok-bg:#e9f1eb;
+        --warn:#8a5e12;--warn-bg:#f6ecd6;--err:#a03d2c;--err-bg:#f5e5e0;}
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{font-family:system-ui,'DejaVu Sans',Arial,sans-serif;color:var(--ink);font-size:9.6pt;line-height:1.48;}
+  .mono{font-family:'DejaVu Sans Mono',Consolas,monospace;}
+  h1{font-size:21pt;margin:0 0 3mm;letter-spacing:-.4px;}
+  h2{font-size:13.5pt;margin:0 0 3mm;color:var(--gold-d);border-bottom:2px solid var(--gold);padding-bottom:1.5mm;page-break-after:avoid;}
+  h3{font-size:11pt;margin:6mm 0 2mm;page-break-after:avoid;}
+  p{margin:0 0 2.2mm;}
+  ul{margin:0 0 2.5mm;padding-left:5mm;}
+  li{margin-bottom:1mm;}
+  table{border-collapse:collapse;width:100%;font-size:8.6pt;margin:2mm 0 4mm;}
+  th{background:var(--gold);color:#fff;text-align:left;padding:1.8mm 2.4mm;font-size:8pt;font-weight:600;letter-spacing:.3px;}
+  td{border-bottom:1px solid var(--line);padding:1.5mm 2.4mm;vertical-align:top;}
+  tr:nth-child(even) td{background:#fdfbf7;}
+  code{font-family:'DejaVu Sans Mono',monospace;background:var(--panel-2);border:1px solid var(--line);
+       border-radius:1.2mm;padding:.2mm 1.1mm;font-size:8.4pt;}
+  .quebra{page-break-before:always;}
+  .capa{border-bottom:3px solid var(--gold);padding-bottom:5mm;margin-bottom:6mm;display:flex;align-items:center;gap:6mm;}
+  .cubo{width:18mm;height:18mm;border-radius:3.5mm;background:linear-gradient(145deg,#c9964a,#B38335);
+        color:#272525;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14pt;flex-shrink:0;}
+  .selo{font-size:8pt;letter-spacing:1.6px;color:var(--gold-d);font-weight:700;}
+
+  /* --- ficha de funcionalidade --- */
+  .area{margin:0 0 3mm;page-break-after:avoid;}
+  .area .intro{font-size:9.2pt;color:var(--ink-2);margin:0 0 3.5mm;}
+  .func{border:1px solid var(--line);border-radius:2.2mm;margin:0 0 3mm;page-break-inside:avoid;overflow:hidden;}
+  .func>header{background:var(--ink);color:#f3efe8;padding:1.9mm 3mm;display:flex;align-items:baseline;gap:2.5mm;}
+  .func>header .n{color:var(--gold);font-weight:800;font-family:'DejaVu Sans Mono',monospace;font-size:9.6pt;flex-shrink:0;}
+  .func>header .t{font-weight:700;font-size:10pt;flex:1;}
+  .func>header .rf{font-size:7.4pt;color:#c7c1b8;font-family:'DejaVu Sans Mono',monospace;flex-shrink:0;}
+  .func .meta{display:flex;gap:4mm;padding:1.8mm 3mm;background:var(--panel-2);border-bottom:1px solid var(--line-2);
+              font-size:8.3pt;flex-wrap:wrap;}
+  .func .meta b{color:var(--ink-3);font-weight:700;letter-spacing:.2px;font-size:7.4pt;text-transform:uppercase;}
+  .func .corpo{padding:2.6mm 3mm;}
+  .func .corpo>:last-child{margin-bottom:0;}
+  .regra{background:var(--gold-soft);border-left:2.5mm solid var(--gold);padding:1.8mm 2.5mm;font-size:8.6pt;
+         margin:2mm 0 0;border-radius:0 1.2mm 1.2mm 0;}
+  .regra b{color:var(--gold-d);}
+  .nota{background:var(--panel-2);border-left:3px solid var(--gold);padding:2.2mm 3mm;font-size:8.8pt;margin:2.5mm 0;border-radius:0 1.5mm 1.5mm 0;}
+  .atencao{background:var(--warn-bg);border:1px solid #e3cfa4;color:var(--warn);padding:2.2mm 3mm;font-size:8.8pt;margin:2.5mm 0;border-radius:1.5mm;}
+  .importante{background:var(--err-bg);border:1px solid #e0a898;color:var(--err);padding:2.2mm 3mm;font-size:8.8pt;margin:2.5mm 0;border-radius:1.5mm;}
+  .sumario{column-count:2;column-gap:7mm;font-size:8.8pt;}
+  .sumario div{break-inside:avoid;margin-bottom:.8mm;}
+  .sumario .n1{font-weight:700;margin-top:2.2mm;color:var(--gold-d);}
+  .campos td:first-child{width:38mm;font-weight:600;background:var(--panel-2);}
+</style>
+</head>
+<body>
+
+<div class="capa">
+  <div class="cubo">CCI</div>
+  <div>
+    <div class="selo">CERVEJARIA CIDADE IMPERIAL · FRUTAL-MG</div>
+    <h1>Manual de Funcionalidades</h1>
+    <div style="color:var(--ink-2);font-size:11pt;">Simulador FCI · referência de cada recurso do sistema</div>
+  </div>
+</div>
+
+<table class="campos">
+  <tr><td>Documento</td><td>Referência funcional — o que cada recurso do Simulador FCI faz, onde fica, quem usa e qual regra o governa</td></tr>
+  <tr><td>Produto</td><td>Simulador FCI versão 1.0 — 100 funcionalidades (RF-001 a RF-100)</td></tr>
+  <tr><td>Público</td><td>Custos · Controladoria · Fiscal/Tributário · Pricing · Compras · Industrial/PCP · SGI/CGI · Negócio · TI</td></tr>
+  <tr><td>Documento irmão</td><td><b>Manual do Usuário</b> — ensina o passo a passo de uso, tela por tela. Este aqui é consulta: cada funcionalidade isolada, para localizar rápido</td></tr>
+  <tr><td>Classificação</td><td>USO INTERNO</td></tr>
+</table>
+
+<div class="importante">
+  <b>Leia antes de usar.</b> O Simulador FCI é um ambiente de <b>simulação gerencial, sem validade
+  fiscal</b>. Ele não substitui a Ficha de Conteúdo de Importação oficial, não gera transmissão a
+  órgão fiscal, não constitui apuração tributária e não altera nenhum cadastro do Protheus. Os
+  resultados apoiam decisões de custo, preço e suprimentos e estão sujeitos à validação do time
+  tributário (RN-12).
+</div>
+
+<h2>Como ler cada ficha</h2>
+<p>Cada funcionalidade ocupa uma ficha. O cabeçalho traz o número, o nome e o código do requisito.
+A faixa logo abaixo responde duas perguntas de localização:</p>
+<table class="campos">
+  <tr><td>ONDE</td><td>O caminho na interface até o recurso.</td></tr>
+  <tr><td>QUEM</td><td>As áreas cuja permissão habilita a ação. <b>A consulta é sempre liberada a todos</b> — o perfil restringe apenas alterar e decidir. Onde um botão aparece desabilitado, o sistema declara no próprio botão qual capacidade falta e a quais áreas ela pertence.</td></tr>
+</table>
+<p>O corpo explica o que o recurso faz e como se comporta. Quando há regra de negócio por trás,
+ela aparece destacada ao final da ficha.</p>
+
+<h2 class="quebra">Mapa das funcionalidades</h2>
+<div class="sumario">
+  <div class="n1">1 · Cenários e governança</div>
+  <div>1.1 Criar cenário · 1.2 Carga automática da estrutura · 1.3 Duplicar como nova versão · 1.4 Painel de cenários · 1.5 Congelar premissas · 1.6 Histórico e versões · 1.7 Isolamento do cenário · 1.8 Consolidar para decisão · 1.9 Encaminhamento às áreas</div>
+  <div class="n1">2 · Estrutura do produto</div>
+  <div>2.1 Cascata MP→PI→PA · 2.2 Quantidade da receita · 2.3 Custo industrial · 2.4 Métricas por componente · 2.5 Especificação técnica do SKU</div>
+  <div class="n1">3 · Substituição de componentes</div>
+  <div>3.1 Assistente de substituição · 3.2 Troca integral · 3.3 Troca parcial · 3.4 Cálculo das quantidades · 3.5 Transparência das alternativas · 3.6 Tipos de troca · 3.7 Troca de intermediário · 3.8 Prévia do efeito · 3.9 Normalizar proporções · 3.10 Reverter</div>
+  <div class="n1">4 · Validadores da estrutura</div>
+  <div>4.1 Bloqueio por inconsistência · 4.2 Componentes obrigatórios · 4.3 Quantidade por grupo · 4.4 Soma das proporções · 4.5 Distribuição vs receita · 4.6 Integridade técnica · 4.7 Confronto imediato · 4.8 Diagnóstico consolidado · 4.9 Coerência fiscal</div>
+  <div class="n1">5 · Modo avançado e perfis</div>
+  <div>5.1 Modo avançado · 5.2 Controle por perfil · 5.3 Submeter à validação · 5.4 Decidir a validação · 5.5 Consolidação condicionada · 5.6 Matriz de permissões</div>
+  <div class="n1">6 · Alterações em massa</div>
+  <div>6.1 Substituição em lote · 6.2 Proporção do lote · 6.3 Seleção de estruturas · 6.4 Prévia do lote · 6.5 Alteração pontual preservada · 6.6 Operação sem efeito</div>
+  <div class="n1">7 · Origem e conteúdo de importação</div>
+  <div>7.1 Classificação do item · 7.2 Origem do cadastro · 7.3 Percentual e faixa · 7.4 Bloqueio em item nacional · 7.5 CST sugerido · 7.6 Origem separada do percentual</div>
+  <div class="n1">8 · Simulação cambial</div>
+  <div>8.1 Moedas parametrizáveis · 8.2 Insumos vinculados · 8.3 Recálculo em lote · 8.4 Alternativa cadastral</div>
+  <div class="n1">9 · Cálculo do CI%</div>
+  <div>9.1 Fórmula e versão · 9.2 Cascata e fatores · 9.3 Custo FCI · 9.4 Valor aduaneiro · 9.5 Base do denominador · 9.6 Enquadramento e alíquota · 9.7 Impacto no ICMS-ST · 9.8 Recálculo imediato · 9.9 CI% sempre visível · 9.10 Maiores contribuições</div>
+  <div class="n1">10 · Volumes, preços e destinos</div>
+  <div>10.1 Volumes por UF · 10.2 Carga do Sistema de Preços · 10.3 Ajuste no cenário · 10.4 Média ponderada nacional · 10.5 Peso de cada UF · 10.6 Sensibilidade por UF · 10.7 Escopo do resultado</div>
+  <div class="n1">11 · Comparação de cenários</div>
+  <div>11.1 Seleção de cenários · 11.2 Matriz de CI% · 11.3 Drill-down · 11.4 Grau de impacto · 11.5 Sensibilidade entre cenários · 11.6 Edição sem sair da tela · 11.7 Recálculo ao vivo · 11.8 Análise assistida · 11.9 Análises prontas · 11.10 Ressalva de uso</div>
+  <div class="n1">12 · Alertas e relatório</div>
+  <div>12.1 Mudança de faixa · 12.2 Reemissão da FCI · 12.3 Risco fiscal · 12.4 Área responsável · 12.5 Relatório executivo · 12.6 Direcionamentos por área · 12.7 Exportação em PDF</div>
+  <div class="n1">13 · Dados mestres e integrações</div>
+  <div>13.1 Configuração da fonte · 13.2 Mapeamento · 13.3 Teste de conexão · 13.4 Sincronização · 13.5 Status da integração · 13.6 Falha sem parada · 13.7 Parâmetros do motor · 13.8 Alíquotas · 13.9 Faixas e fatores · 13.10 Gatilho de reemissão · 13.11 Restrição de administração</div>
+  <div class="n1">Apêndices</div>
+  <div>A · As 12 regras de negócio · B · Matriz de permissões · C · Glossário</div>
+</div>
+
+<!-- ===================== 1 · CENÁRIOS E GOVERNANÇA ===================== -->
+<div class="quebra"></div>
+<div class="area">
+  <h2>1 · Cenários e governança</h2>
+  <div class="intro">O cenário é a unidade de trabalho do simulador: um retrato isolado da estrutura
+  de produtos e das premissas, sobre o qual se simula livremente sem tocar em nada oficial. Esta
+  seção cobre o ciclo de vida completo — criar, carregar, versionar, congelar, consolidar e
+  encaminhar.</div>
+</div>
+
+<div class="func">
+  <header><span class="n">1.1</span><span class="t">Criar cenário</span><span class="rf">RF-001</span></header>
+  <div class="meta"><span><b>Onde</b> Cenários ▸ ＋ Novo cenário</span><span><b>Quem</b> Custos · Controladoria · TI</span></div>
+  <div class="corpo">
+    <p>Abre um novo ambiente de simulação. Informe o <b>nome</b>, o <b>tipo</b> (orçamento anual ou
+    revisão mensal/<i>what-if</i>) e o <b>ciclo</b>. O sistema atribui automaticamente:</p>
+    <ul>
+      <li><b>Identificador único</b> no formato <code>CEN-000</code>, sequencial e não reaproveitado;</li>
+      <li><b>Versão 1</b> e situação <b>Rascunho</b>;</li>
+      <li><b>Autor e data</b>, a partir do usuário autenticado.</li>
+    </ul>
+    <p>A estrutura de produtos e insumos é carregada na mesma operação, sem digitação manual.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">1.2</span><span class="t">Carga automática da estrutura</span><span class="rf">RF-002</span></header>
+  <div class="meta"><span><b>Onde</b> automática na criação · Cenários ▸ ⟳ para recarregar</span><span><b>Quem</b> recarga: quem tem «salvar alterações»</span></div>
+  <div class="corpo">
+    <p>A estrutura vem das cinco fontes integradas — ERP Protheus, Portal de Custos, Sistema de
+    Preços, Câmbio/Financeiro e Compras/Contratos. O cenário recebe produtos acabados,
+    intermediários, insumos, fornecedores, custos de entrada, cotações e saídas por UF.</p>
+    <p>A <b>recarga</b> relê as fontes <b>preservando as premissas já informadas</b> no cenário:
+    câmbio, preços, volumes, origem e substituições que você ajustou permanecem. Itens que deixaram
+    de existir na origem são apontados no diagnóstico da estrutura para tratamento.</p>
+    <div class="regra"><b>Leitura unidirecional.</b> Os conectores executam somente leitura: nenhuma
+    operação do simulador grava nos sistemas de origem (RNF-06).</div>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">1.3</span><span class="t">Duplicar como nova versão</span><span class="rf">RF-003</span></header>
+  <div class="meta"><span><b>Onde</b> Cenários ▸ botão de duplicar, no cartão</span><span><b>Quem</b> Custos · Controladoria · TI</span></div>
+  <div class="corpo">
+    <p>Cria uma cópia integral com <b>versão incrementada</b> e vínculo ao cenário de origem. É o
+    caminho para seguir simulando depois de congelar, e para montar variações de uma mesma hipótese
+    sem perder a anterior.</p>
+    <p>O cenário de origem permanece intacto. A linhagem fica registrada: o cartão da nova versão
+    mostra de qual cenário ela derivou, e o painel de histórico lista todas as versões da família.</p>
+    <p>Ao duplicar um cenário congelado, o motivo é registrado na trilha de auditoria.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">1.4</span><span class="t">Painel de cenários</span><span class="rf">RF-004</span></header>
+  <div class="meta"><span><b>Onde</b> Cenários</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>Tela inicial. Cada cenário aparece como cartão com os indicadores <b>recalculados no momento
+    da abertura</b> — nunca um número guardado que possa estar velho:</p>
+    <ul>
+      <li><b>CI% médio ponderado</b> dos produtos acabados;</li>
+      <li><b>Quantidade de produtos e de insumos</b>;</li>
+      <li><b>Produtos acima de 40%</b>, que é a faixa de alíquota de 4%;</li>
+      <li><b>Distribuição por faixa</b>, na barra colorida;</li>
+      <li>Selos de <b>alertas</b>, <b>erros de validação</b>, <b>modo avançado</b> e <b>base de cálculo</b> quando aplicáveis.</li>
+    </ul>
+    <p>O topo traz os totais do conjunto. Há filtro e busca sobre a lista, e o botão <b>⟳ Atualizar</b>
+    recalcula tudo.</p>
+    <div class="atencao">Para manter a abertura rápida, o painel exibe os cenários mais recentes e
+    informa quantos existem no histórico. Os demais continuam acessíveis pela busca e pelo link direto.</div>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">1.5</span><span class="t">Congelar premissas</span><span class="rf">RF-005</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Governança</span><span><b>Quem</b> Controladoria</span></div>
+  <div class="corpo">
+    <p>Trava o cenário inteiro para rastreabilidade. Depois de congelado, nenhum campo aceita
+    alteração: premissas, estrutura, câmbio, volumes e classificação ficam fixos.</p>
+    <p>É o marco que torna o número auditável — o que foi decidido sobre aquele cenário não muda
+    depois. Para continuar simulando, <b>duplique</b> e trabalhe na nova versão.</p>
+    <div class="regra"><b>RN-10.</b> Cenário congelado ou consolidado recusa qualquer edição. A
+    tentativa devolve mensagem explicando que é necessário criar uma nova versão.</div>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">1.6</span><span class="t">Histórico, versões e trilha de auditoria</span><span class="rf">RF-006</span></header>
+  <div class="meta"><span><b>Onde</b> Cenários ▸ botão de histórico, no cartão · Simulação ▸ Governança (linha do tempo)</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>Todo evento relevante do cenário é registrado com <b>autor, área, data e o que mudou</b>:
+    criação, carga, edição de premissa, substituição, alteração em massa, mudança de câmbio, troca
+    da base, alternância de modo, submissão e decisão de validação, congelamento, consolidação,
+    direcionamento e emissão de relatório.</p>
+    <p>O painel de histórico reúne três blocos: a <b>situação atual</b> do cenário, a <b>linhagem de
+    versões</b> derivadas e a <b>lista de eventos</b> em ordem cronológica. Cada evento traz o
+    requisito que o governa.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">1.7</span><span class="t">Isolamento do cenário</span><span class="rf">RF-007</span></header>
+  <div class="meta"><span><b>Onde</b> todas as telas</span><span><b>Quem</b> —</span></div>
+  <div class="corpo">
+    <p>Cada cenário guarda o próprio retrato dos dados. Alterar um cenário <b>não afeta</b> nenhum
+    outro, nem o cadastro oficial de origem. Duas pessoas podem simular hipóteses opostas sobre o
+    mesmo produto ao mesmo tempo, sem interferência.</p>
+    <p>É o que permite usar o simulador para explorar livremente: nada do que você fizer aqui
+    repercute fora do cenário em que está.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">1.8</span><span class="t">Consolidar para decisão</span><span class="rf">RF-008</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Governança</span><span><b>Quem</b> Custos · Controladoria · Negócio</span></div>
+  <div class="corpo">
+    <p>Marca o cenário como apto à decisão executiva e habilita o relatório executivo como peça
+    formal. É o encerramento do ciclo.</p>
+    <p>O botão <b>declara o motivo</b> quando está indisponível, e o motivo distingue três situações:</p>
+    <ul>
+      <li><b>Erro de validação de estrutura em aberto</b> — resolva na aba Validação;</li>
+      <li><b>Alteração de receita sem aprovação técnica</b> — use «Submeter à validação técnica»;</li>
+      <li><b>Alteração aguardando decisão</b> — já submetida, depende de Industrial/PCP ou SGI/CGI.</li>
+    </ul>
+    <div class="regra"><b>RN-11.</b> Alteração de receita só pode ser consolidada com validação
+    técnica aprovada <b>para aquela alteração</b>. Editar a receita depois da aprovação reinicia o ciclo.</div>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">1.9</span><span class="t">Encaminhamento às áreas</span><span class="rf">RF-009</span></header>
+  <div class="meta"><span><b>Onde</b> Relatório ▸ Direcionamentos · Simulação ▸ Governança</span><span><b>Quem</b> registrar: Custos · Controladoria · Negócio</span></div>
+  <div class="corpo">
+    <p>Registra a providência esperada de cada área a partir do resultado do cenário. Informe a
+    <b>área responsável</b>, a <b>prioridade</b>, opcionalmente o <b>produto</b> e o texto do
+    direcionamento.</p>
+    <p>Os registros manuais aparecem no relatório executivo <b>somados aos direcionamentos que o
+    sistema deriva sozinho</b> do resultado e dos alertas, cada um marcado pela origem. Ficam
+    vinculados ao cenário e à versão, com autor e data.</p>
+  </div>
+</div>
+
+<!-- ===================== 2 · ESTRUTURA DO PRODUTO ===================== -->
+<div class="quebra"></div>
+<div class="area">
+  <h2>2 · Estrutura do produto</h2>
+  <div class="intro">A estrutura é a receita do produto acabado desdobrada até a matéria-prima. É
+  sobre ela que o CI% é calculado, subindo em cascata de cada nível para o seguinte.</div>
+</div>
+
+<div class="func">
+  <header><span class="n">2.1</span><span class="t">Cascata MP → PI → PA</span><span class="rf">RF-010</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Estrutura</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>A árvore mostra o produto acabado, os intermediários e as matérias-primas, cada nó
+    expansível. O cálculo sobe do nível mais baixo para o mais alto: o CI% de um intermediário é
+    apurado primeiro e, ao entrar no produto acabado, recebe o <b>fator da sua faixa</b>.</p>
+    <p>Para cada linha, a estrutura exibe quantidade, unidade, custo unitário, custo total, CI% do
+    nó, o fator aplicado e a parcela importada que aquele componente leva ao produto.</p>
+    <div class="regra"><b>RN-05.</b> Os fatores da cascata são <b>0</b> (até 40% de CI),
+    <b>0,5</b> (de 40% a 70%) e <b>1</b> (acima de 70%).</div>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">2.2</span><span class="t">Quantidade da receita</span><span class="rf">RF-011</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Estrutura (modo avançado)</span><span><b>Quem</b> Controladoria · Industrial · PCP</span></div>
+  <div class="corpo">
+    <p>A quantidade de cada componente vem da receita carregada do ERP e, <b>no modo padrão, fica
+    protegida</b>. Simular com uma receita diferente exige ativar o modo avançado.</p>
+    <p>Alterada a quantidade, o sistema mostra lado a lado o <b>valor padrão</b> (o que veio do ERP)
+    e o <b>valor no cenário</b>, e inclui o ponto entre os que serão submetidos à validação técnica.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">2.3</span><span class="t">Custo industrial (overhead)</span><span class="rf">RF-012</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Estrutura (linha de totais, modo avançado)</span><span><b>Quem</b> Controladoria · Industrial · PCP</span></div>
+  <div class="corpo">
+    <p>O custo industrial — mão de obra, energia, depreciação — compõe o <b>custo total</b> do
+    produto, mas <b>nunca entra na parcela importada</b>. Ele é nacional por natureza.</p>
+    <p>O efeito prático: aumentar o overhead <b>reduz</b> o CI%, porque engorda o denominador sem
+    mexer no numerador. É uma alavanca legítima de enquadramento e aparece explicitamente na memória
+    de cálculo.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">2.4</span><span class="t">Métricas por componente</span><span class="rf">RF-013</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Estrutura</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>Cada componente mostra quanto contribui para o resultado: custo que agrega, CI% próprio,
+    fator aplicado e <b>parcela importada que entrega ao produto</b>.</p>
+    <p>A soma das parcelas dos componentes é exatamente a parcela importada do produto — o número
+    fecha, e é possível conferir de onde veio cada real.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">2.5</span><span class="t">Especificação técnica do SKU</span><span class="rf">RF-014</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Validação</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>O sistema confere a estrutura contra a especificação do SKU — notadamente o <b>volume
+    envasado</b>. Uma lata de 350 ml cuja receita soma 300 ml de líquido indica erro de estrutura, e
+    a conferência aponta.</p>
+    <p>A verificação é guiada pela <b>unidade</b> dos componentes (L, ml), não pelo nome do grupo,
+    de modo que funciona para qualquer ficha técnica.</p>
+  </div>
+</div>
+
+<!-- ===================== 3 · SUBSTITUIÇÃO ===================== -->
+<div class="quebra"></div>
+<div class="area">
+  <h2>3 · Substituição de componentes</h2>
+  <div class="intro">A pergunta mais frequente do simulador — «e se trocarmos este insumo?» — é
+  respondida aqui. A substituição é guiada por assistente, mostra o efeito antes de aplicar e pode
+  ser desfeita.</div>
+</div>
+
+<div class="func">
+  <header><span class="n">3.1</span><span class="t">Assistente de substituição</span><span class="rf">RF-015</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Estrutura ▸ botão ⇄ na linha</span><span><b>Quem</b> Custos · Controladoria · Compras · Industrial · PCP</span></div>
+  <div class="corpo">
+    <p>Abre um assistente de quatro etapas: escolher a posição, escolher o substituto, definir a
+    proporção e conferir a prévia. Nada é gravado antes da confirmação final.</p>
+    <p>A ação é oferecida em qualquer linha da estrutura — matéria-prima ou intermediário.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">3.2</span><span class="t">Troca integral</span><span class="rf">RF-016</span></header>
+  <div class="meta"><span><b>Onde</b> assistente ▸ etapa 3</span><span><b>Quem</b> idem 3.1</span></div>
+  <div class="corpo">
+    <p>Substitui <b>100%</b> da posição pelo item escolhido. A quantidade da receita é transferida
+    integralmente ao substituto.</p>
+    <p>O item original permanece visível na estrutura com proporção <b>0%</b>, para que o histórico
+    da decisão não se perca — você continua vendo o que foi trocado.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">3.3</span><span class="t">Troca parcial</span><span class="rf">RF-017</span></header>
+  <div class="meta"><span><b>Onde</b> assistente ▸ etapa 3 · Estrutura ▸ campo de proporção</span><span><b>Quem</b> idem 3.1</span></div>
+  <div class="corpo">
+    <p>Divide a posição entre dois ou mais itens — por exemplo 60% da lata importada e 40% da
+    nacional. Útil quando o fornecimento é misto ou quando se quer achar o ponto exato que muda a
+    faixa de enquadramento.</p>
+    <p>As proporções são editáveis depois, direto na estrutura, sem reabrir o assistente.</p>
+    <div class="regra"><b>RN-09.</b> As proporções de uma posição somam exatamente 100%, e a soma
+    das quantidades distribuídas é a quantidade original da receita.</div>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">3.4</span><span class="t">Cálculo das quantidades</span><span class="rf">RF-018</span></header>
+  <div class="meta"><span><b>Onde</b> assistente ▸ etapa 3 (quadro de quantidades)</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>Ao definir a proporção, o sistema mostra <b>quanto cada alternativa passa a consumir</b> em
+    unidades reais, não só em percentual. Uma posição de 12 unidades dividida 25/75 vira 3 e 9.</p>
+    <p>Isso evita o erro clássico de aplicar percentual sem conferir se a quantidade resultante faz
+    sentido na linha de produção.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">3.5</span><span class="t">Transparência das alternativas</span><span class="rf">RF-019</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Estrutura</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>Uma posição com substituição mostra <b>todas</b> as alternativas, cada uma com sua proporção,
+    quantidade e CI% próprio. O item original fica marcado como tal, os substitutos também.</p>
+    <p>Em nenhum momento o sistema esconde o que foi trocado — quem abrir o cenário depois enxerga a
+    decisão inteira.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">3.6</span><span class="t">Tipos de troca oferecidos</span><span class="rf">RF-020</span></header>
+  <div class="meta"><span><b>Onde</b> assistente ▸ etapa 2</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>O catálogo de substitutos é organizado por natureza da troca, para orientar a decisão:</p>
+    <ul>
+      <li><b>Mesmo grupo de insumo</b> — a troca natural, entre itens equivalentes;</li>
+      <li><b>Troca entre grupos</b> — quando a solução passa por outro tipo de componente;</li>
+      <li><b>Alternativas cadastrais do cenário</b> — itens que você criou só para simular (ver 8.4);</li>
+      <li><b>Nacionalização</b> — a versão nacional de um item importado, quando existe.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">3.7</span><span class="t">Troca de intermediário</span><span class="rf">RF-021</span></header>
+  <div class="meta"><span><b>Onde</b> Estrutura ▸ linha de um nó PI</span><span><b>Quem</b> idem 3.1</span></div>
+  <div class="corpo">
+    <p>Intermediários também podem ser substituídos — por outro intermediário ou por uma
+    matéria-prima que cumpra a mesma função. O recálculo propaga por toda a cascata acima.</p>
+    <p>O sistema confere a compatibilidade da troca e recusa combinações que quebrariam a
+    estrutura.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">3.8</span><span class="t">Prévia do efeito</span><span class="rf">RF-022</span></header>
+  <div class="meta"><span><b>Onde</b> assistente ▸ etapa 4</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>Antes de confirmar, o assistente mostra o efeito completo da troca: <b>CI% antes e depois</b>,
+    a <b>variação em pontos percentuais</b>, o custo resultante e se o produto <b>muda de faixa</b>
+    de enquadramento.</p>
+    <p>É possível testar várias proporções na prévia, sem gravar nenhuma. Só a confirmação aplica.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">3.9</span><span class="t">Normalizar proporções</span><span class="rf">RF-023</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Estrutura ▸ Normalizar</span><span><b>Quem</b> idem 3.1</span></div>
+  <div class="corpo">
+    <p>Quando o ajuste manual deixa a soma das proporções diferente de 100%, a normalização
+    redistribui proporcionalmente até fechar, preservando a relação entre as alternativas.</p>
+    <p>Atalho para corrigir sem recalcular à mão — mas a validação continua apontando o desvio até
+    que ele seja resolvido, por normalização ou por edição.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">3.10</span><span class="t">Reverter substituição</span><span class="rf">RF-024</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Estrutura ▸ Reverter</span><span><b>Quem</b> idem 3.1</span></div>
+  <div class="corpo">
+    <p>Desfaz a substituição e devolve a posição ao item e à quantidade originais da receita. O
+    CI% volta ao valor anterior imediatamente.</p>
+    <p>A reversão fica registrada na trilha de auditoria como qualquer outra alteração.</p>
+  </div>
+</div>
+
+<!-- ===================== 4 · VALIDADORES ===================== -->
+<div class="quebra"></div>
+<div class="area">
+  <h2>4 · Validadores da estrutura</h2>
+  <div class="intro">O simulador não deixa consolidar um número apoiado em estrutura inconsistente.
+  Os validadores rodam continuamente e distinguem o que <b>bloqueia</b> do que apenas <b>avisa</b>.</div>
+</div>
+
+<div class="func">
+  <header><span class="n">4.1</span><span class="t">Bloqueio por inconsistência</span><span class="rf">RF-025</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Validação (faixa superior)</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>Havendo erro de estrutura em aberto, congelar e consolidar ficam indisponíveis, e o sistema
+    <b>declara o motivo</b> em vez de apenas desabilitar o botão.</p>
+    <p>Erros bloqueiam; avisos não. A distinção é deliberada: nem toda divergência impede uma
+    decisão, mas estrutura incompleta ou incoerente, sim.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">4.2</span><span class="t">Componentes obrigatórios</span><span class="rf">RF-026</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Validação</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>Os grupos obrigatórios de cada produto são derivados da própria receita carregada do ERP —
+    não há lista mantida à mão. Se a receita tem rótulo, rótulo passa a ser exigido.</p>
+    <p>A ausência de um grupo obrigatório é <b>erro em qualquer modo</b>, inclusive no avançado:
+    estrutura incompleta nunca é consolidável. Trocar 100% de uma posição por item de outro grupo
+    também caracteriza ausência — o resíduo em 0% não conta como presença.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">4.3</span><span class="t">Quantidade por grupo</span><span class="rf">RF-027</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Validação</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>A quantidade total de cada grupo é conferida contra a receita, <b>ponderada pela proporção</b>
+    de cada alternativa. Numa troca parcial, o grupo que cedeu proporção e o que recebeu são
+    conferidos separadamente, cada um com a quantidade real.</p>
+    <p>A tolerância depende da unidade:</p>
+    <ul>
+      <li><b>Itens discretos</b> (un, pç, cx): tolerância zero — uma embalagem que exige 12 tampas não é aceita com 11;</li>
+      <li><b>Itens contínuos</b> (kg, L): tolerância técnica relativa da receita.</li>
+    </ul>
+    <p>Quantidades em <b>unidades diferentes</b> não são somadas no mesmo grupo; a incompatibilidade
+    é declarada em achado próprio.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">4.4</span><span class="t">Soma das proporções</span><span class="rf">RF-028</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Validação · Estrutura</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>Toda posição com alternativas precisa somar exatamente 100%. Acima ou abaixo disso o sistema
+    aponta o desvio, indica o valor informado e oferece a normalização.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">4.5</span><span class="t">Distribuição contra a receita</span><span class="rf">RF-029</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Validação</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>Além do percentual, o sistema confere se a <b>quantidade distribuída</b> entre as alternativas
+    corresponde à quantidade original da posição. Proporção fechando em 100% com quantidade errada
+    continua sendo erro.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">4.6</span><span class="t">Integridade técnica</span><span class="rf">RF-030</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Validação</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>Confere a estrutura contra a especificação do produto — o volume envasado, principalmente — e
+    aponta quando a receita não fecha com o que o SKU declara (ver 2.5).</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">4.7</span><span class="t">Confronto imediato</span><span class="rf">RF-031</span></header>
+  <div class="meta"><span><b>Onde</b> modal após qualquer alteração</span><span><b>Quem</b> todos</span></div>
+  <div class="corpo">
+    <p>Toda alteração devolve, junto do resultado, as inconsistências <b>novas que ela própria
+    criou</b> — não a lista inteira do cenário. Se a sua edição quebrou algo, você descobre na hora,
+    e sabe que foi ela.</p>
+    <p>É a diferença entre «há 7 erros no cenário» e «a sua troca de lata acabou de criar este erro».</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">4.8</span><span class="t">Diagnóstico consolidado</span><span class="rf">RF-032</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Validação</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>Reúne todos os achados do cenário agrupados por natureza — estrutura, proporção, quantidade,
+    especificação, fiscal — com a contagem de erros e avisos e o caminho até o item afetado.</p>
+    <p>É a tela onde se trabalha para destravar a consolidação.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">4.9</span><span class="t">Coerência fiscal</span><span class="rf">RF-033</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Validação · Origem e conteúdo</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>Confere se o <b>CST informado</b> é coerente com a classificação de origem e com a faixa de
+    conteúdo do item. Divergência gera aviso com o valor esperado, sem bloquear — a decisão final
+    sobre CST é do Fiscal.</p>
+  </div>
+</div>
+
+<!-- ===================== 5 · MODO AVANÇADO E PERFIS ===================== -->
+<div class="quebra"></div>
+<div class="area">
+  <h2>5 · Modo avançado e perfis</h2>
+  <div class="intro">A receita é patrimônio técnico: no uso normal ela não se altera. O modo
+  avançado abre essa porta de forma explícita, e tudo que passa por ela depende de validação técnica
+  antes de virar decisão.</div>
+</div>
+
+<div class="func">
+  <header><span class="n">5.1</span><span class="t">Modo avançado</span><span class="rf">RF-034</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Governança ▸ alternador de modo</span><span><b>Quem</b> Controladoria · Industrial · PCP</span></div>
+  <div class="corpo">
+    <p>Dois modos de trabalho, alternáveis a qualquer momento:</p>
+    <ul>
+      <li><b>Modo padrão</b> — receita protegida. Quantidades e custo industrial bloqueados.
+      Substituição, premissas fiscais, câmbio e saídas permanecem editáveis;</li>
+      <li><b>Modo avançado</b> — libera quantidade da receita e custo industrial.</li>
+    </ul>
+    <p>A alternância é explícita, declara o efeito e fica registrada. Perfil sem a capacidade vê a
+    opção desabilitada com o motivo.</p>
+    <div class="atencao">No modo avançado, a divergência contra a receita padrão deixa de ser erro e
+    passa a ser <b>aviso</b> — porque a governança desse desvio é a validação técnica, não o
+    bloqueio. Ausência de grupo obrigatório e quantidade inválida continuam bloqueando em qualquer modo.</div>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">5.2</span><span class="t">Controle por perfil</span><span class="rf">RF-035</span></header>
+  <div class="meta"><span><b>Onde</b> todas as telas</span><span><b>Quem</b> —</span></div>
+  <div class="corpo">
+    <p>Cada área tem um perfil com um conjunto de capacidades. O princípio é <b>nunca esconder,
+    sempre explicar</b>: a ação fora do perfil aparece <b>visível e desabilitada</b>, e o sistema
+    informa qual capacidade falta, a qual perfil você pertence e a quais áreas aquela ação cabe.</p>
+    <p>A tela só habilita o que o servidor de fato aceita — você não descobre a restrição depois de
+    tentar salvar.</p>
+    <div class="regra"><b>A consulta é sempre liberada.</b> Cenários, cálculos, comparações, alertas
+    e relatórios ficam acessíveis a todos os perfis. O perfil restringe alterar e decidir, nunca ver.</div>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">5.3</span><span class="t">Submeter à validação técnica</span><span class="rf">RF-036</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Governança ▸ pontos alterados</span><span><b>Quem</b> Custos · Controladoria · Industrial · PCP</span></div>
+  <div class="corpo">
+    <p>A tabela de <b>pontos alterados</b> lista cada divergência em relação ao que veio do ERP, com
+    o valor padrão e o valor no cenário, marcando quais exigem validação técnica — alterações de
+    receita e de custo industrial.</p>
+    <p>Submeter congela essa lista e abre o pedido de decisão. O que foi submetido fica registrado:
+    a aprovação vale para aqueles pontos, não para o cenário em geral.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">5.4</span><span class="t">Decidir a validação técnica</span><span class="rf">RF-037</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Governança ▸ histórico de validações</span><span><b>Quem</b> Controladoria · Industrial · PCP · SGI/CGI</span></div>
+  <div class="corpo">
+    <p>O validador aprova ou reprova, com notas. A decisão registra <b>responsável, área e data</b>,
+    e aparece no histórico da mesma tela.</p>
+    <p>A decisão é definitiva para aquela submissão: para rever, submete-se novamente.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">5.5</span><span class="t">Consolidação condicionada</span><span class="rf">RF-038</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Governança</span><span><b>Quem</b> Custos · Controladoria · Negócio</span></div>
+  <div class="corpo">
+    <p>Cenário com alteração de receita só consolida com <b>aprovação vigente para aquela
+    alteração</b>. Assim que a validação é aprovada, o botão libera na mesma tela.</p>
+    <p>A vigência é decidida pelo <b>que</b> foi aprovado, não por data. Duas consequências práticas:</p>
+    <ul>
+      <li>Editar a receita <b>depois</b> da aprovação a invalida — o ciclo recomeça;</li>
+      <li>Editar a receita <b>entre</b> a submissão e a decisão também não é coberto: o validador não
+      viu aquele ponto.</li>
+    </ul>
+    <p>Alteração que não é de receita — câmbio, preço, volume, substituição, classificação — não
+    invalida a aprovação.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">5.6</span><span class="t">Matriz de permissões</span><span class="rf">RF-039</span></header>
+  <div class="meta"><span><b>Onde</b> Permissões</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>Tabela com as <b>10 áreas</b> nas linhas e as <b>21 capacidades</b> nas colunas, agrupadas por
+    domínio: Cenário, Premissas, Estrutura, Governança e Dados mestres. A linha da sua área fica
+    destacada.</p>
+    <p>O topo mostra o seu perfil, sua atribuição e a lista das suas capacidades. A matriz é derivada
+    da <b>mesma fonte</b> que o servidor usa para autorizar cada chamada — a tela nunca diverge da
+    regra aplicada.</p>
+  </div>
+</div>
+
+<!-- ===================== 6 · ALTERAÇÕES EM MASSA ===================== -->
+<div class="quebra"></div>
+<div class="area">
+  <h2>6 · Alterações em massa</h2>
+  <div class="intro">Quando a decisão vale para o portfólio inteiro — «e se trocássemos a lata em
+  todos os SKUs?» — a operação em lote evita repetir a mesma troca dezenas de vezes.</div>
+</div>
+
+<div class="func">
+  <header><span class="n">6.1</span><span class="t">Substituição em lote por grupo</span><span class="rf">RF-040</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Alterações em massa ▸ passo 1</span><span><b>Quem</b> Custos · Controladoria · Pricing · Compras · Industrial · PCP</span></div>
+  <div class="corpo">
+    <p>Em vez de item a item, a operação parte do <b>grupo de insumo</b> — Lata, Tampa, Rótulo,
+    Malte. O sistema lista os grupos presentes no cenário, quantas posições cada um ocupa e em
+    quantas estruturas aparece.</p>
+    <p>Escolhido o grupo, o passo seguinte oferece os substitutos disponíveis.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">6.2</span><span class="t">Proporção do lote</span><span class="rf">RF-041</span></header>
+  <div class="meta"><span><b>Onde</b> Alterações em massa ▸ passo 3</span><span><b>Quem</b> idem 6.1</span></div>
+  <div class="corpo">
+    <p>A proporção definida vale para <b>todas</b> as posições alcançadas: 40% do substituto em cada
+    uma delas. Não é preciso ajustar SKU a SKU.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">6.3</span><span class="t">Seleção de estruturas</span><span class="rf">RF-042</span></header>
+  <div class="meta"><span><b>Onde</b> Alterações em massa ▸ lista de estruturas</span><span><b>Quem</b> idem 6.1</span></div>
+  <div class="corpo">
+    <p>O lote não precisa ser o portfólio inteiro. A lista permite marcar exatamente quais produtos
+    entram, e os não marcados ficam intocados.</p>
+    <p>Serve para aplicar a troca só na família que interessa — por exemplo apenas as latas de
+    350 ml, deixando as de 473 ml como estão.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">6.4</span><span class="t">Prévia do lote</span><span class="rf">RF-043</span></header>
+  <div class="meta"><span><b>Onde</b> Alterações em massa ▸ prévia</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>Antes de aplicar, a prévia lista <b>produto a produto</b> o CI% antes, o CI% depois e a
+    variação em pontos percentuais, destacando quem muda de faixa.</p>
+    <p>É onde se percebe que uma troca boa para a média pode piorar um SKU específico.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">6.5</span><span class="t">Alteração pontual preservada</span><span class="rf">RF-044</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Estrutura</span><span><b>Quem</b> idem 6.1</span></div>
+  <div class="corpo">
+    <p>A operação em lote não desativa a substituição individual. Depois de aplicar o lote, é
+    possível ajustar um SKU específico na aba Estrutura — o lote é ponto de partida, não camisa de
+    força.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">6.6</span><span class="t">Operação sem efeito</span><span class="rf">RF-045</span></header>
+  <div class="meta"><span><b>Onde</b> Alterações em massa ▸ prévia</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>Quando a combinação escolhida não alteraria nada — o substituto já está em todas as posições,
+    ou a seleção não alcança nenhuma estrutura —, o sistema <b>declara isso e desabilita a
+    aplicação</b>, em vez de executar uma operação vazia e registrar um evento inútil na trilha.</p>
+  </div>
+</div>
+
+<!-- ===================== 7 · ORIGEM E CONTEÚDO ===================== -->
+<div class="quebra"></div>
+<div class="area">
+  <h2>7 · Origem e conteúdo de importação</h2>
+  <div class="intro">É aqui que o Fiscal determina o que cada item carrega de conteúdo importado — a
+  informação que alimenta o numerador do CI%.</div>
+</div>
+
+<div class="func">
+  <header><span class="n">7.1</span><span class="t">Classificação do item</span><span class="rf">RF-046</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Origem e conteúdo</span><span><b>Quem</b> Controladoria · Fiscal</span></div>
+  <div class="corpo">
+    <p>Quatro classificações possíveis, cada uma com efeito próprio no cálculo:</p>
+    <table class="campos">
+      <tr><td>Nacional</td><td>Sem conteúdo de importação. Campos de CI e de custo de importação bloqueados.</td></tr>
+      <tr><td>Importado diretamente</td><td>Importação própria. Conteúdo integral; custo pelo valor aduaneiro.</td></tr>
+      <tr><td>Estrangeiro no mercado interno</td><td>Comprado de terceiro no país, mas de origem estrangeira. Conteúdo integral.</td></tr>
+      <tr><td>Nacional com conteúdo de importação</td><td>Nacional que carrega parcela importada. Aceita percentual ou faixa.</td></tr>
+    </table>
+    <div class="regra"><b>RN-04.</b> Importado direto e estrangeiro adquirido no mercado interno
+    entram com <b>conteúdo integral</b> — 100% da parcela.</div>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">7.2</span><span class="t">Origem do cadastro como referência</span><span class="rf">RF-047</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Origem e conteúdo (coluna de origem)</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>O que veio do ERP é exibido ao lado da classificação adotada no cenário, como <b>referência</b>.
+    Quando divergem, o sistema sinaliza — mas <b>não bloqueia</b>: a classificação do cenário é uma
+    decisão do Fiscal, e pode legitimamente diferir do cadastro.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">7.3</span><span class="t">Percentual e faixa</span><span class="rf">RF-048</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Origem e conteúdo</span><span><b>Quem</b> Controladoria · Fiscal</span></div>
+  <div class="corpo">
+    <p>Para itens com conteúdo de importação há dois modos de informar:</p>
+    <ul>
+      <li><b>Percentual</b> — o número exato, quando se conhece;</li>
+      <li><b>Faixa</b> — quando só se sabe o intervalo. O sistema adota o tratamento da faixa.</li>
+    </ul>
+    <p>O CI adotado por item fica visível na própria linha.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">7.4</span><span class="t">Bloqueio de campos em item nacional</span><span class="rf">RF-049</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Origem e conteúdo</span><span><b>Quem</b> —</span></div>
+  <div class="corpo">
+    <p>Item classificado como nacional tem os campos de conteúdo e de custo de importação
+    <b>desabilitados</b> — não faz sentido declarar FOB ou percentual de importação num item sem
+    importação.</p>
+    <p>A proteção vale também pela API: a tentativa de gravar esses campos num item nacional é
+    recusada com a explicação.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">7.5</span><span class="t">CST sugerido</span><span class="rf">RF-050</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Origem e conteúdo</span><span><b>Quem</b> Controladoria · Fiscal</span></div>
+  <div class="corpo">
+    <p>A partir da classificação e da faixa de conteúdo, o sistema <b>sugere o CST de origem</b>. Se
+    o CST informado divergir da sugestão, aparece aviso com o valor esperado.</p>
+    <p>A sugestão orienta; a decisão permanece do Fiscal.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">7.6</span><span class="t">Origem separada do percentual</span><span class="rf">RF-051</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Origem e conteúdo</span><span><b>Quem</b> —</span></div>
+  <div class="corpo">
+    <p>Origem e percentual de conteúdo são <b>variáveis distintas</b>, em campos próprios e editáveis
+    de forma independente. A origem do cadastro serve de filtro e referência, e não determina
+    sozinha o conteúdo usado na simulação.</p>
+    <p>Essa separação é o que permite simular, por exemplo, um item nacional cujo fornecedor passou a
+    usar insumo importado, sem reclassificá-lo.</p>
+  </div>
+</div>
+
+<!-- ===================== 8 · CÂMBIO ===================== -->
+<div class="quebra"></div>
+<div class="area">
+  <h2>8 · Simulação cambial</h2>
+  <div class="intro">A cotação entra no custo de todo insumo importado. Esta seção permite testar
+  hipóteses cambiais e medir a exposição do portfólio a cada moeda.</div>
+</div>
+
+<div class="func">
+  <header><span class="n">8.1</span><span class="t">Moedas parametrizáveis</span><span class="rf">RF-052</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Câmbio</span><span><b>Quem</b> Custos · Controladoria · Compras</span></div>
+  <div class="corpo">
+    <p>Cada moeda tem um cartão com nome, símbolo, <b>cotação no cenário</b>, <b>referência da
+    carga</b> (o que veio do Financeiro) e a variação entre as duas. As moedas disponíveis são
+    parametrizadas pela TI.</p>
+    <p>O Real é a moeda de referência: sua cotação é fixa em 1,0000 e não é editável.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">8.2</span><span class="t">Insumos vinculados à moeda</span><span class="rf">RF-053</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Câmbio (lista dentro do cartão)</span><span><b>Quem</b> consulta: todos · moeda do item: Controladoria · Fiscal · Compras</span></div>
+  <div class="corpo">
+    <p>Cada cartão lista os insumos daquela moeda, com o custo FCI unitário e a composição do valor
+    aduaneiro expansível. Mostra de imediato <b>quanto do portfólio depende de cada moeda</b>.</p>
+    <p>A moeda de um insumo pode ser trocada ali mesmo, sem sair da tela.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">8.3</span><span class="t">Recálculo em lote por moeda</span><span class="rf">RF-054</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Câmbio ▸ campo de cotação</span><span><b>Quem</b> Custos · Controladoria · Compras</span></div>
+  <div class="corpo">
+    <p>Alterar a cotação recalcula <b>todos os insumos daquela moeda de uma vez</b>, e o CI% dos
+    produtos afetados se atualiza na hora. O cartão informa quantos insumos foram recalculados e o
+    efeito total no custo FCI.</p>
+    <p>É o caminho para o teste de estresse cambial: eleve a cotação e veja quais produtos mudam de
+    faixa.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">8.4</span><span class="t">Alternativa cadastral</span><span class="rf">RF-055</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Câmbio ▸ ＋ Incluir alternativa cadastral</span><span><b>Quem</b> Custos · Controladoria · Compras</span></div>
+  <div class="corpo">
+    <p>Cria, <b>dentro do cenário</b>, um item ou fornecedor que ainda não existe na operação — para
+    avaliar uma cotação recebida antes de cadastrar qualquer coisa. O formulário aceita:</p>
+    <ul>
+      <li><b>Item de referência</b> — a alternativa nasce a partir dele; campos em branco herdam seus valores;</li>
+      <li><b>Fornecedor e país</b> — se ainda não existir no cenário, é <b>criado junto</b>, também como alternativa;</li>
+      <li><b>Moeda e cotação</b> — a cotação entra no câmbio do cenário, pelas regras desta aba;</li>
+      <li><b>FOB, frete + seguro, II + IPI + PIS/COFINS</b> — os valores que você digitar são os da alternativa.</li>
+    </ul>
+    <p>A alternativa fica imediatamente disponível como substituto nas estruturas deste cenário e
+    aparece entre os pontos alterados submetidos à validação técnica.</p>
+    <div class="regra"><b>Nada sai do cenário.</b> A alternativa e o fornecedor criados não aparecem
+    em outros cenários nem no cadastro oficial.</div>
+  </div>
+</div>
+
+<!-- ===================== 9 · CÁLCULO DO CI% ===================== -->
+<div class="quebra"></div>
+<div class="area">
+  <h2>9 · Cálculo do CI% e enquadramento</h2>
+  <div class="intro">O coração do simulador. Esta seção reúne a fórmula, a memória de cálculo
+  demonstrável e o enquadramento tributário resultante.</div>
+</div>
+
+<div class="func">
+  <header><span class="n">9.1</span><span class="t">Fórmula e versão</span><span class="rf">RF-056</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Cálculo (memória)</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>A memória de cálculo demonstra o resultado linha a linha, da parcela importada até o CI%
+    final, e identifica a <b>versão da fórmula</b> aplicada — registrada no cenário para que um
+    número antigo continue explicável mesmo depois de a regra mudar.</p>
+    <div class="regra"><b>RN-01.</b> CI% = parcela importada ÷ denominador × 100.</div>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">9.2</span><span class="t">Cascata e fatores</span><span class="rf">RF-057</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Estrutura (coluna ×fator) · Cálculo</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>O CI% de cada nó determina o fator com que ele entra no nível acima. Um intermediário com 55%
+    de conteúdo não leva 55% ao produto acabado: leva metade do seu custo, porque o fator da faixa é 0,5.</p>
+    <p>A coluna de fator na estrutura torna isso visível em cada linha.</p>
+    <div class="regra"><b>RN-05.</b> Fatores: <b>0</b> até 40% · <b>0,5</b> de 40% a 70% · <b>1</b> acima de 70%.</div>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">9.3</span><span class="t">Custo FCI do insumo</span><span class="rf">RF-058</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Câmbio · Cálculo</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>Para item <b>nacional</b>, o custo FCI é o valor total de entrada menos ICMS e IPI. Para item
+    <b>importado</b>, é o valor aduaneiro (ver 9.4). A memória demonstra cada parcela.</p>
+    <div class="regra"><b>RN-03.</b> Custo FCI = valor total de entrada − ICMS − IPI.
+    <b>PIS e COFINS não deduzem</b> do custo FCI.</div>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">9.4</span><span class="t">Valor aduaneiro</span><span class="rf">RF-059</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Câmbio ▸ composição do item</span><span><b>Quem</b> Custos · Controladoria · Compras · Fiscal</span></div>
+  <div class="corpo">
+    <p>Seis componentes compõem o custo do item importado:</p>
+    <ul>
+      <li><b>FOB</b> — informado na moeda do insumo e convertido pela cotação do cenário;</li>
+      <li><b>Frete internacional</b> e <b>seguro internacional</b>;</li>
+      <li><b>II</b> (imposto de importação), <b>IPI de importação</b> e <b>PIS/COFINS de importação</b>.</li>
+    </ul>
+    <p>A soma é o custo FCI do insumo importado.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">9.5</span><span class="t">Base do denominador</span><span class="rf">RF-060</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Cálculo ▸ seletor de base</span><span><b>Quem</b> Controladoria</span></div>
+  <div class="corpo">
+    <p>Duas bases possíveis para o denominador:</p>
+    <ul>
+      <li><b>Média ponderada global das saídas interestaduais</b> — a base padrão;</li>
+      <li><b>Custo total da mercadoria</b> — alternativa parametrizada.</li>
+    </ul>
+    <p>A base vigente fica marcada no cartão do cenário e acompanha o relatório. O relatório pode
+    ainda ser <b>emitido sobre a outra base</b> para comparação, sem alterar o cenário.</p>
+    <div class="regra"><b>RN-02.</b> O denominador padrão é a média ponderada global das saídas
+    interestaduais, não o preço de uma UF específica.</div>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">9.6</span><span class="t">Enquadramento e alíquota</span><span class="rf">RF-061</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Cálculo · topo fixo de todas as abas</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>O CI% determina o enquadramento e a alíquota interestadual:</p>
+    <table>
+      <tr><th>Faixa de CI%</th><th>Enquadramento</th><th>Alíquota</th><th>FCI obrigatória</th></tr>
+      <tr><td>CI% = 0%</td><td>100% nacional</td><td>7% ou 12% conforme destino</td><td>Não</td></tr>
+      <tr><td>0% &lt; CI% ≤ 40%</td><td>Nacional com conteúdo de importação</td><td>7% ou 12% conforme destino</td><td>Sim</td></tr>
+      <tr><td>40% &lt; CI% ≤ 70%</td><td>Nacional com CI acima de 40%</td><td><b>4%</b></td><td>Sim</td></tr>
+      <tr><td>CI% &gt; 70%</td><td>Equiparado a importado</td><td><b>4%</b></td><td>Sim</td></tr>
+    </table>
+    <div class="regra"><b>RN-07.</b> CI% acima de 40% implica alíquota interestadual de <b>4%</b>
+    (Resolução SF 13/2012). <b>RN-06</b> define as quatro situações de enquadramento.</div>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">9.7</span><span class="t">Impacto no ICMS-ST</span><span class="rf">RF-062</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Cálculo</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>A queda da alíquota interestadual para 4% reduz o crédito que o cliente apropria e
+    <b>desloca carga para o ICMS-ST do destino</b>. O simulador quantifica esse efeito: alíquota
+    resultante, diferença de ST e variação da carga em pontos percentuais.</p>
+    <p>É o dado que o Pricing precisa para avaliar o efeito real no preço líquido.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">9.8</span><span class="t">Recálculo imediato</span><span class="rf">RF-063</span></header>
+  <div class="meta"><span><b>Onde</b> todas as abas de simulação</span><span><b>Quem</b> —</span></div>
+  <div class="corpo">
+    <p>Qualquer alteração devolve o resultado recalculado na mesma resposta. Não existe botão
+    «recalcular» nem espera: trocou a cotação, o CI% do topo já mudou.</p>
+    <p>A prévia que você vê na tela e o número que o servidor grava vêm do <b>mesmo motor de
+    cálculo</b> — não há risco de a tela mostrar um valor e o sistema guardar outro.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">9.9</span><span class="t">CI% sempre visível</span><span class="rf">RF-064</span></header>
+  <div class="meta"><span><b>Onde</b> topo fixo da simulação</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>O CI% do produto selecionado, o enquadramento e a alíquota ficam fixos no topo,
+    <b>visíveis em todas as abas</b>. Você nunca precisa voltar ao Cálculo para saber onde está.</p>
+    <p>Ao lado, o CI% médio do cenário e quantos produtos estão acima de 40%.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">9.10</span><span class="t">Maiores contribuições</span><span class="rf">RF-065</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Cálculo</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>Lista os componentes que mais pesam na parcela importada do produto, em ordem de
+    participação. Responde diretamente «por onde começar a atacar o CI%».</p>
+    <p>O mesmo dado alimenta os direcionamentos automáticos para Compras no relatório executivo.</p>
+  </div>
+</div>
+
+<!-- ===================== 10 · VOLUMES E DESTINOS ===================== -->
+<div class="quebra"></div>
+<div class="area">
+  <h2>10 · Volumes, preços e destinos</h2>
+  <div class="intro">É aqui que o denominador do CI% é construído. Mudar o mix de UF ou o preço
+  altera o enquadramento sem tocar em um único insumo — a alavanca do Pricing.</div>
+</div>
+
+<div class="func">
+  <header><span class="n">10.1</span><span class="t">Volumes e preços por UF</span><span class="rf">RF-066</span></header>
+  <div class="meta"><span><b>Onde</b> Simulação ▸ Volumes e destinos</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>Para cada produto, a tabela lista as UFs de destino com <b>volume</b> e <b>preço líquido</b>.
+    A média ponderada desses preços é o denominador padrão do CI%.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">10.2</span><span class="t">Carga do Sistema de Preços</span><span class="rf">RF-067</span></header>
+  <div class="meta"><span><b>Onde</b> Volumes e destinos ▸ Substituir base · Complementar UFs</span><span><b>Quem</b> Custos · Controladoria · Pricing</span></div>
+  <div class="corpo">
+    <p>Duas ações distintas, deliberadamente separadas:</p>
+    <ul>
+      <li><b>Substituir a base</b> — troca todas as saídas do produto pelo que está no Sistema de
+      Preços, descartando ajustes do cenário;</li>
+      <li><b>Complementar as UFs ausentes</b> — acrescenta apenas os destinos que faltam,
+      <b>preservando</b> o que você já ajustou.</li>
+    </ul>
+    <p>Quando não há UF faltando, a complementação é recusada com a explicação, em vez de executar
+    sem efeito.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">10.3</span><span class="t">Ajuste no cenário</span><span class="rf">RF-068</span></header>
+  <div class="meta"><span><b>Onde</b> Volumes e destinos ▸ campos da tabela</span><span><b>Quem</b> Custos · Controladoria · Pricing</span></div>
+  <div class="corpo">
+    <p>Volume e preço são editáveis linha a linha. Qualquer alteração recalcula o denominador e o
+    CI% imediatamente, e o topo da tela reflete o novo enquadramento.</p>
+    <p>É assim que se responde «de quanto o preço precisa subir em SP para sair da faixa de 4%».</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">10.4</span><span class="t">Média ponderada nacional</span><span class="rf">RF-069</span></header>
+  <div class="meta"><span><b>Onde</b> aviso na tela de volumes</span><span><b>Quem</b> —</span></div>
+  <div class="corpo">
+    <p>O resultado oficial do cenário <b>não é segmentado por UF</b>: usa a média ponderada global
+    das saídas interestaduais. A visão por estado existe como apoio à análise, não como resultado
+    por estado.</p>
+    <p>A tela declara isso explicitamente, para evitar a leitura equivocada de que cada UF teria seu
+    próprio CI%.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">10.5</span><span class="t">Peso de cada UF</span><span class="rf">RF-070</span></header>
+  <div class="meta"><span><b>Onde</b> Volumes e destinos</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>A participação de cada destino no volume total, somando 100%. Mostra quais estados realmente
+    movem o denominador — mexer no preço de uma UF com 2% do volume quase não altera o CI%.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">10.6</span><span class="t">Sensibilidade por UF</span><span class="rf">RF-071</span></header>
+  <div class="meta"><span><b>Onde</b> Volumes e destinos ▸ coluna de sensibilidade</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>O efeito no CI%, por UF, de uma variação de preço definida. Identifica em quais estados um
+    ajuste de preço muda o enquadramento — e em quais não adianta mexer.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">10.7</span><span class="t">Escopo do resultado</span><span class="rf">RF-072</span></header>
+  <div class="meta"><span><b>Onde</b> aviso na tela de volumes</span><span><b>Quem</b> —</span></div>
+  <div class="corpo">
+    <p>A tela declara o escopo considerado nas saídas, para que o usuário saiba exatamente o que
+    entra na média — movimentações que não configuram saída interestadual de venda não compõem o
+    denominador.</p>
+  </div>
+</div>
+
+<!-- ===================== 11 · COMPARAÇÃO ===================== -->
+<div class="quebra"></div>
+<div class="area">
+  <h2>11 · Comparação de cenários</h2>
+  <div class="intro">Coloca hipóteses lado a lado, explica de onde vem cada diferença e permite
+  ajustar sem sair da tela.</div>
+</div>
+
+<div class="func">
+  <header><span class="n">11.1</span><span class="t">Seleção de cenários</span><span class="rf">RF-073</span></header>
+  <div class="meta"><span><b>Onde</b> Comparação ▸ chips no topo</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>Clique nos chips para incluir ou excluir cenários da comparação; o efeito é imediato. O
+    limite é de <b>dez cenários</b> simultâneos, para manter a matriz legível.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">11.2</span><span class="t">Matriz de CI%</span><span class="rf">RF-074</span></header>
+  <div class="meta"><span><b>Onde</b> Comparação ▸ matriz</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>Produtos nas linhas, cenários nas colunas. Cada célula traz o CI% com a <b>cor da faixa</b> e
+    a alíquota resultante; a última coluna, a <b>amplitude da linha em pontos percentuais</b> — a
+    distância entre o melhor e o pior cenário para aquele produto.</p>
+    <p>A amplitude identifica de imediato quais produtos são sensíveis às hipóteses em teste.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">11.3</span><span class="t">Drill-down até o insumo</span><span class="rf">RF-075</span></header>
+  <div class="meta"><span><b>Onde</b> Comparação ▸ árvore</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>Selecionado um produto, a árvore desce pela estrutura comparando os cenários nível a nível,
+    até a matéria-prima. Mostra <b>onde</b> a diferença nasce, não apenas que ela existe.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">11.4</span><span class="t">Grau de impacto em pontos percentuais</span><span class="rf">RF-076</span></header>
+  <div class="meta"><span><b>Onde</b> Comparação ▸ árvore</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>Cada nó da árvore informa quanto contribui, em pontos percentuais, para a diferença entre os
+    cenários — com barra proporcional para leitura rápida.</p>
+    <div class="atencao">A decomposição é <b>indicativa</b>: contribuições de nós distintos não se
+    somam linearmente ao total, porque os fatores de faixa são degraus, não uma função contínua. A
+    ressalva acompanha a própria tela.</div>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">11.5</span><span class="t">Sensibilidade entre cenários</span><span class="rf">RF-077</span></header>
+  <div class="meta"><span><b>Onde</b> Comparação ▸ gráfico</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>Série comparativa do CI% por cenário, com a <b>linha de 40%</b> marcada. Mostra visualmente
+    quais hipóteses cruzam o limiar de enquadramento.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">11.6</span><span class="t">Edição sem sair da tela</span><span class="rf">RF-078</span></header>
+  <div class="meta"><span><b>Onde</b> Comparação ▸ painel lateral</span><span><b>Quem</b> conforme a premissa editada</span></div>
+  <div class="corpo">
+    <p>Clicar no cabeçalho de um cenário abre um painel lateral que permite ajustar premissas —
+    cotação, preço, proporção, insumo — <b>sem abandonar a comparação</b>.</p>
+    <p>Cenário congelado abre o painel em modo consulta, com o motivo declarado.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">11.7</span><span class="t">Recálculo ao vivo</span><span class="rf">RF-079</span></header>
+  <div class="meta"><span><b>Onde</b> Comparação ▸ painel lateral</span><span><b>Quem</b> —</span></div>
+  <div class="corpo">
+    <p>Aplicada a alteração no painel, a matriz inteira é recalculada e redesenhada na hora. Dá para
+    ajustar uma hipótese e ver o reposicionamento dela frente às demais, iterativamente.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">11.8</span><span class="t">Análise assistida</span><span class="rf">RF-080</span></header>
+  <div class="meta"><span><b>Onde</b> Comparação ▸ Análise assistida</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>Uma conversa sobre o recorte em tela: pergunte em texto livre e o sistema responde a partir
+    dos dados dos cenários selecionados. O histórico fica guardado por recorte e pode ser limpo.</p>
+    <p>As respostas são derivadas do resultado calculado — não há estimativa nem texto genérico.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">11.9</span><span class="t">Análises prontas</span><span class="rf">RF-081</span></header>
+  <div class="meta"><span><b>Onde</b> Comparação ▸ sugestões</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>Sete análises de um clique, entre elas:</p>
+    <ul>
+      <li><b>Caminho para ficar abaixo de 40%</b> — lista, em ordem de impacto, quais componentes
+      precisam ser nacionalizados e qual CI% resulta de cada troca;</li>
+      <li><b>Sensibilidade cambial</b> — quantifica a exposição por moeda;</li>
+      <li><b>Maiores diferenças entre os cenários</b>, <b>produtos em risco</b>, e outras.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">11.10</span><span class="t">Ressalva de uso</span><span class="rf">RF-082</span></header>
+  <div class="meta"><span><b>Onde</b> rodapé de cada resposta</span><span><b>Quem</b> —</span></div>
+  <div class="corpo">
+    <p>Toda resposta da análise assistida carrega a ressalva de que o resultado é gerencial e está
+    sujeito à validação do time tributário. A ressalva acompanha também o relatório e o PDF.</p>
+  </div>
+</div>
+
+<!-- ===================== 12 · ALERTAS E RELATÓRIO ===================== -->
+<div class="quebra"></div>
+<div class="area">
+  <h2>12 · Alertas e relatório executivo</h2>
+  <div class="intro">O simulador não espera que alguém note o problema: compara o cenário com a
+  ficha vigente e avisa, dizendo a quem cabe tratar.</div>
+</div>
+
+<div class="func">
+  <header><span class="n">12.1</span><span class="t">Mudança de faixa</span><span class="rf">RF-083</span></header>
+  <div class="meta"><span><b>Onde</b> Alertas</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>Avisa quando o produto migra de uma faixa de enquadramento para outra em relação à FCI
+    vigente, informando a faixa anterior, a nova e a variação em pontos percentuais.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">12.2</span><span class="t">Reemissão da FCI</span><span class="rf">RF-084</span></header>
+  <div class="meta"><span><b>Onde</b> Alertas</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>Alerta <b>bloqueante</b> quando a variação em relação à ficha vigente supera o gatilho
+    parametrizado — padrão de 5 pontos percentuais. Indica a necessidade de providenciar a reemissão
+    da Ficha de Conteúdo de Importação.</p>
+    <div class="regra"><b>RN-08.</b> Variação acima do gatilho exige reemissão da FCI. O gatilho é
+    ajustável em Parâmetros (ver 13.10).</div>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">12.3</span><span class="t">Risco fiscal acima de 40%</span><span class="rf">RF-085</span></header>
+  <div class="meta"><span><b>Onde</b> Alertas</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>Sinaliza produtos cujo CI% ultrapassa 40%, explicando a consequência: alíquota interestadual
+    de 4%, redução do crédito apropriável pelo cliente e deslocamento de carga para o ICMS-ST do
+    destino. O alerta cita a <b>base legal</b> — Resolução SF 13/2012 e Convênio ICMS 38/2013.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">12.4</span><span class="t">Área responsável pelo tratamento</span><span class="rf">RF-086</span></header>
+  <div class="meta"><span><b>Onde</b> Alertas · Relatório</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>Cada alerta nomeia a <b>área responsável</b> e a ação esperada. A tela resume quantos alertas
+    cabem a cada área, e há filtro por tipo e por severidade.</p>
+    <p>O alerta não termina em observação: termina em encaminhamento.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">12.5</span><span class="t">Relatório executivo</span><span class="rf">RF-087</span></header>
+  <div class="meta"><span><b>Onde</b> Relatório</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>Consolida o cenário para a decisão executiva:</p>
+    <ul>
+      <li><b>Identificação completa</b> — cenário, código, versão, tipo, ciclo, situação, autor,
+      datas de criação, congelamento e consolidação, base do denominador, gatilho, origem dos dados,
+      câmbio do cenário com a variação frente à carga, e quem emitiu;</li>
+      <li><b>Indicadores</b> — CI% médio, produtos acima de 40%, reemissões exigidas, diagnóstico;</li>
+      <li><b>Distribuição por faixa</b> em gráfico;</li>
+      <li><b>Resultado por produto</b> — CI%, enquadramento, alíquota, FCI vigente, variação, parcela
+      importada, denominador, ICMS-ST e maiores contribuições;</li>
+      <li><b>Alertas</b> com área responsável e base legal.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">12.6</span><span class="t">Direcionamentos por área</span><span class="rf">RF-088</span></header>
+  <div class="meta"><span><b>Onde</b> Relatório ▸ Direcionamentos</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>Blocos distintos por área — <b>Compras</b>, <b>Pricing</b>, <b>Fiscal/Tributário</b> e as
+    demais quando aplicável. Cada bloco informa quantos itens vieram do motor e quantos foram
+    registrados manualmente.</p>
+    <p>Os automáticos derivam do resultado: para um produto acima de 40%, o sistema indica a Compras
+    quais componentes atacar, a Pricing o efeito no preço líquido, e ao Fiscal a confirmação de CST
+    e reemissão.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">12.7</span><span class="t">Exportação em PDF</span><span class="rf">RF-089</span></header>
+  <div class="meta"><span><b>Onde</b> Relatório ▸ Exportar PDF</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>Gera o relatório em PDF com <b>cabeçalho e rodapé de identificação em todas as páginas</b> —
+    cenário, versão, classificação e paginação —, além da ressalva de uso gerencial.</p>
+    <p>Cada exportação é <b>registrada no histórico</b> com data, versão e nome do arquivo. A
+    consulta em tela não gera registro; apenas a exportação.</p>
+  </div>
+</div>
+
+<!-- ===================== 13 · DADOS MESTRES ===================== -->
+<div class="quebra"></div>
+<div class="area">
+  <h2>13 · Dados mestres, integrações e parâmetros</h2>
+  <div class="intro">A camada que a TI administra: de onde vêm os dados e quais constantes o motor
+  usa. Visível a todos, editável apenas pelo Administrador.</div>
+</div>
+
+<div class="func">
+  <header><span class="n">13.1</span><span class="t">Configuração da fonte de dados</span><span class="rf">RF-090</span></header>
+  <div class="meta"><span><b>Onde</b> Integrações</span><span><b>Quem</b> TI (Administrador)</span></div>
+  <div class="corpo">
+    <p>Cada fonte tem host, porta, base, usuário, credencial e <b>conector</b>. Os conectores
+    disponíveis são PostgreSQL, Oracle (Protheus), SQL Server, MySQL, REST e arquivo.</p>
+    <p>Ligar numa origem real é trabalho de configuração, não de desenvolvimento: troca-se o conector
+    e o endereço, ajusta-se o mapeamento, e pronto.</p>
+    <div class="regra"><b>A credencial é cifrada</b> em AES-256-GCM e <b>nunca</b> retorna em texto
+    claro — nem na tela, nem pela API (RNF-05).</div>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">13.2</span><span class="t">Mapeamento variável → tabela · campo</span><span class="rf">RF-091</span></header>
+  <div class="meta"><span><b>Onde</b> Integrações ▸ Ver mapeamento</span><span><b>Quem</b> TI (Administrador)</span></div>
+  <div class="corpo">
+    <p>Cada variável que o simulador consome é apontada para a tabela e o campo de origem — por
+    exemplo <code>produto.codigo → SB1.B1_COD</code> ou <code>cst.cst → SD1.D1_CLASFIS</code>.</p>
+    <p>É o que torna a integração abstrata: mudou o nome de um campo na origem, ajusta-se o
+    mapeamento sem tocar em código.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">13.3</span><span class="t">Teste de conexão</span><span class="rf">RF-092</span></header>
+  <div class="meta"><span><b>Onde</b> Integrações ▸ Testar conexão</span><span><b>Quem</b> TI (Administrador)</span></div>
+  <div class="corpo">
+    <p>Verifica o acesso à origem sem disparar sincronização, devolvendo sucesso ou o motivo exato
+    da falha. Usado ao configurar uma fonte nova ou ao diagnosticar um problema.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">13.4</span><span class="t">Sincronização manual e programada</span><span class="rf">RF-093</span></header>
+  <div class="meta"><span><b>Onde</b> Integrações ▸ Sincronizar agora · campo de frequência</span><span><b>Quem</b> TI (Administrador)</span></div>
+  <div class="corpo">
+    <p>A carga pode ser disparada <b>na hora</b> ou programada por frequência: manual, a cada 15
+    minutos, horária ou diária em horário definido. A frequência vigente fica visível em cada fonte.</p>
+    <p>O horário diário é informado no formato <b>HH:MM</b>; valores fora do formato são recusados
+    na entrada, com a orientação.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">13.5</span><span class="t">Status da integração</span><span class="rf">RF-094</span></header>
+  <div class="meta"><span><b>Onde</b> Integrações (chip de status)</span><span><b>Quem</b> todos (consulta)</span></div>
+  <div class="corpo">
+    <p>Cada fonte exibe situação — conectada, com erro, nunca sincronizada —, a <b>data da última
+    sincronização</b> e quantos registros foram carregados. O histórico de execuções fica acessível
+    por fonte.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">13.6</span><span class="t">Falha sem parada</span><span class="rf">RF-095</span></header>
+  <div class="meta"><span><b>Onde</b> Integrações (erro destacado)</span><span><b>Quem</b> —</span></div>
+  <div class="corpo">
+    <p>A sincronização busca <b>tudo antes de gravar</b> e grava em transação. Uma falha no meio do
+    caminho não deixa carga pela metade: a <b>última carga válida é preservada</b> e o erro é
+    destacado na fonte.</p>
+    <p>Da mesma forma, uma fonte com agendamento inválido não impede a aplicação de iniciar — o
+    problema é registrado e as demais seguem funcionando.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">13.7</span><span class="t">Parâmetros do motor</span><span class="rf">RF-096</span></header>
+  <div class="meta"><span><b>Onde</b> Parâmetros ▸ MV_FCI</span><span><b>Quem</b> TI (Administrador)</span></div>
+  <div class="corpo">
+    <p>Constantes do cálculo, editáveis sem alterar código e com <b>histórico de alterações</b>:
+    versão da fórmula, MVA, alíquota interna e demais parâmetros do ICMS-ST.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">13.8</span><span class="t">Alíquotas</span><span class="rf">RF-097</span></header>
+  <div class="meta"><span><b>Onde</b> Parâmetros ▸ MV_FCIALIQ</span><span><b>Quem</b> TI (Administrador)</span></div>
+  <div class="corpo">
+    <p>Alíquotas interestaduais aplicadas por enquadramento — 4%, 7% e 12% —, parametrizadas para
+    acompanhar mudança de legislação sem nova versão do sistema.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">13.9</span><span class="t">Faixas e fatores</span><span class="rf">RF-098</span></header>
+  <div class="meta"><span><b>Onde</b> Parâmetros ▸ faixas legais</span><span><b>Quem</b> TI (Administrador)</span></div>
+  <div class="corpo">
+    <p>Os limites das faixas de enquadramento (40% e 70%) e os fatores da cascata (0 · 0,5 · 1),
+    conforme o Convênio ICMS 38/2013.</p>
+    <div class="atencao">Alterar faixa ou fator muda o resultado de <b>todos</b> os cenários
+    recalculados a partir daí. A versão da fórmula registrada em cada cenário é o que permite
+    explicar um número antigo depois de uma mudança dessas.</div>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">13.10</span><span class="t">Gatilho de reemissão</span><span class="rf">RF-099</span></header>
+  <div class="meta"><span><b>Onde</b> Parâmetros ▸ gatilho</span><span><b>Quem</b> TI (Administrador)</span></div>
+  <div class="corpo">
+    <p>A variação em pontos percentuais a partir da qual o sistema passa a exigir reemissão da FCI.
+    O padrão é <b>5 p.p.</b> O valor vigente aparece na tela de Alertas, com link direto para ajuste.</p>
+  </div>
+</div>
+
+<div class="func">
+  <header><span class="n">13.11</span><span class="t">Restrição de administração</span><span class="rf">RF-100</span></header>
+  <div class="meta"><span><b>Onde</b> Integrações · Parâmetros · Usuários</span><span><b>Quem</b> TI (Administrador)</span></div>
+  <div class="corpo">
+    <p>As telas de dados mestres abrem para <b>todos os perfis em modo consulta</b>, com os campos
+    desabilitados e o motivo declarado no alto. Só o Administrador de TI edita.</p>
+    <p>A regra vale igualmente pela API: a tentativa de alterar sem permissão devolve mensagem
+    nomeando a ação, o perfil ativo e a área responsável, lembrando que a consulta permanece
+    liberada.</p>
+  </div>
+</div>
+
+<!-- ===================== APÊNDICES ===================== -->
+<div class="quebra"></div>
+<h2>Apêndice A · As 12 regras de negócio</h2>
+<p>As regras que o motor aplica em todo cálculo. Elas são a referência quando um resultado precisa
+ser explicado ou contestado.</p>
+<table>
+  <tr><th style="width:16mm;">Regra</th><th>Enunciado</th></tr>
+  <tr><td><b>RN-01</b></td><td>CI% = parcela importada ÷ denominador × 100.</td></tr>
+  <tr><td><b>RN-02</b></td><td>O denominador é a média ponderada global das saídas interestaduais.</td></tr>
+  <tr><td><b>RN-03</b></td><td>Custo FCI = valor total de entrada − ICMS − IPI. PIS e COFINS <b>não</b> deduzem.</td></tr>
+  <tr><td><b>RN-04</b></td><td>Importado diretamente e estrangeiro adquirido no mercado interno entram com conteúdo integral.</td></tr>
+  <tr><td><b>RN-05</b></td><td>Fatores da cascata: 0 (até 40%) · 0,5 (40% a 70%) · 1 (acima de 70%).</td></tr>
+  <tr><td><b>RN-06</b></td><td>Quatro situações de enquadramento: 100% nacional · nacional com CI · nacional com CI acima de 40% · equiparado a importado.</td></tr>
+  <tr><td><b>RN-07</b></td><td>CI% acima de 40% implica alíquota interestadual de 4%.</td></tr>
+  <tr><td><b>RN-08</b></td><td>Variação além do gatilho parametrizado (padrão 5 p.p.) exige reemissão da FCI.</td></tr>
+  <tr><td><b>RN-09</b></td><td>As proporções somam 100% e as quantidades distribuídas correspondem à receita.</td></tr>
+  <tr><td><b>RN-10</b></td><td>Premissas congeladas não são editáveis; alteração posterior exige nova versão.</td></tr>
+  <tr><td><b>RN-11</b></td><td>Alteração de receita exige validação técnica aprovada para aquela alteração.</td></tr>
+  <tr><td><b>RN-12</b></td><td>O simulador não transmite nem substitui a FCI oficial.</td></tr>
+</table>
+
+<h2>Apêndice B · Matriz de permissões</h2>
+<p>Quem pode o quê. A <b>consulta é liberada a todos os perfis</b> — a matriz restringe apenas
+alterar e decidir.</p>
+<table>
+  <tr><th>Capacidade</th><th>Áreas que a possuem</th></tr>
+  <tr><td>Abrir cenário</td><td>todas as áreas</td></tr>
+  <tr><td>Criar e duplicar cenário</td><td>Custos · Controladoria · TI</td></tr>
+  <tr><td>Salvar alterações</td><td>Custos · Controladoria · Fiscal · Pricing · Compras · Industrial · PCP · TI</td></tr>
+  <tr><td>Editar premissas gerais</td><td>Custos · Controladoria · Compras</td></tr>
+  <tr><td>Fornecedor, FOB e câmbio</td><td>Custos · Controladoria · Compras</td></tr>
+  <tr><td>Preço, volume e UF</td><td>Custos · Controladoria · Pricing</td></tr>
+  <tr><td>Origem, CST e conteúdo</td><td>Controladoria · Fiscal</td></tr>
+  <tr><td>Substituir componente</td><td>Custos · Controladoria · Compras · Industrial · PCP</td></tr>
+  <tr><td>Alteração em lote</td><td>Custos · Controladoria · Pricing · Compras · Industrial · PCP</td></tr>
+  <tr><td>Alterar a receita</td><td>Controladoria · Industrial · PCP</td></tr>
+  <tr><td>Modo avançado</td><td>Controladoria · Industrial · PCP</td></tr>
+  <tr><td>Submeter à validação</td><td>Custos · Controladoria · Industrial · PCP</td></tr>
+  <tr><td>Decidir validação técnica</td><td>Controladoria · Industrial · PCP · SGI/CGI</td></tr>
+  <tr><td>Definir base do denominador</td><td>Controladoria</td></tr>
+  <tr><td>Congelar premissas</td><td>Controladoria</td></tr>
+  <tr><td>Consolidar para decisão</td><td>Custos · Controladoria · Negócio</td></tr>
+  <tr><td>Aprovar cenário</td><td>Controladoria · SGI/CGI · Negócio</td></tr>
+  <tr><td>Emitir relatório</td><td>todas as áreas</td></tr>
+  <tr><td>Integrações e fontes</td><td>TI</td></tr>
+  <tr><td>Parâmetros mestres</td><td>TI</td></tr>
+  <tr><td>Usuários e perfis</td><td>TI</td></tr>
+</table>
+
+<h2>Apêndice C · Glossário</h2>
+<table class="campos">
+  <tr><td>CI%</td><td>Conteúdo de Importação. Razão entre a parcela importada e o denominador parametrizado, em percentual.</td></tr>
+  <tr><td>FCI</td><td>Ficha de Conteúdo de Importação. Declaração oficial do percentual de conteúdo importado, exigida pelo Convênio ICMS 38/2013.</td></tr>
+  <tr><td>Parcela importada</td><td>Numerador do CI%. Soma, em cascata, do custo dos componentes ponderado pelo fator da faixa de cada um.</td></tr>
+  <tr><td>Denominador</td><td>Média ponderada global das saídas interestaduais (padrão) ou custo total da mercadoria (alternativa).</td></tr>
+  <tr><td>Custo FCI</td><td>Custo do insumo para fins de FCI: entrada menos ICMS e IPI, ou o valor aduaneiro no caso do importado.</td></tr>
+  <tr><td>Valor aduaneiro</td><td>FOB convertido + frete + seguro + II + IPI de importação + PIS/COFINS de importação.</td></tr>
+  <tr><td>Fator de faixa</td><td>Multiplicador com que o custo de um nó entra na parcela importada do nível acima: 0 · 0,5 · 1.</td></tr>
+  <tr><td>Enquadramento</td><td>Situação tributária resultante do CI%, entre as quatro faixas da RN-06.</td></tr>
+  <tr><td>Cascata MP→PI→PA</td><td>Propagação do cálculo da matéria-prima ao produto intermediário e deste ao produto acabado.</td></tr>
+  <tr><td>Cenário</td><td>Retrato isolado da estrutura e das premissas, sobre o qual se simula sem afetar nada fora dele.</td></tr>
+  <tr><td>Congelar</td><td>Travar o cenário para rastreabilidade; alterações posteriores exigem nova versão.</td></tr>
+  <tr><td>Consolidar</td><td>Marcar o cenário como apto à decisão executiva.</td></tr>
+  <tr><td>Modo avançado</td><td>Modo em que a quantidade da receita e o custo industrial ficam editáveis, sob validação técnica.</td></tr>
+  <tr><td>Alternativa cadastral</td><td>Item ou fornecedor criado só dentro do cenário, para avaliar uma hipótese sem cadastrar nada oficial.</td></tr>
+  <tr><td>Gatilho de reemissão</td><td>Variação em pontos percentuais a partir da qual a FCI precisa ser reemitida. Padrão: 5 p.p.</td></tr>
+  <tr><td>p.p.</td><td>Pontos percentuais. Diferença entre dois percentuais — de 38% para 43% são 5 p.p.</td></tr>
+</table>
+
+<h2>Apêndice D · Base legal</h2>
+<table class="campos">
+  <tr><td>Convênio ICMS 38/2013</td><td>Institui a FCI, define o conteúdo de importação, as faixas e a obrigatoriedade da ficha.</td></tr>
+  <tr><td>Resolução SF 13/2012</td><td>Fixa em 4% a alíquota interestadual para mercadorias com conteúdo de importação acima de 40%.</td></tr>
+</table>
+
+<div class="importante" style="margin-top:6mm;">
+  <b>Ambiente gerencial, sem validade fiscal (RN-12).</b> Este sistema não gera, não assina e não
+  transmite a Ficha de Conteúdo de Importação oficial, não constitui apuração tributária e não
+  altera cadastros do Protheus. Os resultados apoiam decisão e estão sujeitos à validação do time
+  tributário.
+</div>
+
+</body>
+</html>

@@ -35,6 +35,9 @@ Consolidado REV06.
 Documentos do projeto:
 - [`docs/MANUAL_USUARIO.pdf`](docs/MANUAL_USUARIO.pdf) — **manual do usuário**: passo a passo de
   todas as telas, com 18 capturas da aplicação (fonte em `docs/manual/manual.html`)
+- [`docs/MANUAL_FUNCIONALIDADES.pdf`](docs/MANUAL_FUNCIONALIDADES.pdf) — **manual de
+  funcionalidades**: ficha de consulta para cada um dos 100 recursos — o que faz, onde fica,
+  quem usa e qual regra o governa (fonte em `docs/manual/funcionalidades.html`)
 - [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md) — modelo de dados, motor e contrato da API
 - [`docs/RASTREABILIDADE.md`](docs/RASTREABILIDADE.md) — matriz requisito × implementação × teste
 - [`docs/DEPLOY_LIGHTSAIL.md`](docs/DEPLOY_LIGHTSAIL.md) · [`docs/DEPLOY_VPS.md`](docs/DEPLOY_VPS.md) — instalação
