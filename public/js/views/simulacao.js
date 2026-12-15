@@ -2243,7 +2243,10 @@ function abaGovernanca(S, host) {
   const permModo = permissao(S, ['modoAvancado'], 'alternar o modo de edição');
   const permSubmeter = permissao(S, ['submeterValidacao'], 'submeter alterações à validação técnica');
   const permCongelar = permissao(S, ['congelar'], 'congelar as premissas');
-  const permConsolidar = permissao(S, ['consolidar'], 'consolidar o cenário para decisão');
+  // Consolidar não edita premissas: o cenário congelado (passo 3) segue para a
+  // consolidação (passo 4), como no servidor. Por isso a capacidade do perfil, e
+  // não a trava de edição do congelamento (RN-10).
+  const permConsolidar = capacidade(S.ctx, ['consolidar'], 'consolidar o cenário para decisão');
   const permDirec = capacidade(S.ctx, ['consolidar'], 'registrar direcionamentos por área');
   const podeDecidir = capacidade(S.ctx, ['validarTecnico'], 'aprovar ou reprovar a validação técnica');
 
@@ -2469,20 +2472,26 @@ function abaGovernanca(S, host) {
     if (!alvo) return;
     alvo.innerHTML = lista.length ? `
       <table class="tabela">
-        <thead><tr><th>DATA</th><th>RESPONSÁVEL / ÁREA</th><th>ESCOPO</th><th>DECISÃO</th><th></th></tr></thead>
+        <thead><tr><th>SUBMETIDA EM</th><th>SUBMETIDA POR</th><th>ESCOPO</th><th>DECISÃO</th><th></th></tr></thead>
         <tbody>
           ${lista.map((v) => {
-            const dec = String(v.decisao || v.status || 'pendente').toLowerCase();
-            const cores = dec.includes('aprov') ? ['var(--ok-bg)', 'var(--ok-fg)']
-              : dec.includes('reprov') ? ['var(--err-bg)', 'var(--err-fg)'] : ['var(--warn-bg)', 'var(--warn-fg)'];
-            const pendente = !dec.includes('aprov') && !dec.includes('reprov');
+            // campos do registro de validação técnica (governanca.service · formatarValidacao)
+            const dec = String(v.status || 'pendente').toLowerCase();
+            const cores = dec === 'aprovada' ? ['var(--ok-bg)', 'var(--ok-fg)']
+              : dec === 'reprovada' ? ['var(--err-bg)', 'var(--err-fg)'] : ['var(--warn-bg)', 'var(--warn-fg)'];
+            const pendente = dec === 'pendente';
+            const exigem = Array.isArray(v.exigem) ? v.exigem : [];
+            const escopo = exigem.length
+              ? exigem.map((p) => `${p.item || p.rotulo || '—'}: ${p.de ?? '—'} → ${p.para ?? '—'}`).join(' · ')
+              : `${E.num(v.nPontos || 0, 0)} ponto(s) alterado(s)`;
             return `<tr>
-              <td class="mono" style="font-size:11px;">${esc(dataHora(v.decidido_em || v.criado_em || v.criadoEm))}</td>
-              <td>${esc(v.responsavel || v.decidido_por || v.solicitante || '—')}
-                <div class="texto-mini">${esc(v.area || '—')}</div></td>
-              <td class="texto-mini">${esc(v.resumo || v.escopo || '—')}</td>
+              <td class="mono" style="font-size:11px;">${esc(dataHora(v.submetido_em))}</td>
+              <td>${esc(v.submetido_nome || '—')}
+                <div class="texto-mini">${esc(v.submetido_area || '—')}</div></td>
+              <td class="texto-mini">${esc(escopo)}</td>
               <td>${chip(dec.toUpperCase(), cores[0], cores[1])}
-                ${v.justificativa ? `<div class="texto-mini">${esc(v.justificativa)}</div>` : ''}</td>
+                ${pendente ? '' : `<div class="texto-mini">${esc(v.decidido_nome || '—')} (${esc(v.decidido_area || '—')}) · ${esc(dataHora(v.decidido_em))}</div>`}
+                ${v.notas ? `<div class="texto-mini">${esc(v.notas)}</div>` : ''}</td>
               <td style="white-space:nowrap;">
                 ${pendente ? `
                   <button class="btn btn-borda btn-mini" data-decidir="${esc(v.id)}|aprovada" ${attrs(podeDecidir, 'Aprova a alteração de receita submetida (RF-037)')}>Aprovar</button>
@@ -2498,7 +2507,7 @@ function abaGovernanca(S, host) {
       const [vid, decisao] = b.dataset.decidir.split('|');
       const justificativa = window.prompt(`Justificativa da decisão (${decisao}):`, '') || '';
       try {
-        await S.ctx.api.post(`/validacoes/${vid}/decidir`, { decisao, justificativa });
+        await S.ctx.api.post(`/validacoes/${vid}/decidir`, { decisao, notas: justificativa });
         S.ctx.toast(`Validação técnica ${decisao} e registrada no histórico (RF-037).`, 'ok');
         const pacote = await S.ctx.api.get(`/cenarios/${S.id}`);
         S.absorver(pacote, true);

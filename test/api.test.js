@@ -332,6 +332,16 @@ test('RF-008 — consolidação é recusada com erro de validação pendente', a
   assert.strictEqual(cong.status, 409, 'congelamento recusado (RF-025)');
 });
 
+test('RF-005 → RF-008 — cenário congelado segue para a consolidação', async () => {
+  const id = await novoCenario('RF-005 congelar e consolidar');
+  const cong = await req('POST', `/cenarios/${id}/gov/congelar`, {}, tokens.controladoria);
+  assert.strictEqual(cong.status, 200, JSON.stringify(cong.json));
+  const cons = await req('POST', `/cenarios/${id}/gov/consolidar`, {}, tokens.controladoria);
+  assert.strictEqual(cons.status, 200, JSON.stringify(cons.json));
+  const st = await req('GET', `/cenarios/${id}`, undefined, tokens.custos);
+  assert.strictEqual(st.json.cenario.status, 'consolidado');
+});
+
 test('RF-036 · RF-037 · RF-038 — validação técnica da alteração de receita', async () => {
   const id = await novoCenario('RF-036 validação');
   await req('PUT', `/cenarios/${id}/sim/modo`, { modo: 'avancado' }, tokens.controladoria);
@@ -361,6 +371,7 @@ test('RF-036 · RF-037 · RF-038 — validação técnica da alteração de rece
   const v = (hist.json.validacoes || hist.json.historico || hist.json.submissoes)[0];
   assert.strictEqual(v.status, 'aprovada');
   assert.ok(v.decidido_nome && v.decidido_area && v.decidido_em, 'RF-037 responsável, área e data');
+  assert.strictEqual(v.notas, 'ok', 'RF-037 justificativa registrada');
 
   const ok = await req('POST', `/cenarios/${id}/gov/consolidar`, {}, tokens.controladoria);
   assert.strictEqual(ok.status, 200, JSON.stringify(ok.json));

@@ -110,8 +110,9 @@ validacoes.use(exigirLogin);
 /** RF-037 — aprova ou reprova, registrando responsável, área e data. */
 validacoes.post('/:vid/decidir', exigirAcao('validarTecnico'), async (req, res, next) => {
   try {
-    const { decisao, notas } = req.body || {};
-    res.json(await gov.decidirValidacao(req.params.vid, { decisao, notas }, req.usuario));
+    // «justificativa» é aceita como sinônimo de «notas» (versões anteriores da tela)
+    const { decisao, notas, justificativa } = req.body || {};
+    res.json(await gov.decidirValidacao(req.params.vid, { decisao, notas: notas ?? justificativa }, req.usuario));
   } catch (err) { next(err); }
 });
 
