@@ -30,7 +30,7 @@
   .selo{font-size:8pt;letter-spacing:1.6px;color:var(--gold-d);font-weight:700;}
 
   /* --- ficha de funcionalidade --- */
-  .area{margin:0 0 3mm;page-break-after:avoid;}
+  .area{margin:0 0 3mm;}
   .area .intro{font-size:9.2pt;color:var(--ink-2);margin:0 0 3.5mm;}
   .func{border:1px solid var(--line);border-radius:2.2mm;margin:0 0 3mm;page-break-inside:avoid;overflow:hidden;}
   .func>header{background:var(--ink);color:#f3efe8;padding:1.9mm 3mm;display:flex;align-items:baseline;gap:2.5mm;}
@@ -52,6 +52,13 @@
   .sumario div{break-inside:avoid;margin-bottom:.8mm;}
   .sumario .n1{font-weight:700;margin-top:2.2mm;color:var(--gold-d);}
   .campos td:first-child{width:38mm;font-weight:600;background:var(--panel-2);}
+
+  .figura{page-break-inside:avoid;margin:2.5mm 0 1.5mm;text-align:center;}
+  .figura img{border:1px solid var(--line);border-radius:1.8mm;max-width:100%;display:inline-block;}
+  .figura.tela{margin:0 0 4mm;}
+  .figura .leg{font-size:7.9pt;color:var(--ink-2);margin-top:1.4mm;text-align:left;}
+  .figura.tela .leg{text-align:left;}
+  .figura .leg b{color:var(--gold-d);}
 </style>
 </head>
 <body>
@@ -66,7 +73,7 @@
 </div>
 
 <table class="campos">
-  <tr><td>Documento</td><td>Referência funcional — o que cada recurso do Simulador FCI faz, onde fica, quem usa e qual regra o governa</td></tr>
+  <tr><td>Documento</td><td>Referência funcional — o que cada recurso do Simulador FCI faz, onde fica, quem usa e qual regra o governa, com 32 capturas da aplicação</td></tr>
   <tr><td>Produto</td><td>Simulador FCI versão 1.0 — 100 funcionalidades (RF-001 a RF-100)</td></tr>
   <tr><td>Público</td><td>Custos · Controladoria · Fiscal/Tributário · Pricing · Compras · Industrial/PCP · SGI/CGI · Negócio · TI</td></tr>
   <tr><td>Documento irmão</td><td><b>Manual do Usuário</b> — ensina o passo a passo de uso, tela por tela. Este aqui é consulta: cada funcionalidade isolada, para localizar rápido</td></tr>
@@ -90,6 +97,12 @@ A faixa logo abaixo responde duas perguntas de localização:</p>
 </table>
 <p>O corpo explica o que o recurso faz e como se comporta. Quando há regra de negócio por trás,
 ela aparece destacada ao final da ficha.</p>
+<p>Cada área abre com a captura da tela onde seus recursos ficam. As fichas de recursos com
+interface própria — formulários, assistentes, painéis, prévias — trazem o recorte daquele ponto.</p>
+<div class="nota">As capturas foram feitas sobre uma <b>base de demonstração</b> carregada das fontes
+de exemplo, com três hipóteses montadas para ilustrar o uso: o orçamento, um estresse cambial com o
+dólar a R$ 6,40 e a troca do rótulo metalizado importado pelo rótulo nacional na Água Mineral. Os
+percentuais mostrados servem para explicar o recurso, não são resultados da operação.</div>
 
 <h2 class="quebra">Mapa das funcionalidades</h2>
 <div class="sumario">
@@ -131,9 +144,11 @@ ela aparece destacada ao final da ficha.</p>
   de produtos e das premissas, sobre o qual se simula livremente sem tocar em nada oficial. Esta
   seção cobre o ciclo de vida completo — criar, carregar, versionar, congelar, consolidar e
   encaminhar.</div>
+
+    <div class="figura tela"><img src="figuras-func/f01-cenarios.png" style="width:160.0mm;" alt=""><div class="leg"><b>Figura 1</b> — Painel de cenários: indicadores recalculados, situação, linhagem e alertas de cada cenário.</div></div>
 </div>
 
-<div class="func">
+<div class="func com-fig">
   <header><span class="n">1.1</span><span class="t">Criar cenário</span><span class="rf">RF-001</span></header>
   <div class="meta"><span><b>Onde</b> Cenários ▸ ＋ Novo cenário</span><span><b>Quem</b> Custos · Controladoria · TI</span></div>
   <div class="corpo">
@@ -145,6 +160,7 @@ ela aparece destacada ao final da ficha.</p>
       <li><b>Autor e data</b>, a partir do usuário autenticado.</li>
     </ul>
     <p>A estrutura de produtos e insumos é carregada na mesma operação, sem digitação manual.</p>
+    <div class="figura"><img src="figuras-func/f02-novo-cenario.png" style="width:113.6mm;" alt=""><div class="leg"><b>Figura 2</b> — Criação do cenário: nome, tipo e ciclo. Identificador, versão e autor são atribuídos pelo sistema.</div></div>
   </div>
 </div>
 
@@ -209,7 +225,7 @@ ela aparece destacada ao final da ficha.</p>
   </div>
 </div>
 
-<div class="func">
+<div class="func com-fig">
   <header><span class="n">1.6</span><span class="t">Histórico, versões e trilha de auditoria</span><span class="rf">RF-006</span></header>
   <div class="meta"><span><b>Onde</b> Cenários ▸ botão de histórico, no cartão · Simulação ▸ Governança (linha do tempo)</span><span><b>Quem</b> todos (consulta)</span></div>
   <div class="corpo">
@@ -220,6 +236,7 @@ ela aparece destacada ao final da ficha.</p>
     <p>O painel de histórico reúne três blocos: a <b>situação atual</b> do cenário, a <b>linhagem de
     versões</b> derivadas e a <b>lista de eventos</b> em ordem cronológica. Cada evento traz o
     requisito que o governa.</p>
+    <div class="figura"><img src="figuras-func/f03-historico.png" style="width:67.7mm;" alt=""><div class="leg"><b>Figura 3</b> — Painel de histórico: situação atual, linhagem de versões e eventos com autor, data e requisito.</div></div>
   </div>
 </div>
 
@@ -235,7 +252,7 @@ ela aparece destacada ao final da ficha.</p>
   </div>
 </div>
 
-<div class="func">
+<div class="func com-fig">
   <header><span class="n">1.8</span><span class="t">Consolidar para decisão</span><span class="rf">RF-008</span></header>
   <div class="meta"><span><b>Onde</b> Simulação ▸ Governança</span><span><b>Quem</b> Custos · Controladoria · Negócio</span></div>
   <div class="corpo">
@@ -247,12 +264,13 @@ ela aparece destacada ao final da ficha.</p>
       <li><b>Alteração de receita sem aprovação técnica</b> — use «Submeter à validação técnica»;</li>
       <li><b>Alteração aguardando decisão</b> — já submetida, depende de Industrial/PCP ou SGI/CGI.</li>
     </ul>
+    <div class="figura"><img src="figuras-func/f10-passos.png" style="width:118.2mm;" alt=""><div class="leg"><b>Figura 4</b> — Ciclo de governança: cada passo declara se está concluído, disponível ou bloqueado — e por quê.</div></div>
     <div class="regra"><b>RN-11.</b> Alteração de receita só pode ser consolidada com validação
     técnica aprovada <b>para aquela alteração</b>. Editar a receita depois da aprovação reinicia o ciclo.</div>
   </div>
 </div>
 
-<div class="func">
+<div class="func com-fig">
   <header><span class="n">1.9</span><span class="t">Encaminhamento às áreas</span><span class="rf">RF-009</span></header>
   <div class="meta"><span><b>Onde</b> Relatório ▸ Direcionamentos · Simulação ▸ Governança</span><span><b>Quem</b> registrar: Custos · Controladoria · Negócio</span></div>
   <div class="corpo">
@@ -262,6 +280,7 @@ ela aparece destacada ao final da ficha.</p>
     <p>Os registros manuais aparecem no relatório executivo <b>somados aos direcionamentos que o
     sistema deriva sozinho</b> do resultado e dos alertas, cada um marcado pela origem. Ficam
     vinculados ao cenário e à versão, com autor e data.</p>
+    <div class="figura"><img src="figuras-func/f11-direcionamento.png" style="width:113.6mm;" alt=""><div class="leg"><b>Figura 5</b> — Registro de direcionamento à área responsável, com prioridade e texto da providência.</div></div>
   </div>
 </div>
 
@@ -271,6 +290,8 @@ ela aparece destacada ao final da ficha.</p>
   <h2>2 · Estrutura do produto</h2>
   <div class="intro">A estrutura é a receita do produto acabado desdobrada até a matéria-prima. É
   sobre ela que o CI% é calculado, subindo em cascata de cada nível para o seguinte.</div>
+
+    <div class="figura tela"><img src="figuras-func/f04-estrutura.png" style="width:160.0mm;" alt=""><div class="leg"><b>Figura 6</b> — Estrutura do produto em cascata, com quantidade, custo, CI% do nó, fator e parcela importada por componente.</div></div>
 </div>
 
 <div class="func">
@@ -342,13 +363,14 @@ ela aparece destacada ao final da ficha.</p>
   ser desfeita.</div>
 </div>
 
-<div class="func">
+<div class="func com-fig">
   <header><span class="n">3.1</span><span class="t">Assistente de substituição</span><span class="rf">RF-015</span></header>
   <div class="meta"><span><b>Onde</b> Simulação ▸ Estrutura ▸ botão ⇄ na linha</span><span><b>Quem</b> Custos · Controladoria · Compras · Industrial · PCP</span></div>
   <div class="corpo">
     <p>Abre um assistente de quatro etapas: escolher a posição, escolher o substituto, definir a
     proporção e conferir a prévia. Nada é gravado antes da confirmação final.</p>
     <p>A ação é oferecida em qualquer linha da estrutura — matéria-prima ou intermediário.</p>
+    <div class="figura"><img src="figuras-func/f05-assistente.png" style="width:97.3mm;" alt=""><div class="leg"><b>Figura 7</b> — Assistente de substituição: tipo, item substituto, proporção e quantidades, e a prévia do efeito antes de aplicar.</div></div>
   </div>
 </div>
 
@@ -387,7 +409,7 @@ ela aparece destacada ao final da ficha.</p>
   </div>
 </div>
 
-<div class="func">
+<div class="func com-fig">
   <header><span class="n">3.5</span><span class="t">Transparência das alternativas</span><span class="rf">RF-019</span></header>
   <div class="meta"><span><b>Onde</b> Simulação ▸ Estrutura</span><span><b>Quem</b> todos (consulta)</span></div>
   <div class="corpo">
@@ -395,6 +417,7 @@ ela aparece destacada ao final da ficha.</p>
     quantidade e CI% próprio. O item original fica marcado como tal, os substitutos também.</p>
     <p>Em nenhum momento o sistema esconde o que foi trocado — quem abrir o cenário depois enxerga a
     decisão inteira.</p>
+    <div class="figura"><img src="figuras-func/f07-alternativas.png" style="width:184.0mm;" alt=""><div class="leg"><b>Figura 8</b> — Posição substituída: o item original permanece listado com 0% e o substituto aparece com a sua proporção.</div></div>
   </div>
 </div>
 
@@ -461,6 +484,8 @@ ela aparece destacada ao final da ficha.</p>
   <h2>4 · Validadores da estrutura</h2>
   <div class="intro">O simulador não deixa consolidar um número apoiado em estrutura inconsistente.
   Os validadores rodam continuamente e distinguem o que <b>bloqueia</b> do que apenas <b>avisa</b>.</div>
+
+    <div class="figura tela"><img src="figuras-func/f08-validacao.png" style="width:160.0mm;" alt=""><div class="leg"><b>Figura 9</b> — Diagnóstico consolidado: achados agrupados por natureza, com erros e avisos.</div></div>
 </div>
 
 <div class="func">
@@ -569,6 +594,8 @@ ela aparece destacada ao final da ficha.</p>
   <div class="intro">A receita é patrimônio técnico: no uso normal ela não se altera. O modo
   avançado abre essa porta de forma explícita, e tudo que passa por ela depende de validação técnica
   antes de virar decisão.</div>
+
+    <div class="figura tela"><img src="figuras-func/f09-governanca.png" style="width:160.0mm;" alt=""><div class="leg"><b>Figura 10</b> — Governança: modo de edição, ciclo de governança, pontos alterados, validações técnicas e direcionamentos.</div></div>
 </div>
 
 <div class="func">
@@ -642,7 +669,7 @@ ela aparece destacada ao final da ficha.</p>
   </div>
 </div>
 
-<div class="func">
+<div class="func com-fig">
   <header><span class="n">5.6</span><span class="t">Matriz de permissões</span><span class="rf">RF-039</span></header>
   <div class="meta"><span><b>Onde</b> Permissões</span><span><b>Quem</b> todos (consulta)</span></div>
   <div class="corpo">
@@ -652,6 +679,7 @@ ela aparece destacada ao final da ficha.</p>
     <p>O topo mostra o seu perfil, sua atribuição e a lista das suas capacidades. A matriz é derivada
     da <b>mesma fonte</b> que o servidor usa para autorizar cada chamada — a tela nunca diverge da
     regra aplicada.</p>
+    <div class="figura"><img src="figuras-func/f12-permissoes.png" style="width:174.5mm;" alt=""><div class="leg"><b>Figura 11</b> — Matriz de permissões: as 10 áreas nas linhas, as 21 capacidades nas colunas, a área do usuário destacada.</div></div>
   </div>
 </div>
 
@@ -661,6 +689,8 @@ ela aparece destacada ao final da ficha.</p>
   <h2>6 · Alterações em massa</h2>
   <div class="intro">Quando a decisão vale para o portfólio inteiro — «e se trocássemos a lata em
   todos os SKUs?» — a operação em lote evita repetir a mesma troca dezenas de vezes.</div>
+
+    <div class="figura tela"><img src="figuras-func/f13-massa.png" style="width:160.0mm;" alt=""><div class="leg"><b>Figura 12</b> — Alterações em massa: grupo de insumo, substituto, proporção e estruturas alcançadas.</div></div>
 </div>
 
 <div class="func">
@@ -694,13 +724,14 @@ ela aparece destacada ao final da ficha.</p>
   </div>
 </div>
 
-<div class="func">
+<div class="func com-fig">
   <header><span class="n">6.4</span><span class="t">Prévia do lote</span><span class="rf">RF-043</span></header>
   <div class="meta"><span><b>Onde</b> Alterações em massa ▸ prévia</span><span><b>Quem</b> todos (consulta)</span></div>
   <div class="corpo">
     <p>Antes de aplicar, a prévia lista <b>produto a produto</b> o CI% antes, o CI% depois e a
     variação em pontos percentuais, destacando quem muda de faixa.</p>
     <p>É onde se percebe que uma troca boa para a média pode piorar um SKU específico.</p>
+    <div class="figura"><img src="figuras-func/f14-massa-previa.png" style="width:184.0mm;" alt=""><div class="leg"><b>Figura 13</b> — Prévia do lote, produto a produto: CI% antes e depois, variação e mudança de faixa.</div></div>
   </div>
 </div>
 
@@ -730,6 +761,8 @@ ela aparece destacada ao final da ficha.</p>
   <h2>7 · Origem e conteúdo de importação</h2>
   <div class="intro">É aqui que o Fiscal determina o que cada item carrega de conteúdo importado — a
   informação que alimenta o numerador do CI%.</div>
+
+    <div class="figura tela"><img src="figuras-func/f15-origem.png" style="width:160.0mm;" alt=""><div class="leg"><b>Figura 14</b> — Origem e conteúdo: classificação adotada, origem do cadastro, conteúdo e CST sugerido por item.</div></div>
 </div>
 
 <div class="func">
@@ -811,6 +844,8 @@ ela aparece destacada ao final da ficha.</p>
   <h2>8 · Simulação cambial</h2>
   <div class="intro">A cotação entra no custo de todo insumo importado. Esta seção permite testar
   hipóteses cambiais e medir a exposição do portfólio a cada moeda.</div>
+
+    <div class="figura tela"><img src="figuras-func/f16-cambio.png" style="width:160.0mm;" alt=""><div class="leg"><b>Figura 15</b> — Câmbio: cotação no cenário frente à referência da carga, insumos vinculados e efeito no custo FCI.</div></div>
 </div>
 
 <div class="func">
@@ -846,7 +881,7 @@ ela aparece destacada ao final da ficha.</p>
   </div>
 </div>
 
-<div class="func">
+<div class="func com-fig">
   <header><span class="n">8.4</span><span class="t">Alternativa cadastral</span><span class="rf">RF-055</span></header>
   <div class="meta"><span><b>Onde</b> Simulação ▸ Câmbio ▸ ＋ Incluir alternativa cadastral</span><span><b>Quem</b> Custos · Controladoria · Compras</span></div>
   <div class="corpo">
@@ -860,6 +895,7 @@ ela aparece destacada ao final da ficha.</p>
     </ul>
     <p>A alternativa fica imediatamente disponível como substituto nas estruturas deste cenário e
     aparece entre os pontos alterados submetidos à validação técnica.</p>
+    <div class="figura"><img src="figuras-func/f18-alternativa.png" style="width:167.6mm;" alt=""><div class="leg"><b>Figura 16</b> — Formulário da alternativa cadastral: item de referência, fornecedor, moeda, cotação e custos de importação.</div></div>
     <div class="regra"><b>Nada sai do cenário.</b> A alternativa e o fornecedor criados não aparecem
     em outros cenários nem no cadastro oficial.</div>
   </div>
@@ -871,15 +907,18 @@ ela aparece destacada ao final da ficha.</p>
   <h2>9 · Cálculo do CI% e enquadramento</h2>
   <div class="intro">O coração do simulador. Esta seção reúne a fórmula, a memória de cálculo
   demonstrável e o enquadramento tributário resultante.</div>
+
+    <div class="figura tela"><img src="figuras-func/f19-calculo.png" style="width:160.0mm;" alt=""><div class="leg"><b>Figura 17</b> — Cálculo: memória do CI%, enquadramento, impacto no ICMS-ST e maiores contribuições.</div></div>
 </div>
 
-<div class="func">
+<div class="func com-fig">
   <header><span class="n">9.1</span><span class="t">Fórmula e versão</span><span class="rf">RF-056</span></header>
   <div class="meta"><span><b>Onde</b> Simulação ▸ Cálculo (memória)</span><span><b>Quem</b> todos (consulta)</span></div>
   <div class="corpo">
     <p>A memória de cálculo demonstra o resultado linha a linha, da parcela importada até o CI%
     final, e identifica a <b>versão da fórmula</b> aplicada — registrada no cenário para que um
     número antigo continue explicável mesmo depois de a regra mudar.</p>
+    <div class="figura"><img src="figuras-func/f20-memoria.png" style="width:119.0mm;" alt=""><div class="leg"><b>Figura 18</b> — Memória de cálculo: da parcela importada ao CI%, com a versão da fórmula aplicada.</div></div>
     <div class="regra"><b>RN-01.</b> CI% = parcela importada ÷ denominador × 100.</div>
   </div>
 </div>
@@ -906,7 +945,7 @@ ela aparece destacada ao final da ficha.</p>
   </div>
 </div>
 
-<div class="func">
+<div class="func com-fig">
   <header><span class="n">9.4</span><span class="t">Valor aduaneiro</span><span class="rf">RF-059</span></header>
   <div class="meta"><span><b>Onde</b> Simulação ▸ Câmbio ▸ composição do item</span><span><b>Quem</b> Custos · Controladoria · Compras · Fiscal</span></div>
   <div class="corpo">
@@ -917,6 +956,7 @@ ela aparece destacada ao final da ficha.</p>
       <li><b>II</b> (imposto de importação), <b>IPI de importação</b> e <b>PIS/COFINS de importação</b>.</li>
     </ul>
     <p>A soma é o custo FCI do insumo importado.</p>
+    <div class="figura"><img src="figuras-func/f17-aduaneiro.png" style="width:184.0mm;" alt=""><div class="leg"><b>Figura 19</b> — Composição do valor aduaneiro de um item em dólar, convertida pela cotação do cenário.</div></div>
   </div>
 </div>
 
@@ -975,13 +1015,14 @@ ela aparece destacada ao final da ficha.</p>
   </div>
 </div>
 
-<div class="func">
+<div class="func com-fig">
   <header><span class="n">9.9</span><span class="t">CI% sempre visível</span><span class="rf">RF-064</span></header>
   <div class="meta"><span><b>Onde</b> topo fixo da simulação</span><span><b>Quem</b> todos (consulta)</span></div>
   <div class="corpo">
     <p>O CI% do produto selecionado, o enquadramento e a alíquota ficam fixos no topo,
     <b>visíveis em todas as abas</b>. Você nunca precisa voltar ao Cálculo para saber onde está.</p>
     <p>Ao lado, o CI% médio do cenário e quantos produtos estão acima de 40%.</p>
+    <div class="figura"><img src="figuras-func/f21-topo.png" style="width:184.0mm;" alt=""><div class="leg"><b>Figura 20</b> — Topo fixo da simulação: CI% do produto, enquadramento e alíquota, visíveis em todas as abas.</div></div>
   </div>
 </div>
 
@@ -1001,6 +1042,8 @@ ela aparece destacada ao final da ficha.</p>
   <h2>10 · Volumes, preços e destinos</h2>
   <div class="intro">É aqui que o denominador do CI% é construído. Mudar o mix de UF ou o preço
   altera o enquadramento sem tocar em um único insumo — a alavanca do Pricing.</div>
+
+    <div class="figura tela"><img src="figuras-func/f22-volumes.png" style="width:160.0mm;" alt=""><div class="leg"><b>Figura 21</b> — Volumes e destinos: volume e preço por UF, peso de cada destino e sensibilidade.</div></div>
 </div>
 
 <div class="func">
@@ -1084,6 +1127,8 @@ ela aparece destacada ao final da ficha.</p>
   <h2>11 · Comparação de cenários</h2>
   <div class="intro">Coloca hipóteses lado a lado, explica de onde vem cada diferença e permite
   ajustar sem sair da tela.</div>
+
+    <div class="figura tela"><img src="figuras-func/f23-comparacao.png" style="width:160.0mm;" alt=""><div class="leg"><b>Figura 22</b> — Matriz de comparação: a troca do rótulo tira a Água Mineral de 58,0% para 39,5% — sai da alíquota de 4%.</div></div>
 </div>
 
 <div class="func">
@@ -1106,12 +1151,13 @@ ela aparece destacada ao final da ficha.</p>
   </div>
 </div>
 
-<div class="func">
+<div class="func com-fig">
   <header><span class="n">11.3</span><span class="t">Drill-down até o insumo</span><span class="rf">RF-075</span></header>
   <div class="meta"><span><b>Onde</b> Comparação ▸ árvore</span><span><b>Quem</b> todos (consulta)</span></div>
   <div class="corpo">
     <p>Selecionado um produto, a árvore desce pela estrutura comparando os cenários nível a nível,
     até a matéria-prima. Mostra <b>onde</b> a diferença nasce, não apenas que ela existe.</p>
+    <div class="figura"><img src="figuras-func/f24-drill.png" style="width:133.4mm;" alt=""><div class="leg"><b>Figura 23</b> — Detalhamento até o insumo: a contribuição de cada componente, em pontos percentuais.</div></div>
   </div>
 </div>
 
@@ -1136,13 +1182,14 @@ ela aparece destacada ao final da ficha.</p>
   </div>
 </div>
 
-<div class="func">
+<div class="func com-fig">
   <header><span class="n">11.6</span><span class="t">Edição sem sair da tela</span><span class="rf">RF-078</span></header>
   <div class="meta"><span><b>Onde</b> Comparação ▸ painel lateral</span><span><b>Quem</b> conforme a premissa editada</span></div>
   <div class="corpo">
     <p>Clicar no cabeçalho de um cenário abre um painel lateral que permite ajustar premissas —
     cotação, preço, proporção, insumo — <b>sem abandonar a comparação</b>.</p>
     <p>Cenário congelado abre o painel em modo consulta, com o motivo declarado.</p>
+    <div class="figura"><img src="figuras-func/f25-painel.png" style="width:174.5mm;" alt=""><div class="leg"><b>Figura 24</b> — Painel lateral de premissas, aberto pelo cabeçalho da coluna, sem sair da comparação.</div></div>
   </div>
 </div>
 
@@ -1155,13 +1202,14 @@ ela aparece destacada ao final da ficha.</p>
   </div>
 </div>
 
-<div class="func">
+<div class="func com-fig">
   <header><span class="n">11.8</span><span class="t">Análise assistida</span><span class="rf">RF-080</span></header>
   <div class="meta"><span><b>Onde</b> Comparação ▸ Análise assistida</span><span><b>Quem</b> todos (consulta)</span></div>
   <div class="corpo">
     <p>Uma conversa sobre o recorte em tela: pergunte em texto livre e o sistema responde a partir
     dos dados dos cenários selecionados. O histórico fica guardado por recorte e pode ser limpo.</p>
     <p>As respostas são derivadas do resultado calculado — não há estimativa nem texto genérico.</p>
+    <div class="figura"><img src="figuras-func/f26-analise.png" style="width:174.5mm;" alt=""><div class="leg"><b>Figura 25</b> — Análise assistida: pergunta, resposta com os dados citados e as sete análises prontas.</div></div>
   </div>
 </div>
 
@@ -1194,6 +1242,8 @@ ela aparece destacada ao final da ficha.</p>
   <h2>12 · Alertas e relatório executivo</h2>
   <div class="intro">O simulador não espera que alguém note o problema: compara o cenário com a
   ficha vigente e avisa, dizendo a quem cabe tratar.</div>
+
+    <div class="figura tela"><img src="figuras-func/f27-alertas.png" style="width:160.0mm;" alt=""><div class="leg"><b>Figura 26</b> — Alertas: mudança de faixa, reemissão, risco fiscal e área responsável por cada um.</div></div>
 </div>
 
 <div class="func">
@@ -1237,7 +1287,7 @@ ela aparece destacada ao final da ficha.</p>
   </div>
 </div>
 
-<div class="func">
+<div class="func com-fig">
   <header><span class="n">12.5</span><span class="t">Relatório executivo</span><span class="rf">RF-087</span></header>
   <div class="meta"><span><b>Onde</b> Relatório</span><span><b>Quem</b> todos (consulta)</span></div>
   <div class="corpo">
@@ -1252,10 +1302,11 @@ ela aparece destacada ao final da ficha.</p>
       importada, denominador, ICMS-ST e maiores contribuições;</li>
       <li><b>Alertas</b> com área responsável e base legal.</li>
     </ul>
+    <div class="figura"><img src="figuras-func/f28-relatorio.png" style="width:174.5mm;" alt=""><div class="leg"><b>Figura 27</b> — Relatório executivo: identificação do cenário, premissas e indicadores.</div></div>
   </div>
 </div>
 
-<div class="func">
+<div class="func com-fig">
   <header><span class="n">12.6</span><span class="t">Direcionamentos por área</span><span class="rf">RF-088</span></header>
   <div class="meta"><span><b>Onde</b> Relatório ▸ Direcionamentos</span><span><b>Quem</b> todos (consulta)</span></div>
   <div class="corpo">
@@ -1265,6 +1316,7 @@ ela aparece destacada ao final da ficha.</p>
     <p>Os automáticos derivam do resultado: para um produto acima de 40%, o sistema indica a Compras
     quais componentes atacar, a Pricing o efeito no preço líquido, e ao Fiscal a confirmação de CST
     e reemissão.</p>
+    <div class="figura"><img src="figuras-func/f29-direcionamentos.png" style="width:184.0mm;" alt=""><div class="leg"><b>Figura 28</b> — Direcionamentos em blocos por área, cada item com prioridade e origem.</div></div>
   </div>
 </div>
 
@@ -1285,6 +1337,8 @@ ela aparece destacada ao final da ficha.</p>
   <h2>13 · Dados mestres, integrações e parâmetros</h2>
   <div class="intro">A camada que a TI administra: de onde vêm os dados e quais constantes o motor
   usa. Visível a todos, editável apenas pelo Administrador.</div>
+
+    <div class="figura tela"><img src="figuras-func/f30-integracoes.png" style="width:160.0mm;" alt=""><div class="leg"><b>Figura 29</b> — Integrações: conexão, conector, mapeamento e situação da sincronização de cada fonte.</div></div>
 </div>
 
 <div class="func">
@@ -1300,7 +1354,7 @@ ela aparece destacada ao final da ficha.</p>
   </div>
 </div>
 
-<div class="func">
+<div class="func com-fig">
   <header><span class="n">13.2</span><span class="t">Mapeamento variável → tabela · campo</span><span class="rf">RF-091</span></header>
   <div class="meta"><span><b>Onde</b> Integrações ▸ Ver mapeamento</span><span><b>Quem</b> TI (Administrador)</span></div>
   <div class="corpo">
@@ -1308,6 +1362,7 @@ ela aparece destacada ao final da ficha.</p>
     exemplo <code>produto.codigo → SB1.B1_COD</code> ou <code>cst.cst → SD1.D1_CLASFIS</code>.</p>
     <p>É o que torna a integração abstrata: mudou o nome de um campo na origem, ajusta-se o
     mapeamento sem tocar em código.</p>
+    <div class="figura"><img src="figuras-func/f31-mapeamento.png" style="width:83.7mm;" alt=""><div class="leg"><b>Figura 30</b> — Mapeamento das variáveis da fonte para tabela e campo de origem.</div></div>
   </div>
 </div>
 
@@ -1353,12 +1408,13 @@ ela aparece destacada ao final da ficha.</p>
   </div>
 </div>
 
-<div class="func">
+<div class="func com-fig">
   <header><span class="n">13.7</span><span class="t">Parâmetros do motor</span><span class="rf">RF-096</span></header>
   <div class="meta"><span><b>Onde</b> Parâmetros ▸ MV_FCI</span><span><b>Quem</b> TI (Administrador)</span></div>
   <div class="corpo">
     <p>Constantes do cálculo, editáveis sem alterar código e com <b>histórico de alterações</b>:
     versão da fórmula, MVA, alíquota interna e demais parâmetros do ICMS-ST.</p>
+    <div class="figura"><img src="figuras-func/f32-parametros.png" style="width:174.5mm;" alt=""><div class="leg"><b>Figura 31</b> — Parâmetros mestres: motor, alíquotas, faixas, gatilho e histórico de alterações.</div></div>
   </div>
 </div>
 
@@ -1392,7 +1448,7 @@ ela aparece destacada ao final da ficha.</p>
   </div>
 </div>
 
-<div class="func">
+<div class="func com-fig">
   <header><span class="n">13.11</span><span class="t">Restrição de administração</span><span class="rf">RF-100</span></header>
   <div class="meta"><span><b>Onde</b> Integrações · Parâmetros · Usuários</span><span><b>Quem</b> TI (Administrador)</span></div>
   <div class="corpo">
@@ -1401,6 +1457,7 @@ ela aparece destacada ao final da ficha.</p>
     <p>A regra vale igualmente pela API: a tentativa de alterar sem permissão devolve mensagem
     nomeando a ação, o perfil ativo e a área responsável, lembrando que a consulta permanece
     liberada.</p>
+    <div class="figura"><img src="figuras-func/f33-consulta.png" style="width:174.5mm;" alt=""><div class="leg"><b>Figura 32</b> — Perfil sem permissão em Integrações: tudo visível, campos desabilitados, motivo declarado no alto.</div></div>
   </div>
 </div>
 
