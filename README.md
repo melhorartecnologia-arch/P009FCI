@@ -41,6 +41,8 @@ Documentos do projeto:
   `docs/manual/funcionalidades.html`)
 - [`docs/audio/`](docs/audio/) — **guia em áudio** de 29 minutos para acompanhar o manual de
   funcionalidades, com capítulos marcados e transcrição
+- [`docs/video/`](docs/video/) — **vídeo de instrução** de 29 minutos gravado na aplicação real,
+  com capítulos e legendas
 - [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md) — modelo de dados, motor e contrato da API
 - [`docs/RASTREABILIDADE.md`](docs/RASTREABILIDADE.md) — matriz requisito × implementação × teste
 - [`docs/DEPLOY_LIGHTSAIL.md`](docs/DEPLOY_LIGHTSAIL.md) · [`docs/DEPLOY_VPS.md`](docs/DEPLOY_VPS.md) — instalação

@@ -1,0 +1,1655 @@
+1
+00:00:05,072 --> 00:00:10,917
+Olá, e bem-vindo ao vídeo de instrução do
+Simulador FCI da Cervejaria Cidade Imperial.
+
+2
+00:00:11,417 --> 00:00:16,620
+Nos próximos cerca de trinta minutos, vamos
+usar o sistema de verdade, na tela, do
+
+3
+00:00:16,620 --> 00:00:20,745
+primeiro acesso até o relatório que vai para a
+decisão executiva.
+
+4
+00:00:21,245 --> 00:00:25,860
+Tudo o que você vai ver é a aplicação
+funcionando, com dados de demonstração.
+
+5
+00:00:27,160 --> 00:00:30,567
+Antes de começar, um aviso que vale para todo
+o vídeo.
+
+6
+00:00:31,067 --> 00:00:35,646
+O simulador é um ambiente de apoio à decisão,
+sem validade fiscal.
+
+7
+00:00:36,146 --> 00:00:42,016
+Ele não gera, não assina e não transmite a
+Ficha de Conteúdo de Importação oficial, e não
+
+8
+00:00:42,016 --> 00:00:44,325
+altera nenhum cadastro do Protheus.
+
+9
+00:00:44,825 --> 00:00:50,118
+Os números que ele produz orientam compras,
+preço e planejamento, e passam pela validação
+
+10
+00:00:50,118 --> 00:00:52,853
+do time tributário antes de virarem obrigação.
+
+11
+00:00:54,153 --> 00:00:58,257
+À esquerda fica o menu, que acompanha você em
+todas as telas.
+
+12
+00:00:58,757 --> 00:01:05,175
+Cenários, Simulação, Comparação, Alertas e
+Relatório são as telas do trabalho do dia a
+
+13
+00:01:05,175 --> 00:01:05,473
+dia.
+
+14
+00:01:05,973 --> 00:01:11,899
+Logo abaixo ficam os dados mestres:
+Integrações, Parâmetros e Permissões.
+
+15
+00:01:12,399 --> 00:01:17,792
+E no rodapé do menu aparece quem está
+conectado, com a sua área e o seu perfil.
+
+16
+00:01:19,092 --> 00:01:24,689
+Ao longo do vídeo, uma mesma história vai se
+repetir: a Água Mineral de um litro e meio,
+
+17
+00:01:24,689 --> 00:01:30,221
+que hoje está acima da fronteira de quarenta
+por cento, e as hipóteses para trazê-la de
+
+18
+00:01:30,221 --> 00:01:30,603
+volta.
+
+19
+00:01:31,103 --> 00:01:36,274
+E o Manual de Funcionalidades acompanha este
+vídeo, com uma ficha para cada botão, para
+
+20
+00:01:36,274 --> 00:01:38,236
+quando você quiser se aprofundar.
+
+21
+00:01:46,834 --> 00:01:53,236
+Antes de clicar em qualquer coisa, vale
+entender o que o simulador calcula. São poucos
+
+22
+00:01:53,236 --> 00:01:56,139
+conceitos, e todo o resto deriva deles.
+
+23
+00:01:56,639 --> 00:02:02,357
+O número central do sistema é o percentual de
+conteúdo de importação: de tudo o que compõe
+
+24
+00:02:02,357 --> 00:02:04,899
+um produto, quanto veio de fora do país.
+
+25
+00:02:05,399 --> 00:02:07,575
+Esse percentual é uma divisão.
+
+26
+00:02:08,075 --> 00:02:13,227
+Em cima fica a parcela importada, que é a soma
+do custo dos componentes de origem
+
+27
+00:02:13,227 --> 00:02:13,990
+estrangeira.
+
+28
+00:02:14,490 --> 00:02:20,341
+Embaixo fica o denominador, que por padrão é o
+preço médio de venda nas saídas para outros
+
+29
+00:02:20,341 --> 00:02:23,331
+estados, ponderado pelo volume de cada estado.
+
+30
+00:02:23,831 --> 00:02:27,749
+Parcela importada dividida pelo denominador,
+vezes cem.
+
+31
+00:02:29,049 --> 00:02:34,964
+Por que ele importa tanto? Porque define a
+alíquota do ICMS nas vendas interestaduais.
+
+32
+00:02:35,464 --> 00:02:40,708
+Até quarenta por cento de conteúdo importado,
+o produto é tratado como nacional, e a
+
+33
+00:02:40,708 --> 00:02:44,954
+alíquota segue a regra normal do destino, de
+sete ou doze por cento.
+
+34
+00:02:45,454 --> 00:02:50,289
+Acima de quarenta por cento, a alíquota
+interestadual cai para quatro por cento.
+
+35
+00:02:50,789 --> 00:02:55,625
+E acima de setenta por cento, o produto passa
+a ser equiparado a importado.
+
+36
+00:02:56,125 --> 00:03:01,862
+Essa fronteira de quarenta por cento é a que o
+sistema destaca o tempo todo, porque mudar de
+
+37
+00:03:01,862 --> 00:03:07,101
+lado dela muda o crédito de ICMS do cliente e,
+com isso, a competitividade do preço.
+
+38
+00:03:08,401 --> 00:03:10,671
+O último conceito é a cascata.
+
+39
+00:03:11,171 --> 00:03:17,675
+Uma cerveja em lata, como esta IPA, é feita de
+um produto intermediário, o mosto, e de
+
+40
+00:03:17,675 --> 00:03:21,381
+matérias-primas, como a lata, a tampa e o
+rótulo.
+
+41
+00:03:21,881 --> 00:03:24,325
+O cálculo sobe de baixo para cima.
+
+42
+00:03:24,825 --> 00:03:31,155
+Primeiro, o sistema apura o conteúdo importado
+do mosto, a partir dos insumos dele, que
+
+43
+00:03:31,155 --> 00:03:33,410
+aparecem logo abaixo, recuados.
+
+44
+00:03:33,910 --> 00:03:40,693
+Depois, o mosto entra no produto acabado com
+um peso que depende da sua faixa: até quarenta
+
+45
+00:03:40,693 --> 00:03:46,954
+por cento, peso zero; entre quarenta e
+setenta, metade do custo; acima de setenta, o
+
+46
+00:03:46,954 --> 00:03:47,998
+custo inteiro.
+
+47
+00:03:48,498 --> 00:03:54,042
+Esse peso é o fator da cascata, e aparece
+aqui, embaixo do percentual de cada linha.
+
+48
+00:03:54,542 --> 00:04:00,574
+Com esses três conceitos, o percentual, a
+fronteira de quarenta por cento e a cascata,
+
+49
+00:04:00,574 --> 00:04:03,800
+você já entende tudo o que o simulador mostra.
+
+50
+00:04:12,220 --> 00:04:15,615
+Para entrar, abra o endereço do sistema no
+navegador.
+
+51
+00:04:16,115 --> 00:04:19,789
+Informe o seu e-mail corporativo e a senha que
+a TI enviou.
+
+52
+00:04:20,289 --> 00:04:21,456
+Clique em Entrar.
+
+53
+00:04:21,956 --> 00:04:25,618
+No primeiro acesso, peça à TI a troca da senha
+inicial.
+
+54
+00:04:26,918 --> 00:04:29,257
+Entramos com o perfil de Pricing.
+
+55
+00:04:29,757 --> 00:04:34,903
+O que você pode fazer dentro do sistema
+depende da sua área, e cada área tem um
+
+56
+00:04:34,903 --> 00:04:35,359
+perfil.
+
+57
+00:04:35,859 --> 00:04:42,383
+Custos, Pricing, Compras e Fiscal são
+simuladores: montam e ajustam hipóteses, cada
+
+58
+00:04:42,383 --> 00:04:44,270
+um na sua especialidade.
+
+59
+00:04:44,770 --> 00:04:51,614
+Controladoria e a equipe de qualidade, o SGI,
+são validadores. Industrial e PCP são
+
+60
+00:04:51,614 --> 00:04:55,572
+especialistas, que cuidam da receita do
+produto.
+
+61
+00:04:56,072 --> 00:05:00,803
+Negócio aprova, e a TI administra as
+integrações e os parâmetros.
+
+62
+00:05:01,303 --> 00:05:07,462
+Essa matriz completa, de quem pode o quê, fica
+na tela Permissões, aberta a todos.
+
+63
+00:05:08,762 --> 00:05:14,456
+Agora, o princípio mais importante do sistema
+inteiro: a consulta é sempre liberada.
+
+64
+00:05:14,956 --> 00:05:21,230
+Qualquer pessoa vê todos os cenários,
+cálculos, comparações e relatórios. O perfil
+
+65
+00:05:21,230 --> 00:05:24,749
+restringe apenas alterar e decidir, nunca ver.
+
+66
+00:05:25,248 --> 00:05:29,677
+E quando uma ação não cabe ao seu perfil, o
+sistema não esconde o botão.
+
+67
+00:05:30,177 --> 00:05:36,359
+Ele mostra o botão desabilitado e, ao passar o
+mouse, explica qual permissão falta, lembrando
+
+68
+00:05:36,359 --> 00:05:38,553
+que a consulta continua liberada.
+
+69
+00:05:39,053 --> 00:05:45,804
+Aqui, o Pricing não cria cenários: essa ação é
+de áreas como Custos e Controladoria, e a tela
+
+70
+00:05:45,804 --> 00:05:47,546
+Permissões mostra todas.
+
+71
+00:05:48,046 --> 00:05:52,335
+Assim, você nunca descobre uma restrição
+depois de tentar salvar.
+
+72
+00:05:59,892 --> 00:06:03,206
+Esta é a tela inicial, o painel de cenários.
+
+73
+00:06:03,706 --> 00:06:08,341
+O cenário é a unidade de trabalho do
+simulador: uma cópia isolada de toda a
+
+74
+00:06:08,341 --> 00:06:12,976
+estrutura de produtos e premissas, sobre a
+qual você experimenta à vontade.
+
+75
+00:06:13,476 --> 00:06:18,381
+Nada do que você muda num cenário afeta outro
+cenário, nem o cadastro oficial.
+
+76
+00:06:19,681 --> 00:06:22,078
+Cada cenário aparece como um cartão.
+
+77
+00:06:22,578 --> 00:06:27,228
+Repare nos números de cada cartão: o
+percentual médio de conteúdo importado,
+
+78
+00:06:27,228 --> 00:06:32,734
+quantos produtos estão acima de quarenta por
+cento e uma barra colorida com a distribuição
+
+79
+00:06:32,734 --> 00:06:33,346
+por faixa.
+
+80
+00:06:33,846 --> 00:06:39,053
+Verde para até quarenta, dourado entre
+quarenta e setenta, vermelho acima de setenta.
+
+81
+00:06:39,553 --> 00:06:45,340
+Esses números são recalculados toda vez que a
+tela abre. Nunca são um valor guardado que
+
+82
+00:06:45,340 --> 00:06:46,524
+possa estar velho.
+
+83
+00:06:47,824 --> 00:06:52,450
+Para achar um cenário, use a busca: digite
+parte do nome ou o código.
+
+84
+00:06:52,950 --> 00:06:58,830
+A lista filtra enquanto você digita. Para ver
+todos de novo, basta apagar a busca.
+
+85
+00:07:00,130 --> 00:07:05,906
+Vamos criar um cenário. Clique no botão
+dourado, Novo cenário, no alto da tela.
+
+86
+00:07:06,406 --> 00:07:10,545
+Informe um nome. Aqui, Revisão mensal de
+janeiro.
+
+87
+00:07:11,044 --> 00:07:16,623
+Escolha o tipo, que pode ser orçamento anual
+ou revisão mensal, e informe o ciclo.
+
+88
+00:07:17,123 --> 00:07:18,812
+Clique em Criar cenário.
+
+89
+00:07:19,312 --> 00:07:25,706
+O sistema dá um código único ao cenário,
+coloca na versão um, registra você como autor
+
+90
+00:07:25,706 --> 00:07:32,249
+e, na mesma operação, carrega toda a estrutura
+das fontes integradas: produtos, insumos,
+
+91
+00:07:32,249 --> 00:07:34,851
+custos, câmbio e vendas por estado.
+
+92
+00:07:35,351 --> 00:07:38,526
+Você não digita nada: a estrutura chega
+pronta.
+
+93
+00:07:39,826 --> 00:07:43,802
+De volta ao painel, cada cartão tem mais dois
+botões úteis.
+
+94
+00:07:44,302 --> 00:07:49,837
+O primeiro duplica o cenário como nova versão,
+mantendo o original intacto. É o caminho
+
+95
+00:07:49,837 --> 00:07:53,909
+natural para testar uma variação sem perder a
+hipótese anterior.
+
+96
+00:07:54,409 --> 00:07:56,376
+O segundo abre o histórico.
+
+97
+00:07:56,876 --> 00:08:02,362
+O painel mostra a situação atual do cenário,
+as versões derivadas dele e tudo o que
+
+98
+00:08:02,362 --> 00:08:05,403
+aconteceu, com quem fez, quando e o que mudou.
+
+99
+00:08:05,903 --> 00:08:11,958
+É a trilha de auditoria: se alguém perguntar
+por que um número mudou, a resposta está aqui.
+
+100
+00:08:19,764 --> 00:08:25,567
+Para trabalhar num cenário, clique em Abrir
+simulação, no cartão. Vamos abrir a revisão de
+
+101
+00:08:25,567 --> 00:08:27,502
+janeiro que acabamos de criar.
+
+102
+00:08:28,002 --> 00:08:32,268
+A tela de simulação tem oito abas, e a
+primeira é a Estrutura.
+
+103
+00:08:32,768 --> 00:08:37,685
+Repare em duas coisas no topo, porque elas
+acompanham você em todas as abas.
+
+104
+00:08:38,185 --> 00:08:44,494
+À esquerda, a lista para escolher o produto
+acabado em análise. Escolha a Água Mineral.
+
+105
+00:08:44,994 --> 00:08:50,070
+À direita, em destaque, o percentual de
+conteúdo importado do produto, com o
+
+106
+00:08:50,070 --> 00:08:52,407
+enquadramento e a alíquota ao lado.
+
+107
+00:08:52,907 --> 00:08:59,170
+Este quadro fica fixo, e qualquer mudança, em
+qualquer aba, atualiza o número na hora.
+
+108
+00:08:59,670 --> 00:09:04,851
+A Água Mineral está em cinquenta e oito por
+cento: acima da fronteira, na alíquota de
+
+109
+00:09:04,851 --> 00:09:05,887
+quatro por cento.
+
+110
+00:09:07,187 --> 00:09:10,907
+A estrutura em si é a receita do produto
+desdobrada.
+
+111
+00:09:11,407 --> 00:09:17,896
+Cada linha é um componente, com a quantidade,
+a origem, o fornecedor, o custo, o conteúdo
+
+112
+00:09:17,896 --> 00:09:21,177
+importado do componente e o fator da cascata.
+
+113
+00:09:21,677 --> 00:09:26,454
+A última coluna é a parcela importada que cada
+componente leva para o produto.
+
+114
+00:09:26,954 --> 00:09:33,031
+A garrafa PET e o rótulo metalizado são
+importados, e carregam quase toda a parcela.
+
+115
+00:09:33,531 --> 00:09:39,617
+Somando essa coluna, você chega exatamente à
+parcela importada do produto. O número fecha,
+
+116
+00:09:39,617 --> 00:09:41,849
+e você vê de onde veio cada real.
+
+117
+00:09:43,149 --> 00:09:46,324
+Repare que as quantidades aparecem com um
+cadeado.
+
+118
+00:09:46,824 --> 00:09:52,727
+No uso normal, a receita é protegida: ela veio
+do Protheus e não se altera por acidente.
+
+119
+00:09:53,227 --> 00:09:58,585
+Alterar a receita é possível, mas exige o modo
+avançado, que vamos ver daqui a pouco.
+
+120
+00:10:07,252 --> 00:10:12,591
+Agora, a funcionalidade que responde à
+pergunta mais comum do simulador: e se a gente
+
+121
+00:10:12,591 --> 00:10:13,910
+trocasse esse insumo?
+
+122
+00:10:14,410 --> 00:10:17,875
+Em cada linha da estrutura há um botão com
+duas setas.
+
+123
+00:10:18,375 --> 00:10:24,557
+Ele abre o assistente de substituição. Vamos
+usá-lo no rótulo metalizado da Água Mineral.
+
+124
+00:10:25,057 --> 00:10:29,160
+O assistente tem quatro etapas, todas na mesma
+janela.
+
+125
+00:10:29,660 --> 00:10:35,386
+Na primeira, você escolhe o tipo: integral,
+quando o substituto assume a posição inteira,
+
+126
+00:10:35,386 --> 00:10:39,697
+ou parcial, quando você divide a posição entre
+o original e o novo.
+
+127
+00:10:40,197 --> 00:10:42,211
+Aqui, vamos de integral.
+
+128
+00:10:42,711 --> 00:10:48,420
+Na segunda etapa, você escolhe o item
+substituto, numa lista que indica a natureza
+
+129
+00:10:48,420 --> 00:10:53,432
+de cada troca: mesmo grupo, importado por
+nacional, troca de fornecedor.
+
+130
+00:10:53,932 --> 00:10:56,202
+Escolha o Rótulo BOPP nacional.
+
+131
+00:10:56,702 --> 00:11:02,766
+Na terceira etapa, confira a proporção e as
+quantidades que cada item passa a consumir, em
+
+132
+00:11:02,766 --> 00:11:03,777
+unidades reais.
+
+133
+00:11:04,277 --> 00:11:07,174
+E, na quarta, a prévia do efeito.
+
+134
+00:11:08,474 --> 00:11:10,731
+A prévia é a parte mais valiosa.
+
+135
+00:11:11,231 --> 00:11:17,395
+Ela mostra o percentual atual, o simulado, a
+variação em pontos percentuais, a alíquota
+
+136
+00:11:17,395 --> 00:11:21,221
+resultante e, em destaque, se o produto muda
+de faixa.
+
+137
+00:11:21,721 --> 00:11:26,919
+A Água Mineral cai de cinquenta e oito para
+trinta e nove e meio por cento: fica abaixo da
+
+138
+00:11:26,919 --> 00:11:29,807
+fronteira, e a alíquota volta para doze por
+cento.
+
+139
+00:11:30,307 --> 00:11:35,996
+Nada foi gravado ainda. Você pode testar
+quantas opções quiser, e só aplica quando
+
+140
+00:11:35,996 --> 00:11:37,314
+estiver satisfeito.
+
+141
+00:11:37,814 --> 00:11:40,002
+Clique em Aplicar substituição.
+
+142
+00:11:42,502 --> 00:11:47,894
+O quadro do topo já mostra o novo percentual,
+e a alíquota de doze por cento.
+
+143
+00:11:48,394 --> 00:11:54,147
+E o rótulo original não desaparece: continua
+listado, com zero por cento, e o substituto
+
+144
+00:11:54,147 --> 00:11:56,828
+aparece logo abaixo, com a sua proporção.
+
+145
+00:11:57,328 --> 00:12:02,773
+O sistema nunca esconde o que foi trocado.
+Quem abrir este cenário daqui a seis meses
+
+146
+00:12:02,773 --> 00:12:04,439
+enxerga a decisão inteira.
+
+147
+00:12:04,939 --> 00:12:10,932
+E se você se arrepender, o botão Reverter ao
+original desfaz a troca, e o percentual volta
+
+148
+00:12:10,932 --> 00:12:12,131
+ao valor anterior.
+
+149
+00:12:20,644 --> 00:12:25,105
+O simulador não deixa você levar para a
+decisão um número apoiado numa estrutura
+
+150
+00:12:25,105 --> 00:12:25,886
+inconsistente.
+
+151
+00:12:26,386 --> 00:12:32,647
+Os validadores rodam o tempo todo e separam o
+que é erro, que bloqueia, do que é aviso, que
+
+152
+00:12:32,647 --> 00:12:33,473
+só sinaliza.
+
+153
+00:12:33,973 --> 00:12:40,263
+A aba Validação reúne tudo: no alto, a
+contagem de erros e de avisos; abaixo, cada
+
+154
+00:12:40,263 --> 00:12:43,255
+achado, com o produto e o item afetado.
+
+155
+00:12:43,755 --> 00:12:50,107
+Alguns exemplos. Se um grupo obrigatório da
+receita, como o rótulo ou a tampa, ficar
+
+156
+00:12:50,107 --> 00:12:56,687
+ausente, é erro. Se as proporções de uma
+posição substituída não somarem cem por cento,
+
+157
+00:12:56,687 --> 00:12:57,216
+também.
+
+158
+00:12:57,716 --> 00:13:03,196
+E se o código fiscal de origem de um item não
+combinar com a sua classificação, aparece um
+
+159
+00:13:03,196 --> 00:13:03,561
+aviso.
+
+160
+00:13:04,861 --> 00:13:09,464
+Agora, o modo avançado. Ele fica na aba
+Governança.
+
+161
+00:13:09,964 --> 00:13:16,617
+No modo padrão, a receita é protegida. No modo
+avançado, a quantidade dos componentes e o
+
+162
+00:13:16,617 --> 00:13:19,084
+custo industrial ficam editáveis.
+
+163
+00:13:19,584 --> 00:13:25,287
+Só Controladoria, Industrial e PCP ligam o
+modo avançado. Estamos com o perfil
+
+164
+00:13:25,287 --> 00:13:26,091
+Industrial.
+
+165
+00:13:26,591 --> 00:13:30,288
+Na estrutura, as quantidades agora estão
+liberadas.
+
+166
+00:13:30,788 --> 00:13:35,366
+Vamos ajustar a água da Água Mineral, de um
+litro e meio para um litro e cinquenta e
+
+167
+00:13:35,366 --> 00:13:35,693
+cinco.
+
+168
+00:13:36,193 --> 00:13:41,714
+A alteração gera um aviso novo, logo abaixo da
+linha. É o confronto imediato: o sistema
+
+169
+00:13:41,714 --> 00:13:45,521
+aponta apenas as inconsistências que aquela
+alteração criou.
+
+170
+00:13:46,021 --> 00:13:51,674
+Em vez de ler que há vários avisos no cenário,
+você vê qual deles a sua alteração acabou de
+
+171
+00:13:51,674 --> 00:13:53,724
+criar. Fica óbvio o que desfazer.
+
+172
+00:13:54,224 --> 00:13:59,837
+Quando a alteração cria um erro, uma janela
+pergunta se você quer manter ou desfazer. Aqui
+
+173
+00:13:59,837 --> 00:14:02,519
+é só um aviso, e a alteração é intencional.
+
+174
+00:14:03,819 --> 00:14:09,746
+Mas atenção: no modo avançado, toda alteração
+de receita depende de validação técnica antes
+
+175
+00:14:09,746 --> 00:14:11,765
+de o cenário ir para a decisão.
+
+176
+00:14:12,265 --> 00:14:18,030
+Na Governança, o sistema lista cada ponto
+alterado, com o valor que veio do Protheus e o
+
+177
+00:14:18,030 --> 00:14:19,144
+valor no cenário.
+
+178
+00:14:19,644 --> 00:14:22,157
+Clique em Submeter à validação técnica.
+
+179
+00:14:22,657 --> 00:14:30,519
+Agora, um validador de Industrial, PCP,
+Controladoria ou SGI aprova ou reprova. Vamos
+
+180
+00:14:30,519 --> 00:14:32,461
+ver pela tela do SGI.
+
+181
+00:14:32,961 --> 00:14:36,600
+A submissão aparece pendente, com os pontos
+alterados.
+
+182
+00:14:37,100 --> 00:14:42,719
+Clique em Aprovar. O sistema pede uma
+justificativa, que fica registrada no
+
+183
+00:14:42,719 --> 00:14:43,468
+histórico.
+
+184
+00:14:43,968 --> 00:14:50,266
+Pronto: o histórico mostra quem submeteu, quem
+decidiu, quando e com qual justificativa.
+
+185
+00:14:51,566 --> 00:14:56,699
+Um detalhe que costuma surpreender: a
+aprovação vale para aquilo que foi aprovado, e
+
+186
+00:14:56,699 --> 00:14:58,410
+não para o cenário em geral.
+
+187
+00:14:58,910 --> 00:15:04,442
+Se a receita mudar de novo, a nova alteração
+precisa ser submetida outra vez.
+
+188
+00:15:04,942 --> 00:15:10,740
+Já mudanças que não são de receita, como
+câmbio ou preço, não invalidam a aprovação.
+
+189
+00:15:18,443 --> 00:15:23,658
+Quando uma decisão vale para vários produtos
+ao mesmo tempo, fazer a mesma troca produto
+
+190
+00:15:23,658 --> 00:15:26,088
+por produto seria lento e sujeito a erro.
+
+191
+00:15:26,588 --> 00:15:29,194
+A aba Alterações em massa resolve isso.
+
+192
+00:15:29,694 --> 00:15:35,307
+Em vez de partir de um item, você parte de um
+grupo de insumo. Escolha o grupo Rótulo.
+
+193
+00:15:35,807 --> 00:15:39,597
+Depois, o substituto: o Rótulo BOPP nacional.
+
+194
+00:15:40,097 --> 00:15:44,654
+Defina a proporção. Cem por cento, troca
+integral.
+
+195
+00:15:45,154 --> 00:15:51,266
+E marque em quais produtos a troca deve valer.
+Pode ser em todos, ou só numa família.
+
+196
+00:15:52,566 --> 00:15:55,358
+Antes de aplicar, clique em Ver prévia.
+
+197
+00:15:55,858 --> 00:16:02,276
+A prévia do lote mostra, produto por produto,
+o percentual antes, o percentual depois, a
+
+198
+00:16:02,276 --> 00:16:04,756
+variação e se há mudança de faixa.
+
+199
+00:16:05,256 --> 00:16:09,965
+É aqui que você percebe que uma troca boa para
+a média pode não bastar para um produto
+
+200
+00:16:09,965 --> 00:16:10,567
+específico.
+
+201
+00:16:11,067 --> 00:16:16,382
+A Weiss Especial, por exemplo, continua acima
+de setenta por cento mesmo com o rótulo
+
+202
+00:16:16,382 --> 00:16:20,384
+nacional, porque o peso dela está na garrafa
+de vidro importada.
+
+203
+00:16:20,884 --> 00:16:26,429
+Se estiver de acordo, clique em Aplicar em
+lote. E a operação não trava nada: depois de
+
+204
+00:16:26,429 --> 00:16:30,317
+aplicar, você ainda ajusta qualquer produto na
+aba Estrutura.
+
+205
+00:16:37,927 --> 00:16:43,789
+A aba Origem e conteúdo é do Fiscal. É aqui
+que se define o que cada insumo carrega de
+
+206
+00:16:43,789 --> 00:16:45,084
+conteúdo importado.
+
+207
+00:16:45,584 --> 00:16:52,163
+Há quatro classificações. Nacional, sem
+conteúdo importado. Importado diretamente,
+
+208
+00:16:52,163 --> 00:16:55,052
+quando a própria cervejaria importa.
+
+209
+00:16:55,552 --> 00:17:00,813
+Estrangeiro comprado no mercado interno,
+quando um terceiro importou e nos vendeu. E
+
+210
+00:17:00,813 --> 00:17:06,262
+nacional com conteúdo de importação, quando o
+item é feito no Brasil mas leva uma parte
+
+211
+00:17:06,262 --> 00:17:06,888
+importada.
+
+212
+00:17:07,388 --> 00:17:11,933
+Os dois tipos estrangeiros entram com o custo
+inteiro na parcela importada.
+
+213
+00:17:12,433 --> 00:17:18,115
+Ao lado da classificação do cenário, a tela
+mostra o que veio do cadastro do Protheus,
+
+214
+00:17:18,115 --> 00:17:19,172
+como referência.
+
+215
+00:17:19,672 --> 00:17:25,768
+Quando as duas divergem, o sistema sinaliza,
+mas não bloqueia: a classificação do cenário é
+
+216
+00:17:25,768 --> 00:17:31,195
+uma decisão do Fiscal. A tela também sugere o
+código fiscal de origem compatível.
+
+217
+00:17:32,495 --> 00:17:34,602
+A aba Câmbio é de Compras.
+
+218
+00:17:35,102 --> 00:17:41,181
+Cada moeda tem um cartão, com a cotação no
+cenário, a cotação de referência do Financeiro
+
+219
+00:17:41,181 --> 00:17:43,025
+e a variação entre as duas.
+
+220
+00:17:43,525 --> 00:17:47,327
+Dentro do cartão estão os insumos comprados
+naquela moeda.
+
+221
+00:17:47,827 --> 00:17:51,873
+Mude a cotação do dólar para seis reais e
+quarenta centavos.
+
+222
+00:17:52,373 --> 00:17:58,163
+Todos os insumos em dólar são recalculados de
+uma vez, e o percentual dos produtos se
+
+223
+00:17:58,163 --> 00:17:59,321
+atualiza na hora.
+
+224
+00:17:59,821 --> 00:18:05,707
+Repare no quadro do topo: com o dólar a seis e
+quarenta, a Água Mineral volta para quarenta e
+
+225
+00:18:05,707 --> 00:18:11,277
+quatro por cento, mesmo com o rótulo nacional,
+porque a garrafa PET também é comprada em
+
+226
+00:18:11,277 --> 00:18:11,657
+dólar.
+
+227
+00:18:12,157 --> 00:18:17,898
+É assim que se faz um teste de estresse
+cambial. Para voltar, basta digitar de novo a
+
+228
+00:18:17,898 --> 00:18:19,384
+cotação de referência.
+
+229
+00:18:20,683 --> 00:18:24,787
+Cada insumo importado mostra também a
+composição do valor aduaneiro.
+
+230
+00:18:25,287 --> 00:18:30,685
+O preço na origem convertido pela cotação,
+mais frete, seguro e os impostos de
+
+231
+00:18:30,685 --> 00:18:31,446
+importação.
+
+232
+00:18:31,946 --> 00:18:36,479
+E um recurso que o time de Compras vai gostar:
+a alternativa cadastral.
+
+233
+00:18:36,979 --> 00:18:41,938
+Sabe quando chega a cotação de um fornecedor
+novo, que ainda nem está cadastrado no
+
+234
+00:18:41,938 --> 00:18:42,476
+Protheus?
+
+235
+00:18:42,976 --> 00:18:49,657
+Informe o item, o fornecedor, o país, a moeda,
+a cotação e os custos de importação.
+
+236
+00:18:50,157 --> 00:18:56,035
+O sistema cria esse item e esse fornecedor só
+dentro do cenário. Eles passam a aparecer como
+
+237
+00:18:56,035 --> 00:18:59,741
+opção de substituição, e nada vai para o
+cadastro oficial.
+
+238
+00:19:07,518 --> 00:19:09,601
+A aba Cálculo explica o número.
+
+239
+00:19:10,101 --> 00:19:16,031
+A memória de cálculo demonstra o resultado
+linha a linha: o custo total do produto, a
+
+240
+00:19:16,031 --> 00:19:21,194
+parcela importada, o denominador, a divisão, o
+enquadramento e a alíquota.
+
+241
+00:19:21,694 --> 00:19:25,868
+Se alguém contestar um percentual, é esta tela
+que você mostra.
+
+242
+00:19:26,368 --> 00:19:33,080
+Duas regras sobre o custo de cada insumo. Para
+um item nacional, o custo considerado é o
+
+243
+00:19:33,080 --> 00:19:38,877
+valor de entrada menos o ICMS e o IPI. O PIS e
+a COFINS não são descontados.
+
+244
+00:19:39,377 --> 00:19:44,897
+Para um item importado, o custo é o valor
+aduaneiro, que acabamos de ver na aba Câmbio.
+
+245
+00:19:46,197 --> 00:19:48,861
+Aqui também fica a base do denominador.
+
+246
+00:19:49,361 --> 00:19:55,005
+O padrão é a média ponderada das vendas para
+outros estados, mas a Controladoria pode
+
+247
+00:19:55,005 --> 00:19:57,528
+adotar o custo total como alternativa.
+
+248
+00:19:58,028 --> 00:20:02,550
+A base vigente aparece no quadro do topo e
+acompanha o relatório.
+
+249
+00:20:03,850 --> 00:20:06,770
+A aba Volumes e destinos é do Pricing.
+
+250
+00:20:07,270 --> 00:20:12,105
+Para cada produto, ela lista os estados de
+destino, com volume e preço.
+
+251
+00:20:12,605 --> 00:20:18,302
+Você pode editar o volume e o preço de cada
+estado, e o percentual é recalculado na hora.
+
+252
+00:20:18,302 --> 00:20:21,887
+Vamos subir o preço do primeiro estado em dez
+por cento.
+
+253
+00:20:22,387 --> 00:20:27,415
+É assim que se responde a uma pergunta como:
+de quanto o preço precisa subir num estado
+
+254
+00:20:27,415 --> 00:20:29,149
+para o produto mudar de faixa?
+
+255
+00:20:29,649 --> 00:20:35,110
+A tela mostra também o peso de cada estado no
+volume total, e a sensibilidade, que indica
+
+256
+00:20:35,110 --> 00:20:37,073
+onde vale a pena mexer no preço.
+
+257
+00:20:37,573 --> 00:20:43,276
+Um alerta, que a própria tela repete: o
+resultado oficial não é calculado por estado.
+
+258
+00:20:43,276 --> 00:20:48,376
+Ele usa a média nacional ponderada; a visão
+por estado é só apoio à análise.
+
+259
+00:20:49,676 --> 00:20:56,189
+Para trazer os dados do Sistema de Preços há
+duas opções. Substituir a base troca todas as
+
+260
+00:20:56,189 --> 00:20:59,735
+vendas do produto, descartando os ajustes
+feitos.
+
+261
+00:21:00,235 --> 00:21:06,092
+Complementar acrescenta apenas os estados que
+faltavam, preservando o que você já ajustou.
+
+262
+00:21:14,116 --> 00:21:17,651
+A tela de Comparação coloca até dez cenários
+lado a lado.
+
+263
+00:21:18,151 --> 00:21:24,139
+No alto, você clica nos cenários para incluí-
+los ou retirá-los. Vamos incluir a revisão de
+
+264
+00:21:24,139 --> 00:21:26,179
+janeiro que acabamos de montar.
+
+265
+00:21:26,679 --> 00:21:33,334
+Abaixo fica a matriz: produtos nas linhas,
+cenários nas colunas e, em cada célula, o
+
+266
+00:21:33,334 --> 00:21:36,820
+percentual, com a cor da faixa e a alíquota.
+
+267
+00:21:37,320 --> 00:21:42,553
+A última coluna mostra a amplitude: a
+distância entre o melhor e o pior cenário para
+
+268
+00:21:42,553 --> 00:21:43,363
+cada produto.
+
+269
+00:21:44,663 --> 00:21:46,549
+Olhe a linha da Água Mineral.
+
+270
+00:21:47,049 --> 00:21:52,841
+Cinquenta e oito por cento no orçamento. Quase
+sessenta e cinco com o dólar a seis e
+
+271
+00:21:52,841 --> 00:21:58,978
+quarenta. E trinta e nove e meio com o rótulo
+nacional, já na alíquota de doze por cento.
+
+272
+00:21:59,478 --> 00:22:04,990
+A linha vem marcada como mudança de faixa. Uma
+única tela conta a história inteira da
+
+273
+00:22:04,990 --> 00:22:05,509
+decisão.
+
+274
+00:22:06,809 --> 00:22:09,763
+Logo abaixo, o detalhamento até o insumo.
+
+275
+00:22:10,263 --> 00:22:15,998
+Escolha um produto e um cenário, e o sistema
+mostra quanto cada componente contribui para o
+
+276
+00:22:15,998 --> 00:22:20,346
+percentual, em pontos percentuais, com uma
+barra para leitura rápida.
+
+277
+00:22:20,846 --> 00:22:25,681
+É assim que você descobre onde a diferença
+nasce, e não apenas que ela existe.
+
+278
+00:22:26,981 --> 00:22:31,932
+Clicando no nome de um cenário, no cabeçalho
+da coluna, abre um painel lateral.
+
+279
+00:22:32,432 --> 00:22:38,800
+Nele você ajusta as premissas daquele cenário,
+como cotação, preço ou classificação, sem sair
+
+280
+00:22:38,800 --> 00:22:42,086
+da comparação, e a matriz é recalculada na
+hora.
+
+281
+00:22:43,386 --> 00:22:46,862
+Na aba ao lado da matriz fica a análise
+assistida.
+
+282
+00:22:47,362 --> 00:22:52,825
+Você pode fazer perguntas em texto livre sobre
+os cenários em comparação, ou usar uma das
+
+283
+00:22:52,825 --> 00:22:53,869
+análises prontas.
+
+284
+00:22:54,369 --> 00:22:58,450
+A mais útil talvez seja o caminho para ficar
+abaixo de quarenta por cento.
+
+285
+00:22:58,950 --> 00:23:04,247
+Ela lista, em ordem de impacto, quais
+componentes precisariam ser nacionalizados e
+
+286
+00:23:04,247 --> 00:23:06,896
+qual percentual resultaria de cada troca.
+
+287
+00:23:07,396 --> 00:23:13,548
+Também dá para perguntar com as suas palavras.
+Por exemplo: qual o efeito do câmbio na Água
+
+288
+00:23:13,548 --> 00:23:14,089
+Mineral?
+
+289
+00:23:14,589 --> 00:23:19,678
+O sistema identifica o tema da pergunta e
+responde com a análise de sensibilidade
+
+290
+00:23:19,678 --> 00:23:22,002
+cambial, a partir dos mesmos números.
+
+291
+00:23:22,502 --> 00:23:27,808
+As respostas vêm sempre dos números
+calculados, e cada uma traz a ressalva de que
+
+292
+00:23:27,808 --> 00:23:29,380
+é uma análise gerencial.
+
+293
+00:23:37,896 --> 00:23:43,618
+O simulador não espera que alguém perceba um
+problema. Ele compara cada produto com a ficha
+
+294
+00:23:43,618 --> 00:23:45,064
+vigente e gera alertas.
+
+295
+00:23:45,564 --> 00:23:52,284
+São quatro tipos. Mudança de faixa, quando o
+produto muda de enquadramento. E reemissão da
+
+296
+00:23:52,284 --> 00:23:58,631
+FCI, quando a variação passa do limite, que
+por padrão é de cinco pontos percentuais.
+
+297
+00:23:59,131 --> 00:24:03,455
+Esse é o mais sério, porque indica que a ficha
+oficial precisa ser refeita.
+
+298
+00:24:03,955 --> 00:24:09,549
+Há ainda o risco fiscal, para produtos acima
+de quarenta por cento, com a base legal
+
+299
+00:24:09,549 --> 00:24:14,410
+citada, e a obrigatoriedade, quando um produto
+passa a precisar de ficha.
+
+300
+00:24:14,910 --> 00:24:20,023
+Cada alerta diz qual área trata e qual a ação
+esperada. O alerta não termina numa
+
+301
+00:24:20,023 --> 00:24:22,485
+observação: termina num encaminhamento.
+
+302
+00:24:23,785 --> 00:24:29,584
+Agora, o fechamento do ciclo, na aba
+Governança, com o perfil da Controladoria.
+
+303
+00:24:30,084 --> 00:24:33,967
+Os passos são calcular, validar, congelar e
+consolidar.
+
+304
+00:24:34,467 --> 00:24:40,164
+A Controladoria congela as premissas, e a
+partir daí nada mais muda no cenário, o que
+
+305
+00:24:40,164 --> 00:24:44,654
+torna o número auditável. Para continuar
+simulando, basta duplicar.
+
+306
+00:24:45,154 --> 00:24:51,270
+Depois, Custos, Controladoria ou Negócio
+consolidam o cenário para a decisão. Se algo
+
+307
+00:24:51,270 --> 00:24:54,436
+impedir, o botão diz exatamente o que falta.
+
+308
+00:24:55,736 --> 00:24:59,480
+Com o cenário consolidado, abra o relatório
+executivo.
+
+309
+00:24:59,980 --> 00:25:05,957
+Ele reúne a identificação completa do cenário,
+os indicadores, o resultado de cada produto e
+
+310
+00:25:05,957 --> 00:25:06,672
+os alertas.
+
+311
+00:25:07,172 --> 00:25:12,734
+Mais abaixo ficam os direcionamentos por área:
+blocos separados para Compras, Fiscal e
+
+312
+00:25:12,734 --> 00:25:15,386
+Pricing, com o que cada um precisa fazer.
+
+313
+00:25:15,886 --> 00:25:21,789
+Alguns o sistema escreve sozinho, a partir do
+resultado; outros você registra à mão.
+
+314
+00:25:22,289 --> 00:25:28,332
+Clique em Registrar direcionamento, escolha a
+área e a prioridade, e descreva a ação.
+
+315
+00:25:28,832 --> 00:25:33,667
+Aqui, pedimos a Compras que negocie o rótulo
+nacional para o ano inteiro.
+
+316
+00:25:34,167 --> 00:25:38,758
+Salve, e o direcionamento entra no bloco da
+área, com a sua autoria.
+
+317
+00:25:39,258 --> 00:25:45,173
+O botão Exportar PDF gera o documento com a
+identificação do cenário em todas as páginas,
+
+318
+00:25:45,173 --> 00:25:48,296
+e cada exportação fica registrada no
+histórico.
+
+319
+00:25:56,096 --> 00:26:02,191
+Esta parte é administrada pela TI, mas vale
+entender o que ela faz, porque é a origem de
+
+320
+00:26:02,191 --> 00:26:03,369
+todos os números.
+
+321
+00:26:03,869 --> 00:26:10,021
+A tela de Integrações lista as cinco fontes de
+dados: o Protheus, o Portal de Custos, o
+
+322
+00:26:10,021 --> 00:26:12,849
+Sistema de Preços, o Câmbio e o Compras.
+
+323
+00:26:13,349 --> 00:26:18,625
+Cada fonte tem a sua conexão, a sua situação e
+a data da última sincronização.
+
+324
+00:26:19,125 --> 00:26:21,441
+O botão Testar confere a conexão.
+
+325
+00:26:21,941 --> 00:26:26,683
+E o mapeamento mostra de qual tabela e de qual
+campo vem cada informação.
+
+326
+00:26:27,183 --> 00:26:30,660
+A carga pode ser disparada na hora, ou
+programada.
+
+327
+00:26:31,960 --> 00:26:38,490
+Dois pontos de tranquilidade. Primeiro: o
+simulador só lê dessas fontes. Ele nunca grava
+
+328
+00:26:38,490 --> 00:26:41,904
+nada no Protheus, nem em nenhum outro sistema.
+
+329
+00:26:42,404 --> 00:26:49,470
+Segundo: se uma sincronização falhar no meio,
+nada fica pela metade. A última carga válida é
+
+330
+00:26:49,470 --> 00:26:50,315
+preservada.
+
+331
+00:26:50,815 --> 00:26:57,016
+Na tela de Parâmetros ficam as constantes do
+cálculo: os limites das faixas, as alíquotas e
+
+332
+00:26:57,016 --> 00:26:59,946
+o limite que dispara o alerta de reemissão.
+
+333
+00:27:00,446 --> 00:27:04,980
+Essas telas abrem para todos em modo de
+consulta, e só a TI edita.
+
+334
+00:27:05,480 --> 00:27:11,612
+Por fim, a TI mantém os usuários: cria os
+acessos, define a área de cada pessoa e
+
+335
+00:27:11,612 --> 00:27:12,823
+redefine senhas.
+
+336
+00:27:13,322 --> 00:27:18,721
+A área escolhida aqui é o que determina o
+perfil e, com ele, o que cada pessoa pode
+
+337
+00:27:18,721 --> 00:27:19,957
+alterar no sistema.
+
+338
+00:27:27,706 --> 00:27:33,412
+Para terminar, o roteiro que junta tudo, na
+ordem em que o trabalho acontece de verdade.
+
+339
+00:27:33,912 --> 00:27:40,460
+Custos ou Controladoria abrem o cenário, e a
+estrutura chega pronta das integrações. O
+
+340
+00:27:40,460 --> 00:27:47,009
+Fiscal confere a origem de cada insumo.
+Compras ajusta o câmbio e as cotações. Pricing
+
+341
+00:27:47,009 --> 00:27:48,836
+revisa volumes e preços.
+
+342
+00:27:49,336 --> 00:27:55,022
+Se houver alteração de receita, Industrial ou
+PCP fazem no modo avançado e submetem à
+
+343
+00:27:55,022 --> 00:27:56,226
+validação técnica.
+
+344
+00:27:56,726 --> 00:28:02,685
+O time compara as hipóteses e trata os
+alertas. A Controladoria congela, o cenário é
+
+345
+00:28:02,685 --> 00:28:07,367
+consolidado, e o relatório leva os
+direcionamentos para cada área.
+
+346
+00:28:08,667 --> 00:28:14,404
+Você não precisa seguir todas as etapas em
+toda simulação. Para uma pergunta rápida, como
+
+347
+00:28:14,404 --> 00:28:19,818
+e se trocássemos esta lata, basta abrir um
+cenário e olhar a prévia da substituição.
+
+348
+00:28:20,318 --> 00:28:26,785
+Três lembretes. A consulta é sempre livre:
+explore sem medo. Cada cenário é isolado: nada
+
+349
+00:28:26,785 --> 00:28:29,692
+do que você faz nele afeta o mundo real.
+
+350
+00:28:30,192 --> 00:28:35,326
+E o simulador apoia a decisão, mas não
+substitui a Ficha de Conteúdo de Importação
+
+351
+00:28:35,326 --> 00:28:38,081
+oficial, nem a validação do time tributário.
+
+352
+00:28:38,581 --> 00:28:43,860
+O Manual de Funcionalidades fica com você para
+consulta: procure a área no mapa da página
+
+353
+00:28:43,860 --> 00:28:45,343
+dois e vá direto à ficha.
+
+354
+00:28:45,843 --> 00:28:48,681
+Obrigado por acompanhar, e bom trabalho.
+
