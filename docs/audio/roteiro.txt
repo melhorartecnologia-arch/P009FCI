@@ -1,0 +1,193 @@
+# Abertura
+
+Olá, e bem-vindo ao guia em áudio do Simulador FCI da Cervejaria Cidade Imperial.
+
+Nos próximos cerca de trinta minutos, vamos percorrer juntos o sistema, do primeiro acesso até o relatório que vai para a decisão executiva. Este áudio foi feito para ser ouvido com o Manual de Funcionalidades aberto ao lado, em papel ou na tela. Ao longo do caminho, eu vou dizer em que página abrir, e você acompanha as figuras enquanto escuta.
+
+Se puder, deixe também o sistema aberto em outra janela. Ouvir, olhar a figura do manual e repetir o gesto na tela é a forma mais rápida de fixar o uso. E não tem risco nenhum em experimentar: tudo o que você fizer fica dentro de um cenário de simulação, isolado de todo o resto.
+
+Antes de começar, um aviso que vale para tudo o que vem a seguir. O simulador é um ambiente de apoio à decisão, sem validade fiscal. Ele não gera, não assina e não transmite a Ficha de Conteúdo de Importação oficial, e não altera nenhum cadastro do Protheus. Os números que ele produz orientam compras, preço e planejamento, e passam pela validação do time tributário antes de virarem obrigação.
+
+Abra o manual na primeira página. A tabela no alto apresenta o documento, e logo abaixo há uma explicação de como ler cada ficha. Cada funcionalidade do sistema tem uma ficha própria, com um número, um nome e duas informações de localização: onde o recurso fica na tela, e quem pode usá-lo. Guarde isso, porque é a lógica do manual inteiro. Na página dois está o mapa das funcionalidades, com as treze áreas do sistema. É por elas que vamos caminhar.
+
+# Os conceitos que movem o sistema
+
+Antes de clicar em qualquer coisa, vale entender o que o simulador calcula. São poucos conceitos, e todo o resto deriva deles. Se quiser acompanhar no papel, eles estão resumidos no apêndice A, na página quarenta e cinco.
+
+O número central do sistema é o percentual de conteúdo de importação. Nas telas ele aparece abreviado, com duas letras e o símbolo de porcentagem, mas a ideia é simples: de tudo o que compõe um produto, quanto veio de fora do país.
+
+Esse percentual é uma divisão. Em cima, fica a parcela importada, que é a soma do custo dos componentes de origem estrangeira. Embaixo, fica o denominador, que por padrão é o preço médio de venda do produto nas saídas para outros estados, ponderado pelo volume de cada estado. Parcela importada dividida pelo denominador, vezes cem. Esse é o percentual.
+
+Por que ele importa tanto? Porque define a alíquota do ICMS nas vendas interestaduais. Até quarenta por cento de conteúdo importado, o produto é tratado como nacional, e a alíquota segue a regra normal de cada destino, de sete ou doze por cento. Acima de quarenta por cento, a alíquota interestadual cai para quatro por cento. E acima de setenta por cento, o produto passa a ser equiparado a importado. Essa fronteira de quarenta por cento é a que você vai ver o sistema destacar o tempo todo, porque mudar de lado dela muda o crédito de ICMS do cliente e, com isso, a competitividade do preço.
+
+O último conceito é a cascata. Um produto acabado, como uma cerveja em lata, é feito de produtos intermediários, como o mosto, e de matérias-primas, como malte, lúpulo e a lata. O cálculo sobe de baixo para cima. Primeiro o sistema apura o conteúdo importado de cada intermediário. Depois, esse intermediário entra no produto acabado com um peso que depende da sua faixa: se ele tem até quarenta por cento de conteúdo importado, entra com peso zero; entre quarenta e setenta, entra com metade do custo; acima de setenta, entra com o custo inteiro. Esses pesos, zero, meio e um, são os fatores da cascata, e você vai encontrá-los numa coluna da tela de estrutura.
+
+Com esses três conceitos, o percentual, a fronteira de quarenta por cento e a cascata, você já entende tudo o que o simulador mostra.
+
+# Primeiro acesso e perfis
+
+Para entrar, abra o endereço do sistema no navegador, informe o seu e-mail corporativo e a senha que a TI enviou. No primeiro acesso, peça a troca dessa senha inicial.
+
+O que você pode fazer dentro do sistema depende da sua área. Cada área tem um perfil. Custos, Pricing, Compras e Fiscal são simuladores: montam e ajustam hipóteses, cada um na sua especialidade. Controladoria e a equipe de qualidade, o SGI, são validadores. Industrial e PCP são especialistas, que cuidam da receita do produto, junto com a Controladoria. Negócio aprova. E a TI administra as integrações e os parâmetros.
+
+Agora, o princípio mais importante do sistema inteiro: a consulta é sempre liberada. Qualquer pessoa, de qualquer área, vê todos os cenários, todos os cálculos, todas as comparações e todos os relatórios. O perfil restringe apenas alterar e decidir, nunca ver.
+
+E quando uma ação não cabe ao seu perfil, o sistema não esconde o botão. Ele mostra o botão desabilitado e, se você passar o mouse por cima, explica qual permissão falta e a quais áreas ela pertence. Você nunca vai descobrir uma restrição depois de tentar salvar. A matriz completa de quem pode o quê está no apêndice B, na página quarenta e cinco, e também numa tela própria do sistema, chamada Permissões, na seção cinco do manual.
+
+# Cenários
+
+Abra o manual na página três. Aqui começa a primeira área, Cenários e governança, e a figura um mostra a tela inicial do sistema.
+
+O cenário é a unidade de trabalho do simulador. Pense nele como uma cópia isolada de toda a estrutura de produtos e premissas da cervejaria, sobre a qual você pode experimentar à vontade. Nada do que você muda num cenário afeta outro cenário, nem o cadastro oficial.
+
+Cada cenário aparece como um cartão. Repare nos números de cada cartão na figura um: o percentual médio de conteúdo importado, quantos produtos estão acima de quarenta por cento, e uma barra colorida com a distribuição por faixa. Verde para até quarenta, dourado entre quarenta e setenta, vermelho acima de setenta. Esses números são recalculados toda vez que você abre a tela, nunca são um valor guardado que possa estar velho.
+
+Para criar um cenário, vá para a página quatro. Clique no botão dourado Novo cenário, no alto da tela. A figura dois mostra o formulário. Informe um nome, escolha o tipo, que pode ser orçamento anual ou revisão mensal, e o ciclo. Clique em Criar cenário. O sistema dá um código único ao cenário, coloca na versão um, registra você como autor e, na mesma operação, carrega toda a estrutura das fontes integradas: produtos, insumos, custos, câmbio e as vendas por estado. Você não digita nada.
+
+Na página cinco está a ficha um ponto três, Duplicar. Cada cartão tem um botão de duplicar. Ele cria uma cópia do cenário como nova versão, mantendo o original intacto. É o caminho natural para testar uma variação de uma hipótese sem perder a anterior.
+
+Agora vá para a página seis. Cada cartão também tem um botão de histórico. A figura três mostra o painel que ele abre: a situação atual do cenário, as versões derivadas dele e a lista de tudo o que aconteceu, com quem fez, quando e o que mudou. É a trilha de auditoria. Se alguém perguntar por que um número mudou, a resposta está aqui.
+
+# Estrutura do produto
+
+Vire para a página nove, a área dois, Estrutura do produto. A figura seis mostra a tela que você vai usar mais.
+
+Para chegar até ela, abra um cenário clicando em Abrir simulação no cartão. A tela de simulação tem oito abas, e a primeira é a Estrutura.
+
+Note duas coisas no topo dessa tela, porque elas acompanham você em todas as abas. À esquerda, uma lista para escolher o produto acabado que você está analisando. E logo abaixo, um quadro com o percentual de conteúdo importado daquele produto, em destaque, com o enquadramento e a alíquota ao lado. Esse quadro fica fixo. Qualquer mudança que você fizer em qualquer aba atualiza esse número na hora.
+
+A estrutura em si é a receita do produto desdobrada. Cada linha é um componente, com a quantidade, a origem, o fornecedor, o custo, o conteúdo importado daquele componente, o fator da cascata e, na última coluna, a parcela importada que ele leva para o produto. Somando essa última coluna, você chega exatamente à parcela importada do produto. O número fecha, e você consegue ver de onde veio cada real.
+
+Repare que as quantidades aparecem com um cadeado. No uso normal, a receita é protegida: ela veio do Protheus e não se altera por acidente. Alterar a receita é possível, mas exige o modo avançado, que vamos ver mais adiante.
+
+# Substituição de componentes
+
+Vá para a página onze. Esta é a funcionalidade que responde à pergunta mais comum do simulador: e se a gente trocasse esse insumo?
+
+Em cada linha da estrutura há um botão com duas setas. Ele abre o assistente de substituição, que você vê na figura sete. O assistente tem quatro etapas, todas na mesma janela.
+
+Na primeira, você escolhe o tipo: integral, quando o substituto assume a posição inteira, ou parcial, quando você divide a posição entre o item original e o novo, por exemplo metade de cada. Na segunda etapa, escolhe o item substituto numa lista organizada pelo tipo de troca: itens do mesmo grupo, troca de importado por nacional, troca de fornecedor. Na terceira, confere a proporção e as quantidades que cada item passa a consumir, em unidades reais. E na quarta, vê a prévia do efeito.
+
+A prévia é a parte mais valiosa. Ela mostra o percentual atual, o percentual simulado, a variação em pontos percentuais, a alíquota resultante e, em destaque, se o produto muda de faixa. Nada foi gravado ainda. Você pode testar quantas opções quiser e só aplica quando estiver satisfeito.
+
+Vamos a um exemplo concreto, o mesmo que ilustra o manual. A Água Mineral de um litro e meio usa um rótulo metalizado importado, e no orçamento ela está em cinquenta e oito por cento de conteúdo importado. Ou seja, na faixa de quatro por cento. Ao trocar o rótulo metalizado pelo rótulo nacional, o produto cai para trinta e nove e meio por cento. Fica abaixo da fronteira, e a alíquota volta para doze por cento. Uma única troca de componente mudou o enquadramento do produto.
+
+Agora olhe a figura oito, na página doze. Ela mostra como a estrutura fica depois da troca. O rótulo original não desaparece: ele continua listado, com zero por cento, e o substituto aparece embaixo, com a sua proporção. O sistema nunca esconde o que foi trocado. Quem abrir esse cenário daqui a seis meses vai enxergar a decisão inteira.
+
+E se você se arrepender, na página treze está a ficha da reversão. O botão Reverter ao original desfaz a troca e o percentual volta ao valor anterior.
+
+# Validação e modo avançado
+
+Vá para a página catorze, a área quatro, Validadores da estrutura.
+
+O simulador não deixa você levar para a decisão um número apoiado numa estrutura inconsistente. Os validadores rodam o tempo todo e separam duas coisas: o que é erro e bloqueia, e o que é aviso e só sinaliza. A aba Validação, mostrada na figura nove, reúne tudo. No alto, a contagem de erros e de avisos, e logo abaixo cada achado, com o produto e o item afetado.
+
+Alguns exemplos do que é verificado. Se um grupo obrigatório da receita, como o rótulo ou a tampa, ficar ausente, é erro. Se a quantidade de um grupo não bater com a receita, também. Uma embalagem que exige doze tampas não é aceita com onze. Se as proporções de uma posição substituída não somarem cem por cento, é erro. E se o código fiscal de origem de um item não combinar com a sua classificação, aparece um aviso.
+
+Na página quinze, há uma ficha que vale destacar: o confronto imediato. Sempre que você faz uma alteração, o sistema mostra apenas as inconsistências novas que aquela alteração criou. A diferença é grande: em vez de ler há sete erros no cenário, você lê a sua troca acabou de criar este erro. Fica óbvio o que desfazer.
+
+Agora vá para a página dezessete, a área cinco. A figura dez mostra a aba Governança.
+
+O primeiro quadro é o modo de edição. No modo padrão, a receita é protegida. No modo avançado, a quantidade dos componentes e o custo industrial ficam editáveis. Só Controladoria, Industrial e PCP podem ligar o modo avançado.
+
+Mas atenção: no modo avançado, tudo o que você altera na receita passa a depender de validação técnica antes de o cenário ir para a decisão. Na página dezoito estão as duas fichas que explicam esse caminho. Primeiro, você submete as alterações à validação técnica: o sistema lista cada ponto alterado, com o valor que veio do Protheus e o valor no cenário. Depois, um validador de Industrial, PCP, Controladoria ou SGI aprova ou reprova, com observações.
+
+Um detalhe que costuma surpreender: a aprovação vale para aquilo que foi aprovado, e não para o cenário em geral. Se você alterar a receita de novo depois da aprovação, aquela nova alteração precisa ser submetida outra vez. Já mudanças que não são de receita, como câmbio ou preço, não invalidam a aprovação.
+
+# Alterações em massa
+
+Vá para a página vinte, a área seis.
+
+Quando uma decisão vale para vários produtos ao mesmo tempo, fazer a mesma troca produto por produto seria lento e sujeito a erro. A aba Alterações em massa resolve isso.
+
+Em vez de partir de um item, você parte de um grupo de insumo, como lata, tampa ou rótulo. Escolhe o grupo, escolhe o substituto, define a proporção e marca em quais produtos a troca deve valer. Pode ser em todos, ou só numa família.
+
+Antes de aplicar, olhe a página vinte e um. A figura treze mostra a prévia do lote: produto por produto, o percentual antes, o percentual depois, a variação e se há mudança de faixa. É aqui que você percebe que uma troca boa para a média pode piorar um produto específico. Na figura, a troca do rótulo para a versão nacional tira a Água Mineral da faixa de quatro por cento, mas mantém a Weiss Especial como equiparada a importado.
+
+E um detalhe prático: a operação em lote não trava nada. Depois de aplicar, você ainda pode ajustar um produto específico na aba Estrutura.
+
+# Origem e câmbio
+
+Vá para a página vinte e dois, a área sete, Origem e conteúdo de importação. Esta aba é do Fiscal.
+
+É aqui que se define o que cada insumo carrega de conteúdo importado. Há quatro classificações possíveis. Nacional, sem conteúdo importado. Importado diretamente, quando a própria cervejaria importa. Estrangeiro comprado no mercado interno, quando um terceiro importou e nos vendeu. E nacional com conteúdo de importação, quando o item é feito no Brasil mas leva uma parte importada. Os dois tipos estrangeiros entram com o custo inteiro na parcela importada.
+
+Ao lado da classificação adotada no cenário, a tela mostra o que veio do cadastro do Protheus, como referência. Quando as duas divergem, o sistema sinaliza, mas não bloqueia, porque a classificação do cenário é uma decisão do Fiscal. A tela também sugere o código fiscal de origem compatível com a classificação escolhida.
+
+Agora vá para a página vinte e quatro, a área oito, Câmbio. A figura quinze mostra a tela.
+
+Cada moeda tem um cartão, com a cotação no cenário, a cotação de referência que veio do Financeiro e a variação entre as duas. Dentro do cartão estão os insumos comprados naquela moeda. Se você mudar a cotação, todos os insumos daquela moeda são recalculados de uma vez, e o percentual dos produtos se atualiza na hora.
+
+É assim que se faz um teste de estresse cambial. No manual, um dos cenários de exemplo leva o dólar para seis reais e quarenta centavos. Com isso, a Água Mineral sobe de cinquenta e oito para quase sessenta e cinco por cento, e o custo dos insumos em dólar sobe quase doze por cento.
+
+Na página vinte e cinco está um recurso que o time de Compras vai gostar: a alternativa cadastral. Sabe quando chega a cotação de um fornecedor novo, que ainda nem está cadastrado no Protheus? Clique em Incluir alternativa cadastral. A figura dezesseis mostra o formulário. Você informa o item de referência, o fornecedor, o país, a moeda, a cotação e os custos de importação. O sistema cria esse item e esse fornecedor só dentro do cenário. Eles passam a aparecer como opção de substituição, e nada vai para o cadastro oficial.
+
+# Cálculo e volumes
+
+Vá para a página vinte e seis, a área nove, Cálculo. É a aba que explica o número.
+
+Na página vinte e sete, a figura dezoito mostra a memória de cálculo. Ela demonstra o resultado linha a linha: o custo total do produto, a parcela importada, o denominador, a divisão, o enquadramento e a alíquota. Se alguém contestar um percentual, é esta tela que você mostra.
+
+Duas observações sobre o custo de cada insumo, que estão nas fichas da página vinte e oito. Para um item nacional, o custo considerado é o valor de entrada menos o ICMS e o IPI. O PIS e a COFINS não são descontados. Para um item importado, o custo é o valor aduaneiro: o preço na origem convertido pela cotação, mais frete, seguro e os impostos de importação. A figura dezenove mostra essa composição aberta.
+
+Na mesma página está a escolha da base do denominador. O padrão é a média ponderada das vendas para outros estados, mas a Controladoria pode adotar como alternativa o custo total da mercadoria. A base vigente aparece marcada no cartão do cenário e acompanha o relatório.
+
+Na página vinte e nove, a tabela de enquadramento resume as quatro faixas que vimos no começo, e a figura vinte mostra o quadro fixo do topo da tela.
+
+Agora vá para a página trinta e um, a área dez, Volumes e destinos. Esta é a aba do Pricing.
+
+Ela lista, para cada produto, os estados de destino com volume e preço. Na página trinta e dois está a ficha principal: você pode editar volume e preço de cada estado, e o percentual é recalculado na hora. É assim que se responde a uma pergunta como: de quanto o preço precisa subir em São Paulo para o produto sair da faixa de quatro por cento?
+
+A tela também mostra o peso de cada estado no volume total, e a sensibilidade, que indica em quais estados vale a pena mexer no preço e em quais não adianta. Um alerta importante, que a própria tela repete: o resultado oficial não é calculado por estado. Ele usa a média nacional ponderada. A visão por estado é só um apoio para a análise.
+
+Para trazer os dados do Sistema de Preços há duas opções, e a diferença importa. Substituir a base troca todas as vendas do produto pelo que está no Sistema de Preços, descartando os ajustes que você fez. Complementar acrescenta apenas os estados que estavam faltando, preservando o que você já ajustou.
+
+# Comparação de cenários
+
+Vá para a página trinta e três, a área onze. A figura vinte e dois talvez seja a mais importante do manual.
+
+A tela de Comparação coloca até dez cenários lado a lado. No alto, você clica nos cenários para incluí-los ou retirá-los. Abaixo, a matriz: produtos nas linhas, cenários nas colunas, e em cada célula o percentual, com a cor da faixa e a alíquota. A última coluna mostra a amplitude, que é a distância entre o melhor e o pior cenário para aquele produto.
+
+Olhe a primeira linha da figura. A Água Mineral está em cinquenta e oito por cento no orçamento. Sobe para sessenta e quatro vírgula sete por cento com o dólar a seis reais e quarenta. E cai para trinta e nove e meio com o rótulo nacional, passando para alíquota de doze por cento. A amplitude é de vinte e cinco pontos percentuais, e a linha vem marcada como mudança de faixa. Uma única imagem conta a história inteira da decisão.
+
+Na página trinta e quatro, a figura vinte e três mostra o detalhamento até o insumo. Escolha um produto e um cenário, e o sistema mostra quanto cada componente contribui para o percentual, em pontos percentuais, com uma barra para leitura rápida. É assim que você descobre onde a diferença nasce, e não apenas que ela existe.
+
+Na página trinta e cinco há um recurso que economiza muito tempo. Clicando no nome de um cenário, no cabeçalho da coluna, abre um painel lateral onde você ajusta as premissas daquele cenário, como cotação, preço ou classificação, sem sair da comparação. A matriz inteira é recalculada na hora, e você vê a hipótese se reposicionar frente às outras.
+
+E na página trinta e seis está a análise assistida. Na aba ao lado da matriz, você pode fazer perguntas em texto livre sobre os cenários em comparação, ou usar uma das sete análises prontas. A mais útil talvez seja a que se chama Caminho para ficar abaixo de quarenta por cento: ela lista, em ordem de impacto, quais componentes precisariam ser nacionalizados e qual percentual resultaria de cada troca. As respostas vêm sempre dos números calculados, e cada uma traz a ressalva de que é uma análise gerencial.
+
+# Alertas, relatório e decisão
+
+Vá para a página trinta e sete, a área doze.
+
+O simulador não espera que alguém perceba um problema. Ele compara cada produto com a ficha vigente e gera alertas. São quatro tipos. Mudança de faixa, quando o produto muda de enquadramento. Reemissão da FCI, quando a variação passa do limite definido, que por padrão é de cinco pontos percentuais. Esse é o alerta mais sério, porque indica que a ficha oficial precisa ser refeita. Risco fiscal, para produtos acima de quarenta por cento, com a base legal citada. E obrigatoriedade, quando um produto que não precisava de ficha passa a precisar.
+
+Cada alerta diz qual área é responsável por tratá-lo e qual a ação esperada. O alerta não termina numa observação, termina num encaminhamento.
+
+Agora o fechamento do ciclo. Volte por um instante à página sete, à ficha um ponto oito, e à figura quatro. Ela mostra os passos da governança: calcular, validar, congelar e consolidar. A Controladoria congela as premissas, e a partir daí nada mais muda naquele cenário, o que torna o número auditável. Para continuar simulando, basta duplicar. Depois, Custos, Controladoria ou Negócio consolidam o cenário para a decisão. Se alguma coisa impedir, o botão diz exatamente o que falta.
+
+Com o cenário consolidado, vá para a página trinta e nove. O relatório executivo reúne a identificação completa do cenário, os indicadores, o resultado de cada produto e os alertas. A figura vinte e oito mostra os direcionamentos por área: blocos separados para Compras, Fiscal e Pricing, com o que cada um precisa fazer. Alguns o sistema escreve sozinho, a partir do resultado. Outros você registra à mão. O botão Exportar PDF gera o documento com a identificação do cenário em todas as páginas, e cada exportação fica registrada no histórico.
+
+# Dados mestres
+
+Vá para a página quarenta, a área treze. Esta parte é administrada pela TI, mas vale entender o que ela faz, porque é a origem de todos os números.
+
+A tela de Integrações, mostrada na figura vinte e nove, lista as cinco fontes de dados do sistema: o Protheus, o Portal de Custos, o Sistema de Preços, o Câmbio e o Compras. Cada fonte tem a sua conexão, a sua situação e a data da última sincronização. Na página quarenta e um, a ficha de sincronização explica que a carga pode ser disparada na hora ou programada.
+
+Dois pontos de tranquilidade. Primeiro, o simulador só lê dessas fontes. Ele nunca grava nada no Protheus nem em nenhum outro sistema. Segundo, se uma sincronização falhar no meio, nada fica pela metade: a última carga válida é preservada.
+
+Na tela de Parâmetros ficam as constantes do cálculo, como os limites das faixas, as alíquotas e o limite que dispara o alerta de reemissão. Essas telas abrem para todos em modo de consulta, e só a TI edita.
+
+# Encerramento
+
+Para terminar, um roteiro de uso que junta tudo o que vimos, na ordem em que o trabalho acontece de verdade.
+
+Custos ou Controladoria abrem o cenário. A estrutura chega pronta das integrações. O Fiscal confere a origem e o conteúdo importado de cada insumo. Compras ajusta o câmbio e as cotações. Pricing revisa volumes e preços por estado. Se houver alteração de receita, Industrial ou PCP fazem no modo avançado e submetem à validação técnica. O time olha o cálculo, compara as hipóteses e trata os alertas. A Controladoria congela as premissas, o cenário é consolidado, e o relatório executivo leva os direcionamentos para cada área.
+
+Você não precisa seguir todas essas etapas em toda simulação. Para uma pergunta rápida, como e se trocássemos esta lata, basta abrir um cenário, ir até a estrutura e olhar a prévia da substituição.
+
+Três lembretes finais. A consulta é sempre livre: explore sem medo. Cada cenário é isolado: nada do que você faz nele afeta o mundo real. E o simulador apoia a decisão, mas não substitui a Ficha de Conteúdo de Importação oficial, nem a validação do time tributário.
+
+O Manual de Funcionalidades fica com você como consulta. Quando surgir uma dúvida sobre um botão ou uma tela, procure a área no mapa da página dois e vá direto à ficha.
+
+Obrigado por acompanhar este guia, e bom trabalho.

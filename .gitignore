@@ -5,3 +5,6 @@ uploads/
 tmp/
 pgdata/
 .DS_Store
+
+# ambiente e voz baixados pelo gerador do guia em áudio
+.audio-build/
