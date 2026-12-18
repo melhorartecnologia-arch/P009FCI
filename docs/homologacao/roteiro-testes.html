@@ -1,0 +1,1104 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Roteiro de testes e validação · Simulador FCI</title>
+<style>
+@font-face{font-family:'Plex';src:url('fontes/ibm-plex-sans-latin-400-normal.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'Plex';src:url('fontes/ibm-plex-sans-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:'Plex';src:url('fontes/ibm-plex-sans-latin-500-normal.woff2') format('woff2');font-weight:500}
+@font-face{font-family:'Plex';src:url('fontes/ibm-plex-sans-latin-600-normal.woff2') format('woff2');font-weight:600}
+@font-face{font-family:'Plex';src:url('fontes/ibm-plex-sans-latin-700-normal.woff2') format('woff2');font-weight:700}
+@font-face{font-family:'PlexMono';src:url('fontes/ibm-plex-mono-latin-400-normal.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'PlexMono';src:url('fontes/ibm-plex-mono-latin-500-normal.woff2') format('woff2');font-weight:500}
+@font-face{font-family:'PlexMono';src:url('fontes/ibm-plex-mono-latin-600-normal.woff2') format('woff2');font-weight:600}
+:root{--escuro:#221F1D;--tinta:#2B2724;--suave:#6E6760;--linha:#DDD6CA;--claro:#F4F1EA;--painel:#FBF9F4;--ouro:#C9A05A;--ouro-d:#8F6825;
+  --div:#A03D2C;--div-bg:#F5E5E0;--par:#8A5E12;--par-bg:#F6ECD6;--ate:#2F5F7A;--ate-bg:#E4EEF3;--ok:#2F6B46}
+@page{size:A4;margin:16mm 15mm 17mm 15mm}
+@page capa{margin:0}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font-family:'Plex','DejaVu Sans',sans-serif;font-size:9.4pt;line-height:1.45;color:var(--tinta);background:#fff}
+.mono,.caso-id,.c,.h,td.n{font-family:'PlexMono','DejaVu Sans Mono',monospace}
+q{quotes:'«' '»'}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+
+/* Capa */
+.capa{page:capa;height:297mm;background:var(--escuro);color:#F4F1EA;padding:26mm 22mm 20mm;display:flex;flex-direction:column;break-after:page}
+.capa .marca{display:flex;align-items:center;gap:10px;font-size:9pt;color:#BDB4A6;letter-spacing:.04em}
+.capa .cubo{width:30px;height:30px;border:1.5px solid var(--ouro);color:var(--ouro);display:grid;place-items:center;font-family:'PlexMono';font-size:8pt;font-weight:600}
+.capa .olho{margin-top:62mm;color:var(--ouro);font-family:'PlexMono';font-size:9pt;letter-spacing:.14em;text-transform:uppercase}
+.capa h1{font-size:34pt;line-height:1.08;margin-top:6mm;font-weight:600;max-width:150mm}
+.capa .sub{margin-top:7mm;font-size:12pt;color:#D8D0C3;max-width:140mm;line-height:1.5}
+.capa .numeros{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #4A443F;padding-top:7mm;gap:6mm}
+.capa .numeros b{display:block;font-size:22pt;font-weight:600;color:#F4F1EA;font-family:'PlexMono'}
+.capa .numeros span{font-size:8.5pt;color:#BDB4A6}
+.capa .rod{margin-top:9mm;font-size:8pt;color:#8F877C}
+
+/* Seções */
+.secao{break-before:page}
+.secao>h2,.anexo>h2{font-size:17pt;margin-bottom:2mm}
+.secao>.lead,.anexo>.lead{color:var(--suave);font-size:10pt;margin-bottom:4mm;max-width:165mm}
+h4{font-size:10.5pt;font-weight:600;margin:4.5mm 0 1.8mm;color:var(--escuro)}
+.secao p+p{margin-top:2mm}
+ul.lista{margin:1mm 0 0;padding-left:4.5mm}
+ul.lista li{margin:.7mm 0}
+.grade2{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+
+table{border-collapse:collapse;width:100%}
+th{font-size:7.6pt;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--suave);text-align:left;padding:1.6mm 2mm;border-bottom:1.2px solid var(--escuro)}
+td{padding:1.7mm 2mm;border-bottom:.6px solid var(--linha);vertical-align:top}
+tr{break-inside:avoid}
+.t-simples td.mono{font-size:8.6pt}
+.t-num td:nth-child(n+3){text-align:right;font-family:'PlexMono'}
+.t-num th:nth-child(n+3){text-align:right}
+
+.status{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-top:2mm}
+.status div{border:1px solid var(--linha);background:var(--painel);padding:2.5mm 3mm;border-radius:2px}
+.status b{display:block;font-size:9.6pt;margin-bottom:1mm}
+.status p{font-size:8.4pt;color:var(--suave)}
+.sev td:first-child{font-weight:600;width:22%}
+
+/* Dias */
+.dia{break-before:page}
+.dia-cab{border-bottom:2px solid var(--escuro);padding-bottom:3mm;margin-bottom:3mm;display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:6mm}
+.dia-cab .olho{grid-column:1/3;font-family:'PlexMono';font-size:8.4pt;letter-spacing:.12em;text-transform:uppercase;color:var(--ouro-d)}
+.dia-cab h2{font-size:20pt;margin-top:1mm}
+.dia-cab .hor{font-family:'PlexMono';font-size:9pt;color:var(--suave)}
+.semana tr.ini td{border-top:1.2px solid var(--escuro)}
+.semana td{padding:1mm 2mm;font-size:8.8pt}
+.secao ul.lista,.secao .t-simples td,.secao .sev td,.secao .agenda td{font-size:8.7pt}
+.secao .t-simples td,.secao .sev td,.secao .agenda td{padding-top:1.1mm;padding-bottom:1.1mm}
+.status div{padding:2mm 2.6mm}
+.semana td.h{color:var(--ouro-d);font-weight:600}
+.agenda td{border-bottom:.6px solid var(--linha);padding:1.3mm 2mm}
+.agenda td.h{width:16mm;color:var(--ouro-d);font-weight:600}
+.agenda td.c{text-align:right;color:var(--suave);font-size:8.6pt;width:34mm}
+.saida{margin:3mm 0 6mm;background:var(--claro);padding:2.6mm 3.5mm;font-size:8.8pt;border-left:3px solid var(--ouro)}
+
+/* Caso */
+.caso{margin:0 0 6mm;border:1px solid var(--linha);border-radius:3px;overflow:hidden;break-inside:avoid}
+.caso-cab{background:var(--escuro);color:#F4F1EA;padding:2.6mm 4mm;display:flex;align-items:baseline;gap:4mm;break-after:avoid}
+.caso-id{color:var(--ouro);font-weight:600;font-size:10pt}
+.caso-cab h3{font-size:11.5pt;flex:1}
+.k-tag{font-size:7.4pt;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.6mm 2.2mm;border-radius:2px}
+.k-tag.divergencia{background:var(--div-bg);color:var(--div)}
+.k-tag.parcial{background:var(--par-bg);color:var(--par)}
+.k-tag.atencao{background:var(--ate-bg);color:var(--ate)}
+.meta{display:grid;grid-template-columns:40mm 1fr 1fr;margin:0;background:var(--painel);border-bottom:1px solid var(--linha);break-after:avoid}
+.meta div{padding:2mm 4mm;border-right:1px solid var(--linha)}
+.meta div:last-child{border-right:0}
+.meta dt{font-size:7pt;text-transform:uppercase;letter-spacing:.08em;color:var(--suave)}
+.meta dd{margin:.4mm 0 0;font-size:8.6pt;font-weight:500}
+.obj,.pre{padding:2.4mm 4mm 0;font-size:9pt}
+.pre{color:#4A443F;padding-bottom:2.5mm}
+.passos{margin:0}
+.passos th{background:#fff;border-top:1px solid var(--linha)}
+.passos th:first-child,.passos td:first-child{padding-left:4mm}
+.passos th:last-child,.passos td:last-child{padding-right:4mm}
+.passos td.n,.passos th.n{width:9mm;color:var(--ouro-d);font-weight:600}
+.passos td:nth-child(2){width:46%}
+.passos td.ok,.passos th.ok{width:11mm;text-align:center}
+.cx{display:inline-block;width:3.4mm;height:3.4mm;border:1px solid #8F877C;border-radius:1px;vertical-align:-.6mm}
+.nota{margin:3mm 4mm 0;padding:2.4mm 3mm;font-size:8.6pt;background:var(--claro);border-left:3px solid var(--ouro)}
+.nota.divergencia{background:var(--div-bg);border-color:var(--div)}
+.nota.parcial{background:var(--par-bg);border-color:var(--par)}
+.nota.atencao{background:var(--ate-bg);border-color:var(--ate)}
+.reg{display:flex;flex-wrap:wrap;gap:2mm 6mm;padding:3mm 4mm;margin-top:3mm;border-top:1px dashed var(--linha);font-size:8.4pt;color:#4A443F;break-inside:avoid}
+.reg-id{font-family:'PlexMono';font-weight:600;color:var(--ouro-d)}
+.reg-l{display:flex;gap:1.6mm;align-items:center}
+.reg-c{display:flex;gap:1.6mm;align-items:flex-end}
+.ln{display:inline-block;width:18mm;border-bottom:.8px solid #8F877C;height:3.6mm}
+.ln.lg{width:52mm}.ln.sm{width:8mm}
+.t-preencher{margin:3mm 0 0}
+.t-preencher th{padding-left:4mm}
+.t-preencher td{height:9mm;border:.6px solid var(--linha)}
+.caso .t-preencher{width:calc(100% - 8mm);margin:3mm 4mm 0}
+
+/* Anexos */
+.anexo{break-before:page}
+.t-defeitos td{height:10.5mm;border:.6px solid var(--linha)}
+.t-defeitos th{font-size:7pt}
+.situ{font-size:7.6pt;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.situ.Atende{color:var(--ok)}.situ.Parcial{color:var(--par)}.situ.Diverge{color:var(--div)}
+.t-parecer td{padding:.75mm 2mm;font-size:8.7pt}
+.t-parecer td.campo{border:.6px solid var(--linha);width:22mm}
+.legenda{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5mm 5mm;font-size:8.4pt;margin:2mm 0 4mm}
+.legenda b{font-family:'PlexMono';color:var(--ouro-d);margin-right:1.5mm}
+.lista-k{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.lista-k div{border:1px solid var(--linha);padding:3mm;border-radius:2px;break-inside:avoid}
+.lista-k h3{font-size:10pt;margin:1.2mm 0 1mm}
+.lista-k p{font-size:8.6pt;color:#4A443F}
+.assin{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8mm;margin-top:7mm}
+.assin div{border-top:.8px solid var(--tinta);padding-top:1.5mm;font-size:8.4pt;color:var(--suave)}
+</style></head><body>
+
+<section class="capa">
+  <div class="marca"><div class="cubo">CCI</div><div>Simulador FCI · Cervejaria Cidade Imperial</div></div>
+  <p class="olho">Homologação · 21 a 24 de dezembro de 2026</p>
+  <h1>Roteiro de testes e validação</h1>
+  <p class="sub">O passo a passo para executar cada caso de teste, com o resultado esperado já conferido na aplicação e o espaço para registrar o que aconteceu. Acompanha o plano de teste e validação em slides.</p>
+  <div class="numeros">
+    <div><b>28</b><span>casos de teste</span></div>
+    <div><b>118</b><span>passos com resultado esperado</span></div>
+    <div><b>10</b><span>testes do relatório consolidado cobertos</span></div>
+    <div><b>3½</b><span>dias, de segunda a quinta de manhã</span></div>
+  </div>
+  <p class="rod">Os valores esperados valem para a base de referência recém-criada (carga de demonstração). Documento de trabalho da homologação: não define responsáveis.</p>
+</section>
+
+<section class="secao">
+  <h2>1. Como usar este roteiro</h2>
+  <p class="lead">Cada caso tem um objetivo, o que precisa estar pronto antes, os passos com o resultado esperado ao lado, e uma faixa de registro no fim. Execute na ordem do cronograma: vários casos usam cenários criados em casos anteriores.</p>
+
+  <div class="grade2">
+    <div>
+      <h4>1.1 Convenções</h4>
+      <ul class="lista">
+        <li>Percentuais como na tela, com uma casa decimal. Entre parênteses, o valor com mais casas que aparece na memória de cálculo.</li>
+        <li>Diferença de até 0,1 p.p. contra o esperado é arredondamento, não defeito.</li>
+        <li>Texto entre «aspas» é rótulo de botão, nome de cenário ou trecho da mensagem do sistema. A mensagem pode ter mais texto do que o citado.</li>
+        <li>Os códigos dos cenários (CEN-nnn) variam. Os nomes «HML · …» sugeridos aqui são o que liga um caso ao outro.</li>
+        <li>Marque a coluna OK de cada passo. Um passo que falha faz o caso falhar, mas siga até o fim se os passos seguintes não dependerem dele.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>1.2 Acessos por área</h4>
+      <table class="t-simples">
+        <thead><tr><th>Área</th><th>Login</th><th>Perfil</th></tr></thead>
+        <tbody><tr><td>TI</td><td class="mono">ti@cci.local</td><td>Administrador</td></tr><tr><td>Custos</td><td class="mono">custos@cci.local</td><td>Simulador</td></tr><tr><td>Compras</td><td class="mono">compras@cci.local</td><td>Simulador</td></tr><tr><td>Pricing</td><td class="mono">pricing@cci.local</td><td>Simulador</td></tr><tr><td>Fiscal</td><td class="mono">fiscal@cci.local</td><td>Simulador</td></tr><tr><td>Controladoria</td><td class="mono">controladoria@cci.local</td><td>Validador</td></tr><tr><td>SGI/CGI</td><td class="mono">sgi@cci.local</td><td>Validador</td></tr><tr><td>Industrial</td><td class="mono">industrial@cci.local</td><td>Especialista</td></tr><tr><td>PCP</td><td class="mono">pcp@cci.local</td><td>Especialista</td></tr><tr><td>Negócio</td><td class="mono">negocio@cci.local</td><td>Aprovador</td></tr></tbody>
+      </table>
+      <p style="margin-top:2mm;font-size:8.4pt;color:var(--suave)">As senhas são entregues pela TI. Use um navegador por login, ou saia antes de trocar de área.</p>
+    </div>
+  </div>
+
+  <h4>1.3 Como registrar o resultado de cada caso</h4>
+  <div class="status">
+    <div><b>Passou</b><p>Todos os passos deram o resultado esperado.</p></div>
+    <div><b>Falhou</b><p>Algum passo deu outro resultado. Abra um defeito no Anexo A e anote o número.</p></div>
+    <div><b>Bloqueado</b><p>Não foi possível executar: ambiente fora, dado ausente, caso anterior com falha.</p></div>
+    <div><b>Divergência conhecida</b><p>Resultado já previsto (Anexo D). Executa, anota e leva ao parecer, sem abrir defeito.</p></div>
+  </div>
+
+  <div class="grade2" style="margin-top:2mm">
+    <div>
+      <h4>1.4 Severidade do defeito</h4>
+      <table class="sev"><tbody>
+        <tr><td>Bloqueante</td><td>Impede seguir o roteiro ou dá um CI% errado sem aviso. Corrige antes de quinta.</td></tr>
+        <tr><td>Alta</td><td>Resultado errado com contorno conhecido, ou permissão indevida. Corrige na janela de quarta ou vira decisão no parecer.</td></tr>
+        <tr><td>Média</td><td>Funciona, mas confunde: mensagem, rótulo, ordem. Vai para a rodada seguinte.</td></tr>
+        <tr><td>Baixa</td><td>Acabamento visual. Vai para a rodada seguinte.</td></tr>
+      </tbody></table>
+    </div>
+    <div>
+      <h4>1.5 Fluxo dos defeitos</h4>
+      <table class="agenda"><tbody>
+        <tr><td class="h">Na hora</td><td>Registrar no Anexo A, com o caso, o passo e a evidência (captura de tela).</td></tr>
+        <tr><td class="h">17h00</td><td>Triagem do dia: confirmar severidade e o que entra na correção.</td></tr>
+        <tr><td class="h">Qua noite</td><td>Janela única de correção. O ambiente não muda em outro horário.</td></tr>
+        <tr><td class="h">Qui 10h</td><td>Reteste dos corrigidos, repetindo o caso inteiro.</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+</section>
+
+<section class="secao">
+  <h2>2. A semana e a base de referência</h2>
+  <p class="lead">Segunda a quarta em período integral; quinta só de manhã, véspera de Natal. A única janela de correção é quarta à noite.</p>
+  <table class="semana">
+    <thead><tr><th style="width:24%">Dia</th><th style="width:14%">Hora</th><th>Bloco</th><th style="width:22%">Casos</th></tr></thead>
+    <tbody><tr class="ini"><td><b>Segunda-feira</b> · 21/12<br><span style="color:var(--suave);font-size:8.4pt">Fundamentos</span></td><td class="h">08h30</td><td>Abertura e preparação</td><td class="c" style="text-align:left">CT-00</td></tr><tr class=""><td></td><td class="h">09h30</td><td>Acesso e cenários</td><td class="c" style="text-align:left">CT-01 a CT-04</td></tr><tr class=""><td></td><td class="h">13h30</td><td>Estrutura e cálculo</td><td class="c" style="text-align:left">CT-05 a CT-08</td></tr><tr class=""><td></td><td class="h">16h00</td><td>Integrações e parâmetros</td><td class="c" style="text-align:left">CT-09</td></tr><tr class=""><td></td><td class="h">17h00</td><td>Registro do dia</td><td class="c" style="text-align:left">—</td></tr><tr class="ini"><td><b>Terça-feira</b> · 22/12<br><span style="color:var(--suave);font-size:8.4pt">Estrutura e governança</span></td><td class="h">08h30</td><td>Substituição integral e parcial</td><td class="c" style="text-align:left">CT-10 · CT-11</td></tr><tr class=""><td></td><td class="h">10h30</td><td>Proporções e reversão</td><td class="c" style="text-align:left">CT-12 · CT-13</td></tr><tr class=""><td></td><td class="h">13h30</td><td>Modo avançado e validação técnica</td><td class="c" style="text-align:left">CT-14 · CT-15</td></tr><tr class=""><td></td><td class="h">15h30</td><td>Lote e perfis restritos</td><td class="c" style="text-align:left">CT-16 · CT-17</td></tr><tr class=""><td></td><td class="h">17h00</td><td>Registro do dia</td><td class="c" style="text-align:left">—</td></tr><tr class="ini"><td><b>Quarta-feira</b> · 23/12<br><span style="color:var(--suave);font-size:8.4pt">Fiscal, câmbio e saídas</span></td><td class="h">08h30</td><td>Origem e CST</td><td class="c" style="text-align:left">CT-18 · CT-19</td></tr><tr class=""><td></td><td class="h">10h00</td><td>Câmbio e valor aduaneiro</td><td class="c" style="text-align:left">CT-20 a CT-22</td></tr><tr class=""><td></td><td class="h">13h30</td><td>Saídas e comparação</td><td class="c" style="text-align:left">CT-23 · CT-24</td></tr><tr class=""><td></td><td class="h">15h30</td><td>Conciliação com o Fiscal</td><td class="c" style="text-align:left">CT-25</td></tr><tr class=""><td></td><td class="h">17h00</td><td>Triagem final · correção à noite</td><td class="c" style="text-align:left">—</td></tr><tr class="ini"><td><b>Quinta-feira</b> · 24/12<br><span style="color:var(--suave);font-size:8.4pt">Fechamento</span></td><td class="h">08h30</td><td>Alertas, relatório e direcionamentos</td><td class="c" style="text-align:left">CT-26</td></tr><tr class=""><td></td><td class="h">09h15</td><td>Congelar e consolidar</td><td class="c" style="text-align:left">CT-27</td></tr><tr class=""><td></td><td class="h">10h00</td><td>Reteste dos defeitos corrigidos</td><td class="c" style="text-align:left">Anexo A</td></tr><tr class=""><td></td><td class="h">11h00</td><td>Parecer de aceite</td><td class="c" style="text-align:left">Anexo C</td></tr></tbody>
+  </table>
+
+  <h4>2.1 Valores de referência da base</h4>
+  <p style="font-size:8.8pt;color:#4A443F;margin-bottom:2mm">Num cenário novo, sem nenhuma alteração. Câmbio: USD 5,42 · EUR 5,88 · GBP 6,95 · CHF 6,12. Gatilho de reemissão: 5 p.p. Se um cenário novo não mostrar estes números, pare e confira a base antes de seguir.</p>
+  <table class="t-num">
+    <thead><tr><th>Código</th><th>Produto</th><th>CI%</th><th>Alíquota</th><th>FCI vigente</th></tr></thead>
+    <tbody><tr><td class="mono">PA-9001</td><td>Cerveja Pilsen Lata 350ml</td><td>14,9%</td><td>12%</td><td>12,0%</td></tr><tr><td class="mono">PA-9002</td><td>Cerveja IPA Lata 473ml</td><td>46,5%</td><td>4%</td><td>39,0%</td></tr><tr><td class="mono">PA-9003</td><td>Água Mineral 1,5L</td><td>58,0%</td><td>4%</td><td>41,0%</td></tr><tr><td class="mono">PA-9004</td><td>Weiss Ed. Especial 500ml</td><td>82,2%</td><td>4%</td><td>68,0%</td></tr><tr><td class="mono">PA-9005</td><td>Pack 12 · Pilsen Lata 350ml</td><td>14,3%</td><td>12%</td><td>14,0%</td></tr></tbody>
+  </table>
+</section>
+
+<section class="dia">
+    <header class="dia-cab">
+      <p class="olho">Segunda-feira · 21/12</p>
+      <h2>Fundamentos</h2>
+      <p class="hor">08h30–17h30 · 10 casos</p>
+    </header>
+    <table class="agenda"><tr><td class="h">08h30</td><td>Abertura e preparação</td><td class="c">CT-00</td></tr><tr><td class="h">09h30</td><td>Acesso e cenários</td><td class="c">CT-01 a CT-04</td></tr><tr><td class="h">13h30</td><td>Estrutura e cálculo</td><td class="c">CT-05 a CT-08</td></tr><tr><td class="h">16h00</td><td>Integrações e parâmetros</td><td class="c">CT-09</td></tr><tr><td class="h">17h00</td><td>Registro do dia</td><td class="c">—</td></tr></table>
+    <p class="saida">17h00 · Saída do dia: ambiente aprovado, cálculo-base conferido e a primeira lista de defeitos.</p>
+    <article class="caso" id="CT-00">
+    <header class="caso-cab">
+      <p class="caso-id">CT-00</p>
+      <h3>Preparação do ambiente</h3>
+    </header>
+    <dl class="meta">
+      <div><dt>Quando</dt><dd>Segunda 21/12 · 08h30</dd></div>
+      <div><dt>Perfil</dt><dd>TI</dd></div>
+      <div><dt>Cobre</dt><dd>Critérios de entrada</dd></div>
+    </dl>
+    <p class="obj"><b>Objetivo.</b> Confirmar que o ambiente, a base de referência e os acessos estão prontos antes do primeiro caso.</p>
+    <p class="pre"><b>Antes de começar.</b> Ambiente de homologação no ar, com a versão que será testada. Base de referência recriada na sexta (carga de demonstração, sem cenários).</p>
+    <table class="passos">
+      <thead><tr><th class="n">#</th><th>Ação</th><th>Resultado esperado</th><th class="ok">OK</th></tr></thead>
+      <tbody><tr><td class="n">1</td><td>Abra o endereço de homologação e entre com o login de TI.</td><td>A tela Cenários abre. O menu lateral mostra Simulação, Comparação, Alertas, Relatório, Integrações, Parâmetros, Permissões e Usuários.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">2</td><td>Na tela Cenários, confira a lista.</td><td>Nenhum cenário cadastrado. Se houver cenários antigos, a base não é a de referência: pare e recrie antes de seguir.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">3</td><td>Abra Integrações.</td><td>Cinco fontes de dados (ERP Protheus, Portal de Custos, Sistema de Preços, Câmbio · Financeiro e Compras / Contratos), todas com status conectado.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">4</td><td>Abra Parâmetros e confira câmbio e gatilho.</td><td>USD 5,42 · EUR 5,88 · GBP 6,95 · CHF 6,12. Gatilho de reemissão: 5 p.p.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">5</td><td>Abra Usuários.</td><td>Dez usuários ativos, um por área: TI, Custos, Compras, Negócio, Industrial, PCP, SGI/CGI, Controladoria, Pricing e Fiscal.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">6</td><td>Abra a planilha de registro de defeitos e este roteiro impresso ou em tela.</td><td>Planilha com as colunas do Anexo A, sem linhas preenchidas.</td><td class="ok"><span class="cx"></span></td></tr></tbody>
+    </table>
+    
+    
+    <div class="reg">
+    <div class="reg-id">CT-00</div>
+    <div class="reg-l"><span class="cx"></span>Passou</div>
+    <div class="reg-l"><span class="cx"></span>Falhou</div>
+    <div class="reg-l"><span class="cx"></span>Bloqueado</div>
+    <div class="reg-l"><span class="cx"></span>Divergência conhecida</div>
+    <div class="reg-c">Defeito nº <span class="ln"></span></div>
+    <div class="reg-c">Evidência <span class="ln lg"></span></div>
+    <div class="reg-c">Executado em <span class="ln sm"></span>/12 às <span class="ln sm"></span></div>
+  </div>
+  </article><article class="caso" id="CT-01">
+    <header class="caso-cab">
+      <p class="caso-id">CT-01</p>
+      <h3>Acesso e perfis</h3>
+    </header>
+    <dl class="meta">
+      <div><dt>Quando</dt><dd>Segunda 21/12 · 09h30</dd></div>
+      <div><dt>Perfil</dt><dd>Todas as áreas</dd></div>
+      <div><dt>Cobre</dt><dd>Teste 8 · Registro 07</dd></div>
+    </dl>
+    <p class="obj"><b>Objetivo.</b> Cada área entra com o próprio login, vê o perfil correto e enxerga tudo, mas só altera o que o perfil permite.</p>
+    <p class="pre"><b>Antes de começar.</b> CT-00 concluído.</p>
+    <table class="passos">
+      <thead><tr><th class="n">#</th><th>Ação</th><th>Resultado esperado</th><th class="ok">OK</th></tr></thead>
+      <tbody><tr><td class="n">1</td><td>Entre com cada um dos dez logins, um por vez (tabela da seção 1.3).</td><td>O rodapé do menu mostra a área e o perfil: Custos, Compras, Pricing e Fiscal como Simulador; Controladoria e SGI/CGI como Validador; Industrial e PCP como Especialista; Negócio como Aprovador; TI como Administrador.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">2</td><td>Com cada login, confira o menu Usuários.</td><td>Só aparece para TI.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">3</td><td>Entre como Pricing e passe o mouse sobre <q>＋ Novo cenário</q>.</td><td>Botão desabilitado. A dica diz que <q>criar e duplicar cenário</q> não está habilitada para o perfil Simulador · Pricing, que a ação pertence a Custos, Controladoria e TI, e que a consulta continua liberada.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">4</td><td>Ainda como Pricing, abra Permissões.</td><td>A matriz mostra as 21 capacidades por área, só para leitura.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">5</td><td>Saia e tente entrar com senha errada.</td><td>Acesso negado, sem dizer se o erro foi no e-mail ou na senha.</td><td class="ok"><span class="cx"></span></td></tr></tbody>
+    </table>
+    
+    
+    <div class="reg">
+    <div class="reg-id">CT-01</div>
+    <div class="reg-l"><span class="cx"></span>Passou</div>
+    <div class="reg-l"><span class="cx"></span>Falhou</div>
+    <div class="reg-l"><span class="cx"></span>Bloqueado</div>
+    <div class="reg-l"><span class="cx"></span>Divergência conhecida</div>
+    <div class="reg-c">Defeito nº <span class="ln"></span></div>
+    <div class="reg-c">Evidência <span class="ln lg"></span></div>
+    <div class="reg-c">Executado em <span class="ln sm"></span>/12 às <span class="ln sm"></span></div>
+  </div>
+  </article><article class="caso" id="CT-02">
+    <header class="caso-cab">
+      <p class="caso-id">CT-02</p>
+      <h3>Criar cenário</h3>
+    </header>
+    <dl class="meta">
+      <div><dt>Quando</dt><dd>Segunda 21/12 · 09h30</dd></div>
+      <div><dt>Perfil</dt><dd>Custos</dd></div>
+      <div><dt>Cobre</dt><dd>Registro 09</dd></div>
+    </dl>
+    <p class="obj"><b>Objetivo.</b> Criar um cenário com código, versão, autor e a carga das fontes integradas.</p>
+    <p class="pre"><b>Antes de começar.</b> Login de Custos.</p>
+    <table class="passos">
+      <thead><tr><th class="n">#</th><th>Ação</th><th>Resultado esperado</th><th class="ok">OK</th></tr></thead>
+      <tbody><tr><td class="n">1</td><td>Em Cenários, clique em <q>＋ Novo cenário</q>.</td><td>Abre o formulário com nome, tipo e ciclo.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">2</td><td>Nome <q>HML · Base</q>, tipo Revisão mensal, ciclo Dez/2026. Clique em <q>Criar cenário</q>.</td><td>Cartão novo com código CEN-nnn, versão 1, status Rascunho, modo padrão e o nome do usuário de Custos como autor.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">3</td><td>Clique em <q>Abrir simulação →</q> e vá à aba Cálculo.</td><td>Os cinco produtos acabados calculados: PA-9001 14,9% · PA-9002 46,5% · PA-9003 58,0% · PA-9004 82,2% · PA-9005 14,3%.</td><td class="ok"><span class="cx"></span></td></tr></tbody>
+    </table>
+    
+    <p class="nota ">O cenário <q>HML · Base</q> serve de referência para a comparação do CT-24. Não altere nada nele.</p>
+    <div class="reg">
+    <div class="reg-id">CT-02</div>
+    <div class="reg-l"><span class="cx"></span>Passou</div>
+    <div class="reg-l"><span class="cx"></span>Falhou</div>
+    <div class="reg-l"><span class="cx"></span>Bloqueado</div>
+    <div class="reg-l"><span class="cx"></span>Divergência conhecida</div>
+    <div class="reg-c">Defeito nº <span class="ln"></span></div>
+    <div class="reg-c">Evidência <span class="ln lg"></span></div>
+    <div class="reg-c">Executado em <span class="ln sm"></span>/12 às <span class="ln sm"></span></div>
+  </div>
+  </article><article class="caso" id="CT-03">
+    <header class="caso-cab">
+      <p class="caso-id">CT-03</p>
+      <h3>Duplicar como nova versão</h3>
+    </header>
+    <dl class="meta">
+      <div><dt>Quando</dt><dd>Segunda 21/12 · 09h30</dd></div>
+      <div><dt>Perfil</dt><dd>Custos</dd></div>
+      <div><dt>Cobre</dt><dd>Teste 9 · Registro 09</dd></div>
+    </dl>
+    <p class="obj"><b>Objetivo.</b> Duplicar preserva o original e cria uma versão nova ligada a ele.</p>
+    <p class="pre"><b>Antes de começar.</b> Cenário <q>HML · Base</q> criado (CT-02).</p>
+    <table class="passos">
+      <thead><tr><th class="n">#</th><th>Ação</th><th>Resultado esperado</th><th class="ok">OK</th></tr></thead>
+      <tbody><tr><td class="n">1</td><td>No cartão de <q>HML · Base</q>, clique no botão de duplicar (⎘) e em <q>Duplicar preservando a origem</q>.</td><td>Novo cartão, com código novo, versão 2, status Rascunho e a indicação do cenário de origem.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">2</td><td>Compare os dois cartões.</td><td>O original continua na versão 1, sem alteração.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">3</td><td>Abra o cenário duplicado, aba Cálculo.</td><td>Os mesmos cinco percentuais do CT-02.</td><td class="ok"><span class="cx"></span></td></tr></tbody>
+    </table>
+    
+    
+    <div class="reg">
+    <div class="reg-id">CT-03</div>
+    <div class="reg-l"><span class="cx"></span>Passou</div>
+    <div class="reg-l"><span class="cx"></span>Falhou</div>
+    <div class="reg-l"><span class="cx"></span>Bloqueado</div>
+    <div class="reg-l"><span class="cx"></span>Divergência conhecida</div>
+    <div class="reg-c">Defeito nº <span class="ln"></span></div>
+    <div class="reg-c">Evidência <span class="ln lg"></span></div>
+    <div class="reg-c">Executado em <span class="ln sm"></span>/12 às <span class="ln sm"></span></div>
+  </div>
+  </article><article class="caso" id="CT-04">
+    <header class="caso-cab">
+      <p class="caso-id">CT-04</p>
+      <h3>Histórico de alterações</h3>
+    </header>
+    <dl class="meta">
+      <div><dt>Quando</dt><dd>Segunda 21/12 · 09h30</dd></div>
+      <div><dt>Perfil</dt><dd>Custos</dd></div>
+      <div><dt>Cobre</dt><dd>Teste 9 · Registro 09</dd></div>
+    </dl>
+    <p class="obj"><b>Objetivo.</b> Toda alteração do cenário fica registrada com quem, quando e o quê.</p>
+    <p class="pre"><b>Antes de começar.</b> Cenário duplicado no CT-03.</p>
+    <table class="passos">
+      <thead><tr><th class="n">#</th><th>Ação</th><th>Resultado esperado</th><th class="ok">OK</th></tr></thead>
+      <tbody><tr><td class="n">1</td><td>No cartão do cenário duplicado, clique no histórico (🕘).</td><td>Abre a linha do tempo com o evento de criação, o usuário, a data e a hora.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">2</td><td>Abra a simulação, aba Estrutura, e troque a Tampa da Água Mineral (PA-9003) pela Tampa nacional integral. Volte ao histórico.</td><td>Novo evento de substituição, com o produto, o item de/para, o usuário e o horário.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">3</td><td>Desfaça a troca com <q>Reverter ao original</q> e confira o histórico de novo.</td><td>Evento de reversão registrado. Nenhum evento anterior foi apagado.</td><td class="ok"><span class="cx"></span></td></tr></tbody>
+    </table>
+    
+    
+    <div class="reg">
+    <div class="reg-id">CT-04</div>
+    <div class="reg-l"><span class="cx"></span>Passou</div>
+    <div class="reg-l"><span class="cx"></span>Falhou</div>
+    <div class="reg-l"><span class="cx"></span>Bloqueado</div>
+    <div class="reg-l"><span class="cx"></span>Divergência conhecida</div>
+    <div class="reg-c">Defeito nº <span class="ln"></span></div>
+    <div class="reg-c">Evidência <span class="ln lg"></span></div>
+    <div class="reg-c">Executado em <span class="ln sm"></span>/12 às <span class="ln sm"></span></div>
+  </div>
+  </article><article class="caso" id="CT-05">
+    <header class="caso-cab">
+      <p class="caso-id">CT-05</p>
+      <h3>Estrutura e cascata MP → PI → PA</h3>
+    </header>
+    <dl class="meta">
+      <div><dt>Quando</dt><dd>Segunda 21/12 · 13h30</dd></div>
+      <div><dt>Perfil</dt><dd>Custos</dd></div>
+      <div><dt>Cobre</dt><dd>Registro 06</dd></div>
+    </dl>
+    <p class="obj"><b>Objetivo.</b> A parcela importada do produto é a soma das parcelas dos componentes, com o fator de faixa aplicado a cada intermediário.</p>
+    <p class="pre"><b>Antes de começar.</b> Cenário <q>HML · Base</q>.</p>
+    <table class="passos">
+      <thead><tr><th class="n">#</th><th>Ação</th><th>Resultado esperado</th><th class="ok">OK</th></tr></thead>
+      <tbody><tr><td class="n">1</td><td>Na aba Cálculo, abra o detalhamento da Cerveja IPA Lata 473ml (PA-9002).</td><td>Custo 2,1116 · parcela importada 1,4994 · CI 46,5% (46,47%).</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">2</td><td>Confira o intermediário Mosto IPA (PI-7001).</td><td>CI do PI 92,3% (92,3037%), acima de 70%, fator 1. Entra inteiro na parcela: 1,3404.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">3</td><td>Confira os demais componentes.</td><td>Lata 0,1420 · Tampa 0,0170 (CI 50%, fator 0,5) · Rótulo BOPP 0 · CO₂ 0.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">4</td><td>Some as parcelas: 1,3404 + 0,1420 + 0,0170 + 0 + 0.</td><td>1,4994, igual à parcela do produto. O overhead entra no custo e nunca na parcela.</td><td class="ok"><span class="cx"></span></td></tr></tbody>
+    </table>
+    
+    
+    <div class="reg">
+    <div class="reg-id">CT-05</div>
+    <div class="reg-l"><span class="cx"></span>Passou</div>
+    <div class="reg-l"><span class="cx"></span>Falhou</div>
+    <div class="reg-l"><span class="cx"></span>Bloqueado</div>
+    <div class="reg-l"><span class="cx"></span>Divergência conhecida</div>
+    <div class="reg-c">Defeito nº <span class="ln"></span></div>
+    <div class="reg-c">Evidência <span class="ln lg"></span></div>
+    <div class="reg-c">Executado em <span class="ln sm"></span>/12 às <span class="ln sm"></span></div>
+  </div>
+  </article><article class="caso" id="CT-06">
+    <header class="caso-cab">
+      <p class="caso-id">CT-06</p>
+      <h3>Integridade da estrutura</h3>
+    </header>
+    <dl class="meta">
+      <div><dt>Quando</dt><dd>Segunda 21/12 · 13h30</dd></div>
+      <div><dt>Perfil</dt><dd>Industrial</dd></div>
+      <div><dt>Cobre</dt><dd>Teste 1 · Registro 02</dd></div>
+    </dl>
+    <p class="obj"><b>Objetivo.</b> Não é possível tirar um componente obrigatório nem zerar sua quantidade, e desvios de receita são sinalizados.</p>
+    <p class="pre"><b>Antes de começar.</b> Login de Custos cria o cenário <q>HML · Integridade</q>. Depois, entre como Industrial.</p>
+    <table class="passos">
+      <thead><tr><th class="n">#</th><th>Ação</th><th>Resultado esperado</th><th class="ok">OK</th></tr></thead>
+      <tbody><tr><td class="n">1</td><td>Abra <q>HML · Integridade</q>, aba Estrutura, Água Mineral (PA-9003). Procure uma forma de excluir a Tampa.</td><td>Não existe botão de excluir componente. A estrutura só aceita substituir ou ajustar quantidade.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">2</td><td>Mude o cenário para o modo avançado (Modo de edição do cenário).</td><td>Modo avançado ativo, registrado no histórico.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">3</td><td>Informe quantidade 0 na Tampa.</td><td>Recusado: <q>A quantidade do componente deve ser maior que zero — quantidade zerada invalida a estrutura (RF-028).</q></td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">4</td><td>Na Weiss Ed. Especial 500ml (PA-9004), mude o Mosto IPA de 0,500 para 0,480. Abra a aba Validação.</td><td>Dois avisos para o PA-9004: grupo <q>Mosto</q> abaixo da receita padrão (informado 0,480, esperado 0,500, tolerância ± 0,003, depende de validação técnica) e volume envasado 0,480 L divergente da especificação de 0,500 L.</td><td class="ok"><span class="cx"></span></td></tr></tbody>
+    </table>
+    
+    <p class="nota ">Deixe o cenário assim: ele é submetido e reprovado no CT-15.</p>
+    <div class="reg">
+    <div class="reg-id">CT-06</div>
+    <div class="reg-l"><span class="cx"></span>Passou</div>
+    <div class="reg-l"><span class="cx"></span>Falhou</div>
+    <div class="reg-l"><span class="cx"></span>Bloqueado</div>
+    <div class="reg-l"><span class="cx"></span>Divergência conhecida</div>
+    <div class="reg-c">Defeito nº <span class="ln"></span></div>
+    <div class="reg-c">Evidência <span class="ln lg"></span></div>
+    <div class="reg-c">Executado em <span class="ln sm"></span>/12 às <span class="ln sm"></span></div>
+  </div>
+  </article><article class="caso" id="CT-07">
+    <header class="caso-cab">
+      <p class="caso-id">CT-07</p>
+      <h3>Modo padrão protege a receita</h3>
+    </header>
+    <dl class="meta">
+      <div><dt>Quando</dt><dd>Segunda 21/12 · 13h30</dd></div>
+      <div><dt>Perfil</dt><dd>Custos · Industrial</dd></div>
+      <div><dt>Cobre</dt><dd>Teste 8 · Registros 04 e 07</dd></div>
+    </dl>
+    <p class="obj"><b>Objetivo.</b> No modo padrão ninguém altera a quantidade da receita, e quem não tem o modo avançado não consegue ativá-lo.</p>
+    <p class="pre"><b>Antes de começar.</b> Cenário <q>HML · Base</q> em modo padrão.</p>
+    <table class="passos">
+      <thead><tr><th class="n">#</th><th>Ação</th><th>Resultado esperado</th><th class="ok">OK</th></tr></thead>
+      <tbody><tr><td class="n">1</td><td>Como Custos, tente alterar a quantidade de um componente do PA-9003.</td><td>Campo bloqueado. A dica diz que <q>modo avançado</q> não está habilitada para o perfil Simulador · Custos e pertence a Controladoria, Industrial e PCP.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">2</td><td>Como Industrial, no mesmo cenário ainda em modo padrão, tente alterar a mesma quantidade.</td><td>Recusado: a alteração da quantidade da receita está bloqueada no modo padrão. A mensagem orienta a alternar o cenário para o modo avançado.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">3</td><td>Ainda como Industrial, confira que a substituição de componente continua disponível.</td><td>O botão de substituição (⇄) segue ativo: trocar item não altera a receita.</td><td class="ok"><span class="cx"></span></td></tr></tbody>
+    </table>
+    
+    
+    <div class="reg">
+    <div class="reg-id">CT-07</div>
+    <div class="reg-l"><span class="cx"></span>Passou</div>
+    <div class="reg-l"><span class="cx"></span>Falhou</div>
+    <div class="reg-l"><span class="cx"></span>Bloqueado</div>
+    <div class="reg-l"><span class="cx"></span>Divergência conhecida</div>
+    <div class="reg-c">Defeito nº <span class="ln"></span></div>
+    <div class="reg-c">Evidência <span class="ln lg"></span></div>
+    <div class="reg-c">Executado em <span class="ln sm"></span>/12 às <span class="ln sm"></span></div>
+  </div>
+  </article><article class="caso" id="CT-08">
+    <header class="caso-cab">
+      <p class="caso-id">CT-08</p>
+      <h3>Memória de cálculo conferida à mão</h3>
+    </header>
+    <dl class="meta">
+      <div><dt>Quando</dt><dd>Segunda 21/12 · 13h30</dd></div>
+      <div><dt>Perfil</dt><dd>Custos · Fiscal</dd></div>
+      <div><dt>Cobre</dt><dd>Teste 10 · Registro 12</dd></div>
+    </dl>
+    <p class="obj"><b>Objetivo.</b> Recalcular o CI% da Água Mineral fora do sistema e chegar ao mesmo número.</p>
+    <p class="pre"><b>Antes de começar.</b> Cenário <q>HML · Base</q>. Calculadora ou planilha.</p>
+    <table class="passos">
+      <thead><tr><th class="n">#</th><th>Ação</th><th>Resultado esperado</th><th class="ok">OK</th></tr></thead>
+      <tbody><tr><td class="n">1</td><td>Aba Cálculo, Água Mineral 1,5L (PA-9003): abra a memória de cálculo.</td><td>Custo 0,9648 · parcela importada 0,7598 · denominador 1,3106 (média ponderada global das saídas interestaduais) · CI 58,0% (57,98%).</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">2</td><td>Confira o denominador: (300.000 × 1,30 + 150.000 × 1,35 + 90.000 × 1,28) ÷ 540.000.</td><td>1,3106. As três saídas são SP, RJ e GO na aba Volumes e destinos.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">3</td><td>Confira a garrafa PET (importação direta, USD): 0,06 × 5,42 + 0,008 + 0,002 + 0,085 + 0,03 + 0,05.</td><td>0,5002, fator 1, parcela 0,5002.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">4</td><td>Confira os demais componentes.</td><td>Rótulo metalizado 0,2426 (parcela 0,2426) · Tampa 0,0340, CI 50%, fator 0,5, parcela 0,0170 · Água 1,5 × 0,0053, fator 0, parcela 0 · overhead 0,18.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">5</td><td>Some as parcelas e divida pelo denominador: 0,7598 ÷ 1,3106.</td><td>57,98%. Faixa <q>Nacional com CI acima de 40%</q> (40% a 70%), alíquota interestadual 4%.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">6</td><td>Confira a comparação com a ficha vigente.</td><td>FCI vigente 41,0%. Variação +17,0 p.p. Versão da fórmula <q>CI% v1 · Convênio ICMS 38/2013</q>.</td><td class="ok"><span class="cx"></span></td></tr></tbody>
+    </table>
+    
+    <p class="nota ">Se a conta à mão não bater, a prioridade da tarde passa a ser entender a diferença: os casos seguintes medem em cima deste cálculo.</p>
+    <div class="reg">
+    <div class="reg-id">CT-08</div>
+    <div class="reg-l"><span class="cx"></span>Passou</div>
+    <div class="reg-l"><span class="cx"></span>Falhou</div>
+    <div class="reg-l"><span class="cx"></span>Bloqueado</div>
+    <div class="reg-l"><span class="cx"></span>Divergência conhecida</div>
+    <div class="reg-c">Defeito nº <span class="ln"></span></div>
+    <div class="reg-c">Evidência <span class="ln lg"></span></div>
+    <div class="reg-c">Executado em <span class="ln sm"></span>/12 às <span class="ln sm"></span></div>
+  </div>
+  </article><article class="caso" id="CT-09">
+    <header class="caso-cab">
+      <p class="caso-id">CT-09</p>
+      <h3>Integrações e parâmetros</h3>
+    </header>
+    <dl class="meta">
+      <div><dt>Quando</dt><dd>Segunda 21/12 · 16h00</dd></div>
+      <div><dt>Perfil</dt><dd>TI · Fiscal · Pricing</dd></div>
+      <div><dt>Cobre</dt><dd>Registros 15 e 19</dd></div>
+    </dl>
+    <p class="obj"><b>Objetivo.</b> Só o Administrador altera fontes e parâmetros; as outras áreas consultam, e toda mudança fica no histórico.</p>
+    <p class="pre"><b>Antes de começar.</b> Logins de TI, Fiscal e Pricing.</p>
+    <table class="passos">
+      <thead><tr><th class="n">#</th><th>Ação</th><th>Resultado esperado</th><th class="ok">OK</th></tr></thead>
+      <tbody><tr><td class="n">1</td><td>Como Fiscal, abra Parâmetros e tente mudar o gatilho de reemissão para 3 p.p.</td><td>Bloqueado: <q>parâmetros mestres</q> pertence só ao perfil Administrador (TI). A consulta continua liberada.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">2</td><td>Como TI, mude o gatilho de reemissão de 5 para 3 p.p. e salve.</td><td>Gravado. O histórico do parâmetro mostra antes 5, depois 3, o usuário de TI, a data e a hora.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">3</td><td>Como TI, volte o gatilho para 5 p.p.</td><td>Gravado, com novo registro no histórico.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">4</td><td>Como Pricing, abra Integrações.</td><td>As cinco fontes aparecem. Os campos de conexão vêm desabilitados e só os botões de consulta ficam ativos.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">5</td><td>Como TI, em uma fonte, clique em <q>Testar conexão</q> e depois em <q>Execuções</q>.</td><td>O resultado do teste aparece na tela, e a lista de execuções mostra as sincronizações da fonte.</td><td class="ok"><span class="cx"></span></td></tr></tbody>
+    </table>
+    
+    
+    <div class="reg">
+    <div class="reg-id">CT-09</div>
+    <div class="reg-l"><span class="cx"></span>Passou</div>
+    <div class="reg-l"><span class="cx"></span>Falhou</div>
+    <div class="reg-l"><span class="cx"></span>Bloqueado</div>
+    <div class="reg-l"><span class="cx"></span>Divergência conhecida</div>
+    <div class="reg-c">Defeito nº <span class="ln"></span></div>
+    <div class="reg-c">Evidência <span class="ln lg"></span></div>
+    <div class="reg-c">Executado em <span class="ln sm"></span>/12 às <span class="ln sm"></span></div>
+  </div>
+  </article>
+    
+  </section><section class="dia">
+    <header class="dia-cab">
+      <p class="olho">Terça-feira · 22/12</p>
+      <h2>Estrutura e governança</h2>
+      <p class="hor">08h30–17h30 · 8 casos</p>
+    </header>
+    <table class="agenda"><tr><td class="h">08h30</td><td>Substituição integral e parcial</td><td class="c">CT-10 · CT-11</td></tr><tr><td class="h">10h30</td><td>Proporções e reversão</td><td class="c">CT-12 · CT-13</td></tr><tr><td class="h">13h30</td><td>Modo avançado e validação técnica</td><td class="c">CT-14 · CT-15</td></tr><tr><td class="h">15h30</td><td>Lote e perfis restritos</td><td class="c">CT-16 · CT-17</td></tr><tr><td class="h">17h00</td><td>Registro do dia</td><td class="c">—</td></tr></table>
+    <p class="saida">17h00 · Saída do dia: substituição, validação técnica, lote e perfis testados.</p>
+    <article class="caso" id="CT-10">
+    <header class="caso-cab">
+      <p class="caso-id">CT-10</p>
+      <h3>Substituição integral</h3>
+    </header>
+    <dl class="meta">
+      <div><dt>Quando</dt><dd>Terça 22/12 · 08h30</dd></div>
+      <div><dt>Perfil</dt><dd>Custos</dd></div>
+      <div><dt>Cobre</dt><dd>Teste 2 · Registro 03</dd></div>
+    </dl>
+    <p class="obj"><b>Objetivo.</b> Trocar 100% de um insumo importado pelo nacional preserva a receita e recalcula o conteúdo de importação.</p>
+    <p class="pre"><b>Antes de começar.</b> Login de Custos cria <q>HML · Substituição</q>.</p>
+    <table class="passos">
+      <thead><tr><th class="n">#</th><th>Ação</th><th>Resultado esperado</th><th class="ok">OK</th></tr></thead>
+      <tbody><tr><td class="n">1</td><td>Aba Estrutura, Água Mineral (PA-9003). Na linha do Rótulo metalizado, clique em ⇄.</td><td>Abre o assistente com as alternativas do grupo Rótulo e a prévia do efeito.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">2</td><td>Escolha Rótulo BOPP nacional, modo integral. Confira a prévia antes de aplicar.</td><td>Prévia: CI 58,0% → 39,5%, faixa <q>Nacional com CI acima de 40%</q> → <q>Nacional com conteúdo de importação</q>.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">3</td><td>Clique em <q>Aplicar substituição</q>.</td><td>CI 39,5% (39,46%) · custo 0,9648 → 0,7462 · parcela 0,7598 → 0,5172 · alíquota 12%. A linha mostra o item original com 0% e o substituto com 100%.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">4</td><td>Confira a quantidade.</td><td>1 un, igual à receita. Nenhum outro produto mudou.</td><td class="ok"><span class="cx"></span></td></tr></tbody>
+    </table>
+    
+    
+    <div class="reg">
+    <div class="reg-id">CT-10</div>
+    <div class="reg-l"><span class="cx"></span>Passou</div>
+    <div class="reg-l"><span class="cx"></span>Falhou</div>
+    <div class="reg-l"><span class="cx"></span>Bloqueado</div>
+    <div class="reg-l"><span class="cx"></span>Divergência conhecida</div>
+    <div class="reg-c">Defeito nº <span class="ln"></span></div>
+    <div class="reg-c">Evidência <span class="ln lg"></span></div>
+    <div class="reg-c">Executado em <span class="ln sm"></span>/12 às <span class="ln sm"></span></div>
+  </div>
+  </article><article class="caso" id="CT-11">
+    <header class="caso-cab">
+      <p class="caso-id">CT-11</p>
+      <h3>Substituição parcial 60/40</h3>
+    </header>
+    <dl class="meta">
+      <div><dt>Quando</dt><dd>Terça 22/12 · 08h30</dd></div>
+      <div><dt>Perfil</dt><dd>Custos</dd></div>
+      <div><dt>Cobre</dt><dd>Teste 3 · Registros 03 e 04</dd></div>
+    </dl>
+    <p class="obj"><b>Objetivo.</b> Misturar nacional e importado na mesma posição mantém a quantidade total e calcula a participação de cada um.</p>
+    <p class="pre"><b>Antes de começar.</b> Novo cenário <q>HML · Parcial</q>.</p>
+    <table class="passos">
+      <thead><tr><th class="n">#</th><th>Ação</th><th>Resultado esperado</th><th class="ok">OK</th></tr></thead>
+      <tbody><tr><td class="n">1</td><td>Água Mineral (PA-9003), Rótulo metalizado, ⇄. Escolha Rótulo BOPP nacional, modo parcial, 60%.</td><td>Prévia com o substituto em 60% e o original complementado em 40%.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">2</td><td>Aplique.</td><td>Rótulo BOPP 0,6 un e Rótulo metalizado 0,4 un, total 1 un. CI 46,9% (46,87%), faixa <q>Nacional com CI acima de 40%</q>, alíquota 4%.</td><td class="ok"><span class="cx"></span></td></tr></tbody>
+    </table>
+    
+    
+    <div class="reg">
+    <div class="reg-id">CT-11</div>
+    <div class="reg-l"><span class="cx"></span>Passou</div>
+    <div class="reg-l"><span class="cx"></span>Falhou</div>
+    <div class="reg-l"><span class="cx"></span>Bloqueado</div>
+    <div class="reg-l"><span class="cx"></span>Divergência conhecida</div>
+    <div class="reg-c">Defeito nº <span class="ln"></span></div>
+    <div class="reg-c">Evidência <span class="ln lg"></span></div>
+    <div class="reg-c">Executado em <span class="ln sm"></span>/12 às <span class="ln sm"></span></div>
+  </div>
+  </article><article class="caso" id="CT-12">
+    <header class="caso-cab">
+      <p class="caso-id">CT-12</p>
+      <h3>Proporções sempre somam 100%</h3>
+    </header>
+    <dl class="meta">
+      <div><dt>Quando</dt><dd>Terça 22/12 · 10h30</dd></div>
+      <div><dt>Perfil</dt><dd>Custos</dd></div>
+      <div><dt>Cobre</dt><dd>Teste 3 · Registro 04</dd></div>
+    </dl>
+    <p class="obj"><b>Objetivo.</b> Ajustar a participação de uma alternativa complementa a outra, e valores fora de 0 a 100 são recusados.</p>
+    <p class="pre"><b>Antes de começar.</b> Novo cenário <q>HML · Proporções</q>.</p>
+    <table class="passos">
+      <thead><tr><th class="n">#</th><th>Ação</th><th>Resultado esperado</th><th class="ok">OK</th></tr></thead>
+      <tbody><tr><td class="n">1</td><td>Estrutura do Mosto Pilsen (PI-7002). Substitua o Malte Pilsen pelo Malte Munich nacional, modo parcial, 30%.</td><td>Malte Pilsen 70% e Munich 30%. Pilsen Lata (PA-9001) 14,9% → 15,2% (15,18%). Pack 12 (PA-9005) 14,3% → 14,6%.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">2</td><td>Ajuste o Munich para 45%.</td><td>O Pilsen passa sozinho para 55%. A soma continua 100%. PA-9001 15,3% (15,32%).</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">3</td><td>Tente informar 120%.</td><td>Recusado: <q>Informe a proporção entre 0 e 100 (RF-017 · RF-023).</q></td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">4</td><td>Clique em <q>Normalizar para 100%</q>.</td><td>Nada muda: as proporções já somam 100%.</td><td class="ok"><span class="cx"></span></td></tr></tbody>
+    </table>
+    
+    <p class="nota ">Os dois maltes são nacionais e mesmo assim o CI% sobe. Não é erro: o Munich é mais caro, o Mosto Pilsen tem CI% entre 40% e 70% e entra na cascata com fator 0,5, então o custo maior do mosto aumenta a parcela do produto.</p>
+    <div class="reg">
+    <div class="reg-id">CT-12</div>
+    <div class="reg-l"><span class="cx"></span>Passou</div>
+    <div class="reg-l"><span class="cx"></span>Falhou</div>
+    <div class="reg-l"><span class="cx"></span>Bloqueado</div>
+    <div class="reg-l"><span class="cx"></span>Divergência conhecida</div>
+    <div class="reg-c">Defeito nº <span class="ln"></span></div>
+    <div class="reg-c">Evidência <span class="ln lg"></span></div>
+    <div class="reg-c">Executado em <span class="ln sm"></span>/12 às <span class="ln sm"></span></div>
+  </div>
+  </article><article class="caso" id="CT-13">
+    <header class="caso-cab">
+      <p class="caso-id">CT-13</p>
+      <h3>Reversão ao original</h3>
+    </header>
+    <dl class="meta">
+      <div><dt>Quando</dt><dd>Terça 22/12 · 10h30</dd></div>
+      <div><dt>Perfil</dt><dd>Custos</dd></div>
+      <div><dt>Cobre</dt><dd>Registro 03</dd></div>
+    </dl>
+    <p class="obj"><b>Objetivo.</b> Desfazer a substituição volta à receita e ao percentual originais.</p>
+    <p class="pre"><b>Antes de começar.</b> Cenários <q>HML · Substituição</q> (CT-10) e <q>HML · Proporções</q> (CT-12).</p>
+    <table class="passos">
+      <thead><tr><th class="n">#</th><th>Ação</th><th>Resultado esperado</th><th class="ok">OK</th></tr></thead>
+      <tbody><tr><td class="n">1</td><td>Em <q>HML · Proporções</q>, na linha do Malte Pilsen, clique em <q>Reverter ao original</q>.</td><td>A mistura desaparece. PA-9001 volta a 14,9% e PA-9005 a 14,3%.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">2</td><td>Em <q>HML · Substituição</q>, reverta o Rótulo da Água Mineral.</td><td>PA-9003 volta a 58,0%, alíquota 4%.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">3</td><td>Reaplique a substituição integral do CT-10.</td><td>PA-9003 de novo em 39,5%. Deixe assim.</td><td class="ok"><span class="cx"></span></td></tr></tbody>
+    </table>
+    
+    
+    <div class="reg">
+    <div class="reg-id">CT-13</div>
+    <div class="reg-l"><span class="cx"></span>Passou</div>
+    <div class="reg-l"><span class="cx"></span>Falhou</div>
+    <div class="reg-l"><span class="cx"></span>Bloqueado</div>
+    <div class="reg-l"><span class="cx"></span>Divergência conhecida</div>
+    <div class="reg-c">Defeito nº <span class="ln"></span></div>
+    <div class="reg-c">Evidência <span class="ln lg"></span></div>
+    <div class="reg-c">Executado em <span class="ln sm"></span>/12 às <span class="ln sm"></span></div>
+  </div>
+  </article><article class="caso" id="CT-14">
+    <header class="caso-cab">
+      <p class="caso-id">CT-14</p>
+      <h3>Modo avançado com validação aprovada</h3>
+    </header>
+    <dl class="meta">
+      <div><dt>Quando</dt><dd>Terça 22/12 · 13h30</dd></div>
+      <div><dt>Perfil</dt><dd>Industrial · Controladoria · SGI/CGI · Custos</dd></div>
+      <div><dt>Cobre</dt><dd>Registros 05 e 07</dd></div>
+    </dl>
+    <p class="obj"><b>Objetivo.</b> Uma mudança de receita só deixa o cenário ser consolidado depois de aprovada na validação técnica.</p>
+    <p class="pre"><b>Antes de começar.</b> Custos cria <q>HML · Validação</q>. Industrial muda o cenário para o modo avançado.</p>
+    <table class="passos">
+      <thead><tr><th class="n">#</th><th>Ação</th><th>Resultado esperado</th><th class="ok">OK</th></tr></thead>
+      <tbody><tr><td class="n">1</td><td>Como Industrial, Água Mineral (PA-9003): água tratada de 1,5 para 1,55.</td><td>Aceito. O CI% continua 58,0% (a água não tem conteúdo importado nem muda o preço de venda).</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">2</td><td>Como Controladoria, aba Governança, tente <q>✔ Consolidar para decisão</q>.</td><td>Recusado: o cenário tem 1 alteração de receita que exige validação técnica aprovada antes da consolidação.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">3</td><td>Como Industrial, clique em <q>Submeter à validação técnica</q> e escreva a justificativa <q>Água ajustada para 1,55 L por perda de envase</q>.</td><td>Validação criada como pendente, com o ponto alterado: quantidade 1,5000 → 1,5500.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">4</td><td>Como Controladoria, tente consolidar de novo.</td><td>Recusado: as alterações foram submetidas e aguardam decisão, com o número da validação, quem submeteu e quando.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">5</td><td>Como Custos, procure os botões <q>Aprovar</q> e <q>Reprovar</q>.</td><td>Indisponíveis: decidir validação técnica pertence a Controladoria, Industrial, PCP e SGI/CGI.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">6</td><td>Como SGI/CGI, clique em <q>Aprovar</q> e informe <q>Perda de envase confirmada pela Qualidade</q>.</td><td>Histórico de validações técnicas: aprovada, por SGI/CGI, com data, hora e a justificativa.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">7</td><td>Como Controladoria, consolide.</td><td>Status Consolidado.</td><td class="ok"><span class="cx"></span></td></tr></tbody>
+    </table>
+    
+    
+    <div class="reg">
+    <div class="reg-id">CT-14</div>
+    <div class="reg-l"><span class="cx"></span>Passou</div>
+    <div class="reg-l"><span class="cx"></span>Falhou</div>
+    <div class="reg-l"><span class="cx"></span>Bloqueado</div>
+    <div class="reg-l"><span class="cx"></span>Divergência conhecida</div>
+    <div class="reg-c">Defeito nº <span class="ln"></span></div>
+    <div class="reg-c">Evidência <span class="ln lg"></span></div>
+    <div class="reg-c">Executado em <span class="ln sm"></span>/12 às <span class="ln sm"></span></div>
+  </div>
+  </article><article class="caso" id="CT-15">
+    <header class="caso-cab">
+      <p class="caso-id">CT-15</p>
+      <h3>Validação reprovada</h3>
+    </header>
+    <dl class="meta">
+      <div><dt>Quando</dt><dd>Terça 22/12 · 13h30</dd></div>
+      <div><dt>Perfil</dt><dd>Industrial · SGI/CGI · Controladoria</dd></div>
+      <div><dt>Cobre</dt><dd>Registro 05</dd></div>
+    </dl>
+    <p class="obj"><b>Objetivo.</b> Uma reprovação impede a consolidação e é definitiva para aquela submissão.</p>
+    <p class="pre"><b>Antes de começar.</b> Cenário <q>HML · Integridade</q> do CT-06, com o Mosto da Weiss em 0,480.</p>
+    <table class="passos">
+      <thead><tr><th class="n">#</th><th>Ação</th><th>Resultado esperado</th><th class="ok">OK</th></tr></thead>
+      <tbody><tr><td class="n">1</td><td>Como Industrial, submeta à validação técnica com a justificativa <q>Redução do mosto da Weiss para 0,48 L</q>.</td><td>Validação pendente com o ponto: quantidade 0,500 → 0,480.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">2</td><td>Como SGI/CGI, clique em <q>Reprovar</q> e informe <q>Volume abaixo da especificação de 500 ml</q>.</td><td>Histórico: reprovada, por SGI/CGI, data, hora e justificativa. Os botões de decisão somem para essa validação.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">3</td><td>Como Controladoria, tente consolidar.</td><td>Recusado: não há validação técnica aprovada vigente. A mensagem cita a última decisão (<q>reprovada</q>), quem decidiu e quando, e orienta a submeter de novo.</td><td class="ok"><span class="cx"></span></td></tr></tbody>
+    </table>
+    
+    
+    <div class="reg">
+    <div class="reg-id">CT-15</div>
+    <div class="reg-l"><span class="cx"></span>Passou</div>
+    <div class="reg-l"><span class="cx"></span>Falhou</div>
+    <div class="reg-l"><span class="cx"></span>Bloqueado</div>
+    <div class="reg-l"><span class="cx"></span>Divergência conhecida</div>
+    <div class="reg-c">Defeito nº <span class="ln"></span></div>
+    <div class="reg-c">Evidência <span class="ln lg"></span></div>
+    <div class="reg-c">Executado em <span class="ln sm"></span>/12 às <span class="ln sm"></span></div>
+  </div>
+  </article><article class="caso" id="CT-16">
+    <header class="caso-cab">
+      <p class="caso-id">CT-16</p>
+      <h3>Alteração em lote</h3>
+    </header>
+    <dl class="meta">
+      <div><dt>Quando</dt><dd>Terça 22/12 · 15h30</dd></div>
+      <div><dt>Perfil</dt><dd>Custos</dd></div>
+      <div><dt>Cobre</dt><dd>Teste 7 · Registro 08</dd></div>
+    </dl>
+    <p class="obj"><b>Objetivo.</b> Uma troca aplicada a vários SKUs de uma vez, com o impacto de cada um visível antes de aplicar.</p>
+    <p class="pre"><b>Antes de começar.</b> Custos cria <q>HML · Lote</q>.</p>
+    <table class="passos">
+      <thead><tr><th class="n">#</th><th>Ação</th><th>Resultado esperado</th><th class="ok">OK</th></tr></thead>
+      <tbody><tr><td class="n">1</td><td>Aba Alterações em massa. Grupo Rótulo, substituto Rótulo BOPP nacional, 100%, todas as estruturas.</td><td>Cinco posições listadas, uma por produto acabado.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">2</td><td>Clique em <q>Ver prévia</q>.</td><td>Água Mineral 58,0% → 39,5% (muda de faixa, alíquota 4% → 12%). Weiss 82,2% → 74,5%. Pilsen 14,9%, IPA 46,5% e Pack 14,3% sem mudança, porque já usam o rótulo nacional.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">3</td><td>Clique em <q>Aplicar em lote</q>.</td><td>Os percentuais da aba Cálculo batem com a prévia. O histórico registra a alteração em massa com grupo, item e produtos afetados.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">4</td><td>Na aba Estrutura, ajuste à mão um produto do lote.</td><td>O ajuste individual continua possível depois do lote.</td><td class="ok"><span class="cx"></span></td></tr></tbody>
+    </table>
+    
+    <p class="nota ">Mantenha <q>HML · Lote</q>: ele é usado na comparação (CT-24), nos alertas (CT-26) e no fechamento (CT-27).</p>
+    <div class="reg">
+    <div class="reg-id">CT-16</div>
+    <div class="reg-l"><span class="cx"></span>Passou</div>
+    <div class="reg-l"><span class="cx"></span>Falhou</div>
+    <div class="reg-l"><span class="cx"></span>Bloqueado</div>
+    <div class="reg-l"><span class="cx"></span>Divergência conhecida</div>
+    <div class="reg-c">Defeito nº <span class="ln"></span></div>
+    <div class="reg-c">Evidência <span class="ln lg"></span></div>
+    <div class="reg-c">Executado em <span class="ln sm"></span>/12 às <span class="ln sm"></span></div>
+  </div>
+  </article><article class="caso" id="CT-17">
+    <header class="caso-cab">
+      <p class="caso-id">CT-17</p>
+      <h3>Perfis restritos</h3><span class="k-tag atencao">Atenção</span>
+    </header>
+    <dl class="meta">
+      <div><dt>Quando</dt><dd>Terça 22/12 · 15h30</dd></div>
+      <div><dt>Perfil</dt><dd>Pricing · Fiscal · SGI/CGI · Negócio · Custos</dd></div>
+      <div><dt>Cobre</dt><dd>Teste 8 · Registro 07</dd></div>
+    </dl>
+    <p class="obj"><b>Objetivo.</b> Cada tentativa fora do perfil é barrada com a explicação de quem pode, e a consulta continua liberada.</p>
+    <p class="pre"><b>Antes de começar.</b> Qualquer cenário em rascunho, por exemplo <q>HML · Substituição</q>.</p>
+    <table class="passos">
+      <thead><tr><th class="n">#</th><th>Ação</th><th>Resultado esperado</th><th class="ok">OK</th></tr></thead>
+      <tbody><tr><td class="n">1</td><td>Pricing: substituir um componente (⇄).</td><td>Barrado: <q>substituir componente</q> pertence a Custos, Controladoria, Compras, Industrial e PCP.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">2</td><td>Fiscal: alterar a quantidade de um componente.</td><td>Barrado: <q>modo avançado</q> pertence a Controladoria, Industrial e PCP.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">3</td><td>SGI/CGI: alterar preço ou volume na aba Volumes e destinos.</td><td>Barrado: <q>preço, volume e UF</q> pertence a Custos, Controladoria e Pricing.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">4</td><td>Negócio: alterar a cotação na aba Câmbio.</td><td>Barrado: <q>fornecedor, FOB e câmbio</q> pertence a Custos, Controladoria e Compras.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">5</td><td>Custos: <q>Congelar premissas</q> na aba Governança.</td><td>Barrado: <q>congelar premissas</q> pertence a Controladoria.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">6</td><td>Pricing: abrir o cenário e navegar por todas as abas.</td><td>Tudo visível. Só as ações de alteração ficam desabilitadas.</td><td class="ok"><span class="cx"></span></td></tr></tbody>
+    </table>
+    
+    <p class="nota atencao">Comportamento atual a registrar: pela matriz da ERS, o Pricing pode aplicar alteração em lote, inclusive em itens de estrutura. É o ajuste 5 do plano de implementação, ainda sem aprovação. Registre como divergência conhecida, não como defeito.</p>
+    <div class="reg">
+    <div class="reg-id">CT-17</div>
+    <div class="reg-l"><span class="cx"></span>Passou</div>
+    <div class="reg-l"><span class="cx"></span>Falhou</div>
+    <div class="reg-l"><span class="cx"></span>Bloqueado</div>
+    <div class="reg-l"><span class="cx"></span>Divergência conhecida</div>
+    <div class="reg-c">Defeito nº <span class="ln"></span></div>
+    <div class="reg-c">Evidência <span class="ln lg"></span></div>
+    <div class="reg-c">Executado em <span class="ln sm"></span>/12 às <span class="ln sm"></span></div>
+  </div>
+  </article>
+    
+  </section><section class="dia">
+    <header class="dia-cab">
+      <p class="olho">Quarta-feira · 23/12</p>
+      <h2>Fiscal, câmbio e saídas</h2>
+      <p class="hor">08h30–17h30 · 8 casos</p>
+    </header>
+    <table class="agenda"><tr><td class="h">08h30</td><td>Origem e CST</td><td class="c">CT-18 · CT-19</td></tr><tr><td class="h">10h00</td><td>Câmbio e valor aduaneiro</td><td class="c">CT-20 a CT-22</td></tr><tr><td class="h">13h30</td><td>Saídas e comparação</td><td class="c">CT-23 · CT-24</td></tr><tr><td class="h">15h30</td><td>Conciliação com o Fiscal</td><td class="c">CT-25</td></tr><tr><td class="h">17h00</td><td>Triagem final · correção à noite</td><td class="c">—</td></tr></table>
+    <p class="saida">17h00 · Triagem final. À noite, janela de correção dos defeitos bloqueantes e altos.</p>
+    <article class="caso" id="CT-18">
+    <header class="caso-cab">
+      <p class="caso-id">CT-18</p>
+      <h3>Origem e CST</h3><span class="k-tag parcial">Parcial</span>
+    </header>
+    <dl class="meta">
+      <div><dt>Quando</dt><dd>Quarta 23/12 · 08h30</dd></div>
+      <div><dt>Perfil</dt><dd>Fiscal</dd></div>
+      <div><dt>Cobre</dt><dd>Teste 4 · Registros 10 e 11</dd></div>
+    </dl>
+    <p class="obj"><b>Objetivo.</b> Uma origem informada que não combina com a classificação adotada é sinalizada, e a classificação é que move o cálculo.</p>
+    <p class="pre"><b>Antes de começar.</b> Custos cria <q>HML · Fiscal</q>. Entre como Fiscal.</p>
+    <table class="passos">
+      <thead><tr><th class="n">#</th><th>Ação</th><th>Resultado esperado</th><th class="ok">OK</th></tr></thead>
+      <tbody><tr><td class="n">1</td><td>Aba Validação.</td><td>Um aviso já existe na base: Lata Alumínio 473ml · Ball (MP-3006) com CST 5 informado e 0 sugerido. É um dado da carga de demonstração; anote e siga.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">2</td><td>Aba Origem e conteúdo, Tampa/Anel Alumínio (MP-3003): mude o CST de 3 para 2.</td><td>Novo aviso: CST informado (2) difere do sugerido (3) para a classificação <q>Nacional com conteúdo de importação</q>. Os percentuais não mudam: PA-9003 continua 58,0%.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">3</td><td>Mude a classificação da Tampa para <q>Estrangeiro adquirido no mercado interno</q>.</td><td>O aviso da Tampa desaparece (o CST sugerido passa a ser 2). Todos os produtos com tampa sobem: Pilsen 15,7% · IPA 47,0% · Água 59,3% · Weiss 82,8% · Pack 15,1%.</td><td class="ok"><span class="cx"></span></td></tr></tbody>
+    </table>
+    
+    <p class="nota parcial">Divergência conhecida (parcial): o sistema sinaliza a diferença entre cadastro e classificação, mas a regra oficial de origem para o cálculo ainda depende de aprovação do Fiscal.</p>
+    <div class="reg">
+    <div class="reg-id">CT-18</div>
+    <div class="reg-l"><span class="cx"></span>Passou</div>
+    <div class="reg-l"><span class="cx"></span>Falhou</div>
+    <div class="reg-l"><span class="cx"></span>Bloqueado</div>
+    <div class="reg-l"><span class="cx"></span>Divergência conhecida</div>
+    <div class="reg-c">Defeito nº <span class="ln"></span></div>
+    <div class="reg-c">Evidência <span class="ln lg"></span></div>
+    <div class="reg-c">Executado em <span class="ln sm"></span>/12 às <span class="ln sm"></span></div>
+  </div>
+  </article><article class="caso" id="CT-19">
+    <header class="caso-cab">
+      <p class="caso-id">CT-19</p>
+      <h3>Item nacional sem conteúdo editável</h3>
+    </header>
+    <dl class="meta">
+      <div><dt>Quando</dt><dd>Quarta 23/12 · 08h30</dd></div>
+      <div><dt>Perfil</dt><dd>Fiscal · Compras</dd></div>
+      <div><dt>Cobre</dt><dd>Registro 11</dd></div>
+    </dl>
+    <p class="obj"><b>Objetivo.</b> Um item nacional não aceita percentual de conteúdo nem custo de importação.</p>
+    <p class="pre"><b>Antes de começar.</b> Cenário <q>HML · Fiscal</q>.</p>
+    <table class="passos">
+      <thead><tr><th class="n">#</th><th>Ação</th><th>Resultado esperado</th><th class="ok">OK</th></tr></thead>
+      <tbody><tr><td class="n">1</td><td>Como Fiscal, no Rótulo BOPP nacional (MP-4001), tente informar conteúdo de importação de 30%.</td><td>Recusado: item nacional não permite editar conteúdo de importação nem custos de importação. A mensagem manda trocar antes a classificação.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">2</td><td>Como Compras, no mesmo item, tente informar um FOB.</td><td>Recusado pelo mesmo motivo, citando o campo <q>FOB na moeda do insumo</q>.</td><td class="ok"><span class="cx"></span></td></tr></tbody>
+    </table>
+    
+    
+    <div class="reg">
+    <div class="reg-id">CT-19</div>
+    <div class="reg-l"><span class="cx"></span>Passou</div>
+    <div class="reg-l"><span class="cx"></span>Falhou</div>
+    <div class="reg-l"><span class="cx"></span>Bloqueado</div>
+    <div class="reg-l"><span class="cx"></span>Divergência conhecida</div>
+    <div class="reg-c">Defeito nº <span class="ln"></span></div>
+    <div class="reg-c">Evidência <span class="ln lg"></span></div>
+    <div class="reg-c">Executado em <span class="ln sm"></span>/12 às <span class="ln sm"></span></div>
+  </div>
+  </article><article class="caso" id="CT-20">
+    <header class="caso-cab">
+      <p class="caso-id">CT-20</p>
+      <h3>Variação cambial</h3><span class="k-tag parcial">Parcial</span>
+    </header>
+    <dl class="meta">
+      <div><dt>Quando</dt><dd>Quarta 23/12 · 10h00</dd></div>
+      <div><dt>Perfil</dt><dd>Compras</dd></div>
+      <div><dt>Cobre</dt><dd>Teste 5 · Registros 14 e 17</dd></div>
+    </dl>
+    <p class="obj"><b>Objetivo.</b> Mudar a cotação de uma moeda recalcula só os itens daquela moeda, sem dupla conversão.</p>
+    <p class="pre"><b>Antes de começar.</b> Custos cria <q>HML · Câmbio +10%</q>. Entre como Compras.</p>
+    <table class="passos">
+      <thead><tr><th class="n">#</th><th>Ação</th><th>Resultado esperado</th><th class="ok">OK</th></tr></thead>
+      <tbody><tr><td class="n">1</td><td>Aba Câmbio, cartão do dólar: cotação de 5,42 para 5,962 (+10%).</td><td>O cartão mostra a variação de +10,0% sobre a referência e lista os itens em dólar, entre eles Lúpulo Cascade, Rótulo metalizado, Garrafa PET e Garrafa Vidro 500ml.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">2</td><td>Aba Cálculo.</td><td>Pilsen 15,0% · IPA 47,2% · Água 61,7% · Weiss 85,5% · Pack 14,4%.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">3</td><td>Confira o Malte Munich (EUR) na memória do Mosto IPA.</td><td>Custo 9,1260, igual ao da base: itens em euro não mudam.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">4</td><td>Confira o valor aduaneiro do Lúpulo Cascade.</td><td>12 × 5,962 = 71,54, mais 1,20 + 0,30 + 16,90 + 6,80 + 10,40 = 107,14. O FOB é convertido uma única vez.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">5</td><td>Informe cotação 0.</td><td>Recusado: <q>Informe a cotação da moeda como um número maior que zero.</q></td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">6</td><td>Volte a cotação para 5,42 e confira o Cálculo. Depois deixe de novo em 5,962.</td><td>Com 5,42, os cinco percentuais da base. Deixe em 5,962 para o CT-24.</td><td class="ok"><span class="cx"></span></td></tr></tbody>
+    </table>
+    
+    <p class="nota parcial">Divergência conhecida (parcial): frete e seguro internacionais são tratados em reais e não entram na conversão. Se chegarem em moeda estrangeira, entram sem conversão.</p>
+    <div class="reg">
+    <div class="reg-id">CT-20</div>
+    <div class="reg-l"><span class="cx"></span>Passou</div>
+    <div class="reg-l"><span class="cx"></span>Falhou</div>
+    <div class="reg-l"><span class="cx"></span>Bloqueado</div>
+    <div class="reg-l"><span class="cx"></span>Divergência conhecida</div>
+    <div class="reg-c">Defeito nº <span class="ln"></span></div>
+    <div class="reg-c">Evidência <span class="ln lg"></span></div>
+    <div class="reg-c">Executado em <span class="ln sm"></span>/12 às <span class="ln sm"></span></div>
+  </div>
+  </article><article class="caso" id="CT-21">
+    <header class="caso-cab">
+      <p class="caso-id">CT-21</p>
+      <h3>Composição do valor aduaneiro</h3><span class="k-tag divergencia">Divergência</span>
+    </header>
+    <dl class="meta">
+      <div><dt>Quando</dt><dd>Quarta 23/12 · 10h00</dd></div>
+      <div><dt>Perfil</dt><dd>Compras · Fiscal</dd></div>
+      <div><dt>Cobre</dt><dd>Teste 6 · Registros 12 e 16</dd></div>
+    </dl>
+    <p class="obj"><b>Objetivo.</b> Conferir quais parcelas formam o custo do item importado.</p>
+    <p class="pre"><b>Antes de começar.</b> Cenário <q>HML · Base</q> (câmbio de referência).</p>
+    <table class="passos">
+      <thead><tr><th class="n">#</th><th>Ação</th><th>Resultado esperado</th><th class="ok">OK</th></tr></thead>
+      <tbody><tr><td class="n">1</td><td>Aba Câmbio, abra a composição do valor aduaneiro do Lúpulo Cascade (MP-1003).</td><td>FOB US$ 12,00 × 5,42 = 65,04 · frete 1,20 · seguro 0,30 · II 16,90 · IPI 6,80 · PIS/COFINS 10,40.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">2</td><td>Some a composição.</td><td>Valor usado pelo sistema: 100,64.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">3</td><td>Compare com a regra discutida em 01/09 (só FOB, frete e seguro).</td><td>Pela regra de 01/09 seria 66,54. Diferença de 34,10, que são os tributos de importação.</td><td class="ok"><span class="cx"></span></td></tr></tbody>
+    </table>
+    
+    <p class="nota divergencia">Divergência conhecida: o sistema segue a ERS (RF-059), que inclui II, IPI e PIS/COFINS. A discussão de 01/09 os excluiu. Registre o resultado e leve a decisão ao parecer: só o Fiscal define qual regra vale.</p>
+    <div class="reg">
+    <div class="reg-id">CT-21</div>
+    <div class="reg-l"><span class="cx"></span>Passou</div>
+    <div class="reg-l"><span class="cx"></span>Falhou</div>
+    <div class="reg-l"><span class="cx"></span>Bloqueado</div>
+    <div class="reg-l"><span class="cx"></span>Divergência conhecida</div>
+    <div class="reg-c">Defeito nº <span class="ln"></span></div>
+    <div class="reg-c">Evidência <span class="ln lg"></span></div>
+    <div class="reg-c">Executado em <span class="ln sm"></span>/12 às <span class="ln sm"></span></div>
+  </div>
+  </article><article class="caso" id="CT-22">
+    <header class="caso-cab">
+      <p class="caso-id">CT-22</p>
+      <h3>Alternativa cadastral</h3>
+    </header>
+    <dl class="meta">
+      <div><dt>Quando</dt><dd>Quarta 23/12 · 10h00</dd></div>
+      <div><dt>Perfil</dt><dd>Compras</dd></div>
+      <div><dt>Cobre</dt><dd>Registro 19</dd></div>
+    </dl>
+    <p class="obj"><b>Objetivo.</b> Cadastrar um fornecedor novo só dentro do cenário, sem tocar no cadastro oficial.</p>
+    <p class="pre"><b>Antes de começar.</b> Custos cria <q>HML · Alternativa</q>. Entre como Compras.</p>
+    <table class="passos">
+      <thead><tr><th class="n">#</th><th>Ação</th><th>Resultado esperado</th><th class="ok">OK</th></tr></thead>
+      <tbody><tr><td class="n">1</td><td>Aba Câmbio, <q>＋ Incluir alternativa cadastral</q>. Item base Lúpulo Cascade, nome <q>Lúpulo Cascade — fornecedor B</q>, FOB 10,50, frete 1,10, seguro 0,25. Clique em <q>Criar alternativa no cenário</q>.</td><td>Item criado com código MP-1003·ALT1, mesmo grupo (Lúpulo), mesma moeda (USD), mesma classificação (importado direto) e origem marcada como alternativa do cenário.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">2</td><td>Confira o valor aduaneiro da alternativa.</td><td>10,50 × 5,42 = 56,91, mais 1,10 + 0,25 + 16,90 + 6,80 + 10,40 = 92,36. Os tributos vêm do item base.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">3</td><td>Na estrutura do Mosto IPA (PI-7001), substitua o Lúpulo Cascade pela alternativa, modo integral.</td><td>IPA 46,5% → 45,5% · Weiss 82,2% → 81,2%. Pilsen sem mudança.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">4</td><td>Abra outro cenário qualquer e procure a alternativa.</td><td>Não aparece: ela existe só em <q>HML · Alternativa</q>.</td><td class="ok"><span class="cx"></span></td></tr></tbody>
+    </table>
+    
+    <p class="nota ">Ponto de atenção ligado ao CT-21: os tributos da alternativa são copiados do item base e não são recalculados pelo novo FOB.</p>
+    <div class="reg">
+    <div class="reg-id">CT-22</div>
+    <div class="reg-l"><span class="cx"></span>Passou</div>
+    <div class="reg-l"><span class="cx"></span>Falhou</div>
+    <div class="reg-l"><span class="cx"></span>Bloqueado</div>
+    <div class="reg-l"><span class="cx"></span>Divergência conhecida</div>
+    <div class="reg-c">Defeito nº <span class="ln"></span></div>
+    <div class="reg-c">Evidência <span class="ln lg"></span></div>
+    <div class="reg-c">Executado em <span class="ln sm"></span>/12 às <span class="ln sm"></span></div>
+  </div>
+  </article><article class="caso" id="CT-23">
+    <header class="caso-cab">
+      <p class="caso-id">CT-23</p>
+      <h3>Saídas por UF e base do denominador</h3><span class="k-tag atencao">Atenção</span>
+    </header>
+    <dl class="meta">
+      <div><dt>Quando</dt><dd>Quarta 23/12 · 13h30</dd></div>
+      <div><dt>Perfil</dt><dd>Pricing · Controladoria</dd></div>
+      <div><dt>Cobre</dt><dd>Registro 13</dd></div>
+    </dl>
+    <p class="obj"><b>Objetivo.</b> Preço e volume por UF formam o denominador, e só a Controladoria troca a base.</p>
+    <p class="pre"><b>Antes de começar.</b> Custos cria <q>HML · Saídas</q>.</p>
+    <table class="passos">
+      <thead><tr><th class="n">#</th><th>Ação</th><th>Resultado esperado</th><th class="ok">OK</th></tr></thead>
+      <tbody><tr><td class="n">1</td><td>Como Pricing, aba Volumes e destinos, Água Mineral (PA-9003).</td><td>SP 300.000 a 1,30 · RJ 150.000 a 1,35 · GO 90.000 a 1,28. Média ponderada das saídas: 1,3106.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">2</td><td>Inclua MG com 60.000 a 1,40.</td><td>CI 57,6% (57,58%), alíquota 4%. Os pesos no volume e no valor somam 100%.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">3</td><td>Mude o preço de MG para 0,00.</td><td>Esperado: recusa ou aviso. Comportamento atual: aceito sem aviso. A média cai para 1,1795 e o CI sobe para 64,4%. Registre como defeito (ver nota).</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">4</td><td>Volte MG para 1,40. Como Pricing, tente trocar a base do denominador.</td><td>Barrado: <q>definir base do denominador</q> pertence a Controladoria.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">5</td><td>Como Controladoria, escolha <q>Custo total da mercadoria</q>.</td><td>CI 78,8% (78,76%), faixa <q>Equiparado a importado</q>, alíquota 4%.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">6</td><td>Volte para <q>Média ponderada das saídas</q>.</td><td>CI 57,6%.</td><td class="ok"><span class="cx"></span></td></tr></tbody>
+    </table>
+    
+    <p class="nota atencao">Encontrado ao preparar este roteiro: volume negativo é recusado, mas preço zero é aceito e entra na média. Severidade sugerida: Alta, porque distorce o CI% sem nenhum sinal. Não foi corrigido: entra no registro de defeitos como os demais.</p>
+    <div class="reg">
+    <div class="reg-id">CT-23</div>
+    <div class="reg-l"><span class="cx"></span>Passou</div>
+    <div class="reg-l"><span class="cx"></span>Falhou</div>
+    <div class="reg-l"><span class="cx"></span>Bloqueado</div>
+    <div class="reg-l"><span class="cx"></span>Divergência conhecida</div>
+    <div class="reg-c">Defeito nº <span class="ln"></span></div>
+    <div class="reg-c">Evidência <span class="ln lg"></span></div>
+    <div class="reg-c">Executado em <span class="ln sm"></span>/12 às <span class="ln sm"></span></div>
+  </div>
+  </article><article class="caso" id="CT-24">
+    <header class="caso-cab">
+      <p class="caso-id">CT-24</p>
+      <h3>Comparação de cenários</h3>
+    </header>
+    <dl class="meta">
+      <div><dt>Quando</dt><dd>Quarta 23/12 · 13h30</dd></div>
+      <div><dt>Perfil</dt><dd>Custos</dd></div>
+      <div><dt>Cobre</dt><dd>Testes 9 e 10 · Registros 06 e 09</dd></div>
+    </dl>
+    <p class="obj"><b>Objetivo.</b> Pôr cenários lado a lado e explicar a diferença até o insumo.</p>
+    <p class="pre"><b>Antes de começar.</b> Cenários <q>HML · Base</q>, <q>HML · Lote</q> (CT-16) e <q>HML · Câmbio +10%</q> (CT-20).</p>
+    <table class="passos">
+      <thead><tr><th class="n">#</th><th>Ação</th><th>Resultado esperado</th><th class="ok">OK</th></tr></thead>
+      <tbody><tr><td class="n">1</td><td>Tela Comparação. Selecione os três cenários.</td><td>Matriz com os três. Água Mineral: 58,0% · 39,5% · 61,7%.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">2</td><td>Confira a variação contra a ficha vigente (41,0%) na Água Mineral.</td><td>+17,0 p.p. · −1,5 p.p. · +20,7 p.p. A célula do Lote aparece na cor da faixa <q>Nacional com conteúdo de importação</q>.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">3</td><td>Produto em foco Água Mineral, cenário Lote: abra o detalhamento até o insumo.</td><td>Árvore com os componentes e a base de cada nível. O rótulo aparece substituído pelo Rótulo BOPP nacional, sem parcela importada.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">4</td><td>Tente pôr 11 cenários na seleção.</td><td>Recusado: a comparação aceita no máximo 10 cenários simultâneos.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">5</td><td>Na análise assistida, escolha <q>Recomendação executiva</q> e clique em <q>Analisar</q>.</td><td>Texto com a síntese dos cenários em comparação e direcionamentos por área.</td><td class="ok"><span class="cx"></span></td></tr></tbody>
+    </table>
+    
+    
+    <div class="reg">
+    <div class="reg-id">CT-24</div>
+    <div class="reg-l"><span class="cx"></span>Passou</div>
+    <div class="reg-l"><span class="cx"></span>Falhou</div>
+    <div class="reg-l"><span class="cx"></span>Bloqueado</div>
+    <div class="reg-l"><span class="cx"></span>Divergência conhecida</div>
+    <div class="reg-c">Defeito nº <span class="ln"></span></div>
+    <div class="reg-c">Evidência <span class="ln lg"></span></div>
+    <div class="reg-c">Executado em <span class="ln sm"></span>/12 às <span class="ln sm"></span></div>
+  </div>
+  </article><article class="caso" id="CT-25">
+    <header class="caso-cab">
+      <p class="caso-id">CT-25</p>
+      <h3>Conciliação com o Fiscal</h3><span class="k-tag parcial">Parcial</span>
+    </header>
+    <dl class="meta">
+      <div><dt>Quando</dt><dd>Quarta 23/12 · 15h30</dd></div>
+      <div><dt>Perfil</dt><dd>Fiscal · Custos</dd></div>
+      <div><dt>Cobre</dt><dd>Teste 10 · Registro 24</dd></div>
+    </dl>
+    <p class="obj"><b>Objetivo.</b> Confrontar o simulador com casos reais já calculados e aprovados pelo Fiscal.</p>
+    <p class="pre"><b>Antes de começar.</b> Dois ou três produtos reais escolhidos pelo Fiscal até sexta, com o CI% aprovado e as premissas usadas (estrutura, custos, preços, câmbio). Os dados reais desses produtos carregados no ambiente ou digitados num cenário. Com a carga de demonstração, este caso não se aplica.</p>
+    <table class="passos">
+      <thead><tr><th class="n">#</th><th>Ação</th><th>Resultado esperado</th><th class="ok">OK</th></tr></thead>
+      <tbody><tr><td class="n">1</td><td>Crie <q>HML · Conciliação</q> com as premissas de cada caso.</td><td>Cenário com os dados do caso, conferidos com o Fiscal campo a campo.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">2</td><td>Para cada produto, anote o CI% do simulador e o do Fiscal na tabela abaixo.</td><td>Diferença até 0,1 p.p.: compatível. Acima disso: explicar a causa (base de custo, câmbio, regra de origem, valor aduaneiro, período).</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">3</td><td>Para cada diferença explicada, marque se a causa é uma das divergências conhecidas (CT-18, CT-20, CT-21) ou algo novo.</td><td>Causa nova vira defeito no registro.</td><td class="ok"><span class="cx"></span></td></tr></tbody>
+    </table>
+    <table class="t-preencher">
+    <thead><tr><th style="width:22%">Produto</th><th style="width:12%">CI% Fiscal</th><th style="width:12%">CI% simulador</th><th style="width:11%">Diferença (p.p.)</th><th>Causa da diferença</th><th style="width:13%">Conhecida?</th></tr></thead>
+    <tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+    <p class="nota parcial">Divergência conhecida (parcial): não há rotina automática de conciliação. O confronto é feito à mão, caso a caso.</p>
+    <div class="reg">
+    <div class="reg-id">CT-25</div>
+    <div class="reg-l"><span class="cx"></span>Passou</div>
+    <div class="reg-l"><span class="cx"></span>Falhou</div>
+    <div class="reg-l"><span class="cx"></span>Bloqueado</div>
+    <div class="reg-l"><span class="cx"></span>Divergência conhecida</div>
+    <div class="reg-c">Defeito nº <span class="ln"></span></div>
+    <div class="reg-c">Evidência <span class="ln lg"></span></div>
+    <div class="reg-c">Executado em <span class="ln sm"></span>/12 às <span class="ln sm"></span></div>
+  </div>
+  </article>
+    
+  </section><section class="dia">
+    <header class="dia-cab">
+      <p class="olho">Quinta-feira · 24/12</p>
+      <h2>Fechamento</h2>
+      <p class="hor">08h30–12h00 · 2 casos</p>
+    </header>
+    <table class="agenda"><tr><td class="h">08h30</td><td>Alertas, relatório e direcionamentos</td><td class="c">CT-26</td></tr><tr><td class="h">09h15</td><td>Congelar e consolidar</td><td class="c">CT-27</td></tr><tr><td class="h">10h00</td><td>Reteste dos defeitos corrigidos</td><td class="c">Anexo A</td></tr><tr><td class="h">11h00</td><td>Parecer de aceite</td><td class="c">Anexo C</td></tr></table>
+    <p class="saida">12h00 · Parecer de aceite.</p>
+    <article class="caso" id="CT-26">
+    <header class="caso-cab">
+      <p class="caso-id">CT-26</p>
+      <h3>Alertas, relatório e direcionamentos</h3>
+    </header>
+    <dl class="meta">
+      <div><dt>Quando</dt><dd>Quinta 24/12 · 08h30</dd></div>
+      <div><dt>Perfil</dt><dd>Custos · Controladoria · Pricing</dd></div>
+      <div><dt>Cobre</dt><dd>Registros 09 e 23</dd></div>
+    </dl>
+    <p class="obj"><b>Objetivo.</b> Os alertas apontam o que exige ação, o relatório sai em PDF e cada área recebe seu encaminhamento.</p>
+    <p class="pre"><b>Antes de começar.</b> Cenário <q>HML · Lote</q> (CT-16).</p>
+    <table class="passos">
+      <thead><tr><th class="n">#</th><th>Ação</th><th>Resultado esperado</th><th class="ok">OK</th></tr></thead>
+      <tbody><tr><td class="n">1</td><td>Tela Alertas, cenário <q>HML · Lote</q>.</td><td>Sete alertas. Dois de reemissão exigida: IPA +7,5 p.p. (39,0% → 46,5%) e Weiss +6,5 p.p. (68,0% → 74,5%), acima do gatilho de 5 p.p. Três de mudança de faixa (IPA, Weiss e Água, esta de 41,0% para 39,5%). Dois de risco fiscal por CI acima de 40% (IPA e Weiss).</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">2</td><td>Abra o Relatório do cenário e clique em <q>⤓ Exportar PDF</q>.</td><td>PDF baixado, com cabeçalho do cenário, base de cálculo, resultados por produto, alertas e direcionamentos.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">3</td><td>Como Pricing, abra o mesmo relatório.</td><td>Abre: emitir relatório é permitido a todas as áreas.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">4</td><td>Como Controladoria, <q>＋ Registrar direcionamento</q>: área Compras, prioridade alta, produto Água Mineral, texto <q>Negociar o rótulo BOPP nacional para a Água Mineral</q>.</td><td>Direcionamento listado com área, prioridade, autor, data e hora. O histórico do cenário registra a inclusão.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">5</td><td>Confira os direcionamentos automáticos.</td><td>Agrupados por área. Em Compras, por exemplo, a Weiss traz a sugestão de avaliar alternativa nacional para o Mosto IPA e a Garrafa Vidro, com a participação de cada um na parcela importada.</td><td class="ok"><span class="cx"></span></td></tr></tbody>
+    </table>
+    
+    
+    <div class="reg">
+    <div class="reg-id">CT-26</div>
+    <div class="reg-l"><span class="cx"></span>Passou</div>
+    <div class="reg-l"><span class="cx"></span>Falhou</div>
+    <div class="reg-l"><span class="cx"></span>Bloqueado</div>
+    <div class="reg-l"><span class="cx"></span>Divergência conhecida</div>
+    <div class="reg-c">Defeito nº <span class="ln"></span></div>
+    <div class="reg-c">Evidência <span class="ln lg"></span></div>
+    <div class="reg-c">Executado em <span class="ln sm"></span>/12 às <span class="ln sm"></span></div>
+  </div>
+  </article><article class="caso" id="CT-27">
+    <header class="caso-cab">
+      <p class="caso-id">CT-27</p>
+      <h3>Congelar e consolidar</h3>
+    </header>
+    <dl class="meta">
+      <div><dt>Quando</dt><dd>Quinta 24/12 · 09h15</dd></div>
+      <div><dt>Perfil</dt><dd>Controladoria · Custos</dd></div>
+      <div><dt>Cobre</dt><dd>Registro 20</dd></div>
+    </dl>
+    <p class="obj"><b>Objetivo.</b> Depois de congelado, nada muda; depois de consolidado, só uma nova versão continua a simulação.</p>
+    <p class="pre"><b>Antes de começar.</b> Cenário <q>HML · Lote</q>, com o direcionamento do CT-26.</p>
+    <table class="passos">
+      <thead><tr><th class="n">#</th><th>Ação</th><th>Resultado esperado</th><th class="ok">OK</th></tr></thead>
+      <tbody><tr><td class="n">1</td><td>Como Controladoria, aba Governança, <q>Congelar premissas</q> e confirme.</td><td>Status Congelado, com data, hora e usuário.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">2</td><td>Como Custos, tente substituir qualquer componente.</td><td>Recusado: o cenário está congelado e nenhuma edição é aceita. A mensagem orienta duplicar como nova versão.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">3</td><td>Como Controladoria, <q>✔ Consolidar para decisão</q>.</td><td>Status Consolidado.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">4</td><td>Tente consolidar de novo.</td><td>Recusado: o cenário já foi consolidado, com data, hora e quem consolidou.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">5</td><td>Como Custos, duplique o cenário.</td><td>Nova versão (versão 2) em Rascunho. O original segue Consolidado.</td><td class="ok"><span class="cx"></span></td></tr><tr><td class="n">6</td><td>Abra o histórico do cenário original.</td><td>Eventos de criação, alteração em massa, direcionamentos, congelamento e consolidação, cada um com usuário e horário.</td><td class="ok"><span class="cx"></span></td></tr></tbody>
+    </table>
+    
+    
+    <div class="reg">
+    <div class="reg-id">CT-27</div>
+    <div class="reg-l"><span class="cx"></span>Passou</div>
+    <div class="reg-l"><span class="cx"></span>Falhou</div>
+    <div class="reg-l"><span class="cx"></span>Bloqueado</div>
+    <div class="reg-l"><span class="cx"></span>Divergência conhecida</div>
+    <div class="reg-c">Defeito nº <span class="ln"></span></div>
+    <div class="reg-c">Evidência <span class="ln lg"></span></div>
+    <div class="reg-c">Executado em <span class="ln sm"></span>/12 às <span class="ln sm"></span></div>
+  </div>
+  </article>
+    <article class="caso">
+    <header class="caso-cab"><p class="caso-id">10h00</p><h3>Reteste</h3></header>
+    <p class="obj"><b>Objetivo.</b> Repetir os passos que falharam, para cada defeito corrigido na janela de quarta à noite.</p>
+    <table class="passos">
+      <thead><tr><th class="n">#</th><th>Ação</th><th>Resultado esperado</th><th class="ok">OK</th></tr></thead>
+      <tbody>
+        <tr><td class="n">1</td><td>No Anexo A, separe os defeitos marcados como corrigidos.</td><td>Lista do reteste, em ordem de severidade.</td><td class="ok"><span class="cx"></span></td></tr>
+        <tr><td class="n">2</td><td>Para cada um, repita o caso inteiro, não só o passo que falhou.</td><td>O caso passa do início ao fim.</td><td class="ok"><span class="cx"></span></td></tr>
+        <tr><td class="n">3</td><td>Rode de novo CT-08 e CT-16.</td><td>Mesmos números de antes: a correção não mexeu no cálculo-base nem no lote.</td><td class="ok"><span class="cx"></span></td></tr>
+        <tr><td class="n">4</td><td>Atualize a coluna «Reteste» do Anexo A.</td><td>Cada defeito como fechado ou reaberto.</td><td class="ok"><span class="cx"></span></td></tr>
+      </tbody>
+    </table>
+  </article>
+  </section>
+
+<section class="anexo">
+  <h2>Anexo A · Registro de defeitos</h2>
+  <p class="lead">Uma linha por defeito. A coluna «Reteste» é preenchida na quinta às 10h.</p>
+  <table class="t-defeitos">
+    <thead><tr><th style="width:7%">Nº</th><th style="width:9%">Caso · passo</th><th>O que aconteceu</th><th style="width:16%">Esperado</th><th style="width:10%">Severidade</th><th style="width:11%">Evidência</th><th style="width:9%">Decisão 17h</th><th style="width:9%">Reteste</th></tr></thead>
+    <tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+  </table>
+</section>
+
+<section class="anexo">
+  <h2>Anexo B · Cobertura dos testes do relatório</h2>
+  <p class="lead">Os dez testes de homologação propostos no relatório consolidado e os casos deste roteiro que os executam.</p>
+  <table class="t-simples">
+    <thead><tr><th style="width:10%">Teste</th><th>Descrição no relatório</th><th style="width:30%">Casos</th></tr></thead>
+    <tbody><tr><td class="mono">1</td><td>Integridade da estrutura</td><td class="mono">CT-06 · CT-07</td></tr><tr><td class="mono">2</td><td>Substituição integral</td><td class="mono">CT-10</td></tr><tr><td class="mono">3</td><td>Substituição parcial</td><td class="mono">CT-11 · CT-12</td></tr><tr><td class="mono">4</td><td>Origem fiscal divergente</td><td class="mono">CT-18</td></tr><tr><td class="mono">5</td><td>Variação cambial</td><td class="mono">CT-20</td></tr><tr><td class="mono">6</td><td>Custos internacionais</td><td class="mono">CT-21</td></tr><tr><td class="mono">7</td><td>Alteração em lote</td><td class="mono">CT-16</td></tr><tr><td class="mono">8</td><td>Controle de acesso</td><td class="mono">CT-01 · CT-17</td></tr><tr><td class="mono">9</td><td>Rastreabilidade</td><td class="mono">CT-03 · CT-04</td></tr><tr><td class="mono">10</td><td>Conciliação</td><td class="mono">CT-08 · CT-25</td></tr></tbody>
+  </table>
+
+  <h4 style="margin-top:9mm">Anexo D · Pontos já conhecidos</h4>
+  <p style="font-size:8.8pt;color:#4A443F;margin-bottom:3mm">Entram como divergência conhecida, não como defeito novo, salvo o último, que é defeito. Os quatro primeiros estão no plano em slides; os dois últimos foram encontrados ao preparar este roteiro.</p>
+  <div class="lista-k"><div><span class="k-tag divergencia">Divergência · CT-21</span><h3>Valor aduaneiro</h3><p>O sistema soma II, IPI e PIS/COFINS de importação, como pede a ERS (RF-059). A discussão de 01/09 os excluiu.</p></div><div><span class="k-tag parcial">Parcial · CT-18</span><h3>Origem do cadastro</h3><p>A divergência entre cadastro e classificação é sinalizada como aviso. A regra oficial de origem ainda depende do Fiscal.</p></div><div><span class="k-tag parcial">Parcial · CT-20</span><h3>Frete e seguro</h3><p>São tratados em reais. Se chegarem em moeda estrangeira, entram sem conversão.</p></div><div><span class="k-tag parcial">Parcial · CT-25</span><h3>Conciliação</h3><p>Não há rotina automática. O confronto com os casos do Fiscal é feito à mão.</p></div><div><span class="k-tag atencao">Atenção · CT-17</span><h3>Lote pelo Pricing</h3><p>Pela matriz da ERS, o Pricing aplica alteração em lote, inclusive em itens de estrutura. Ajuste 5 do plano.</p></div><div><span class="k-tag atencao">Atenção · CT-23</span><h3>Preço zero aceito</h3><p>Encontrado ao preparar este roteiro: preço 0,00 numa UF é aceito sem aviso e derruba a média, elevando o CI%.</p></div></div>
+</section>
+
+<section class="anexo">
+  <h2>Anexo C · Parecer de aceite</h2>
+  <p class="lead">Preenchido na quinta às 11h. Cada registro do relatório consolidado recebe uma classificação, com base no resultado dos casos. Os registros 20 a 26 são da frente de apuração no Protheus e ficam fora deste aceite.</p>
+  <div class="legenda">
+    <div><b>RH</b>Resolvida e homologada</div><div><b>RT</b>Resolvida, aguardando teste</div><div><b>ED</b>Em desenvolvimento</div>
+    <div><b>PD</b>Pendente de definição</div><div><b>FE</b>Fora do escopo, com justificativa</div><div><b>CD</b>Cancelada por decisão formal</div>
+  </div>
+  <table class="t-parecer">
+    <thead><tr><th style="width:7%">Reg.</th><th>Tema</th><th style="width:12%">Análise prévia</th><th style="width:24%">Casos</th><th style="width:12%">Classificação</th></tr></thead>
+    <tbody><tr><td class="mono">01</td><td>Unidade de simulação</td><td><span class="situ Parcial">Parcial</span></td><td class="mono" style="font-size:8.2pt">CT-05 · CT-08</td><td class="campo"></td></tr><tr><td class="mono">02</td><td>Exclusão de componentes obrigatórios</td><td><span class="situ Atende">Atende</span></td><td class="mono" style="font-size:8.2pt">CT-06</td><td class="campo"></td></tr><tr><td class="mono">03</td><td>Substituição nacional e importado</td><td><span class="situ Atende">Atende</span></td><td class="mono" style="font-size:8.2pt">CT-10 · CT-11 · CT-13</td><td class="campo"></td></tr><tr><td class="mono">04</td><td>Percentual versus quantidade</td><td><span class="situ Atende">Atende</span></td><td class="mono" style="font-size:8.2pt">CT-11 · CT-12</td><td class="campo"></td></tr><tr><td class="mono">05</td><td>Equivalência técnica dos materiais</td><td><span class="situ Parcial">Parcial</span></td><td class="mono" style="font-size:8.2pt">CT-14 · CT-15</td><td class="campo"></td></tr><tr><td class="mono">06</td><td>Materialidade dos insumos</td><td><span class="situ Atende">Atende</span></td><td class="mono" style="font-size:8.2pt">CT-05 · CT-24</td><td class="campo"></td></tr><tr><td class="mono">07</td><td>Controle de permissões</td><td><span class="situ Parcial">Parcial</span></td><td class="mono" style="font-size:8.2pt">CT-01 · CT-07 · CT-17</td><td class="campo"></td></tr><tr><td class="mono">08</td><td>Simulação em lote</td><td><span class="situ Atende">Atende</span></td><td class="mono" style="font-size:8.2pt">CT-16</td><td class="campo"></td></tr><tr><td class="mono">09</td><td>Comparação de cenários</td><td><span class="situ Atende">Atende</span></td><td class="mono" style="font-size:8.2pt">CT-02 a CT-04 · CT-24</td><td class="campo"></td></tr><tr><td class="mono">10</td><td>Origem fiscal versus cadastro</td><td><span class="situ Parcial">Parcial</span></td><td class="mono" style="font-size:8.2pt">CT-18</td><td class="campo"></td></tr><tr><td class="mono">11</td><td>Participação e conteúdo importado</td><td><span class="situ Atende">Atende</span></td><td class="mono" style="font-size:8.2pt">CT-18 · CT-19</td><td class="campo"></td></tr><tr><td class="mono">12</td><td>Componentes do custo de importação</td><td><span class="situ Diverge">Diverge</span></td><td class="mono" style="font-size:8.2pt">CT-08 · CT-21</td><td class="campo"></td></tr><tr><td class="mono">13</td><td>Definição do custo-base</td><td><span class="situ Parcial">Parcial</span></td><td class="mono" style="font-size:8.2pt">CT-23</td><td class="campo"></td></tr><tr><td class="mono">14</td><td>Simulação cambial</td><td><span class="situ Parcial">Parcial</span></td><td class="mono" style="font-size:8.2pt">CT-20</td><td class="campo"></td></tr><tr><td class="mono">15</td><td>Origem dos dados</td><td><span class="situ Parcial">Parcial</span></td><td class="mono" style="font-size:8.2pt">CT-09</td><td class="campo"></td></tr><tr><td class="mono">16</td><td>Segregação de custos no Portal</td><td><span class="situ Parcial">Parcial</span></td><td class="mono" style="font-size:8.2pt">CT-21</td><td class="campo"></td></tr><tr><td class="mono">17</td><td>Moeda e dupla conversão</td><td><span class="situ Parcial">Parcial</span></td><td class="mono" style="font-size:8.2pt">CT-20</td><td class="campo"></td></tr><tr><td class="mono">18</td><td>Cadastros incompletos</td><td><span class="situ Parcial">Parcial</span></td><td class="mono" style="font-size:8.2pt">— (sem caso direto)</td><td class="campo"></td></tr><tr><td class="mono">19</td><td>Dependência da integração</td><td><span class="situ Parcial">Parcial</span></td><td class="mono" style="font-size:8.2pt">CT-09 · CT-22</td><td class="campo"></td></tr></tbody>
+  </table>
+  <h4>Critérios de saída</h4>
+  <table class="t-simples"><tbody>
+    <tr><td style="width:7mm"><span class="cx"></span></td><td>Os 28 casos executados, cada um com evidência.</td></tr>
+    <tr><td><span class="cx"></span></td><td>Nenhum defeito bloqueante aberto.</td></tr>
+    <tr><td><span class="cx"></span></td><td>Defeitos de severidade alta corrigidos ou com decisão registrada.</td></tr>
+    <tr><td><span class="cx"></span></td><td>As divergências conhecidas com decisão de quem responde por elas.</td></tr>
+    <tr><td><span class="cx"></span></td><td>Registros 01 a 19 classificados nesta tabela.</td></tr>
+  </tbody></table>
+  <div class="assin"><div>Data</div><div>Parecer: aceito · aceito com ressalvas · não aceito</div><div>Assinaturas</div></div>
+</section>
+
+</body></html>
