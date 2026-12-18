@@ -9,7 +9,7 @@
  */
 const fs = require('fs');
 const path = require('path');
-const { CASOS, DIAS } = require('./casos');
+const { CASOS, DIAS, ITENS } = require('./casos');
 
 const RAIZ = path.resolve(__dirname, '../..');
 const DESTINO = path.join(RAIZ, 'docs/homologacao');
@@ -31,14 +31,6 @@ const ACESSOS = [
   ['Industrial', 'industrial@cci.local', 'Especialista'],
   ['PCP', 'pcp@cci.local', 'Especialista'],
   ['Negócio', 'negocio@cci.local', 'Aprovador'],
-];
-
-const REFERENCIA = [
-  ['PA-9001', 'Cerveja Pilsen Lata 350ml', '14,9%', '12%', '12,0%'],
-  ['PA-9002', 'Cerveja IPA Lata 473ml', '46,5%', '4%', '39,0%'],
-  ['PA-9003', 'Água Mineral 1,5L', '58,0%', '4%', '41,0%'],
-  ['PA-9004', 'Weiss Ed. Especial 500ml', '82,2%', '4%', '68,0%'],
-  ['PA-9005', 'Pack 12 · Pilsen Lata 350ml', '14,3%', '12%', '14,0%'],
 ];
 
 const CRONOGRAMA = {
@@ -109,6 +101,23 @@ function caixas(id) {
   </div>`;
 }
 
+function tabelaLote() {
+  const linha = '<tr><td></td><td></td><td></td><td></td><td></td></tr>';
+  return `<table class="t-preencher">
+    <thead><tr><th style="width:30%">Produto afetado</th><th style="width:14%">CI% antes</th><th style="width:14%">CI% depois</th><th style="width:16%">Muda de faixa?</th><th>Confere com a aba Cálculo?</th></tr></thead>
+    <tbody>${linha.repeat(5)}</tbody></table>`;
+}
+
+function itensDoCaso(c) {
+  if (!c.itens || !c.itens.length) return '';
+  return `<p class="itens"><b>Itens.</b> ${c.itens.map((i) => `<span class="it">${esc(i)}</span>`).join(' ')} <span class="dica">códigos na tabela 3.1</span></p>`;
+}
+
+function camposDoCaso(c) {
+  if (!c.campos || !c.campos.length) return '';
+  return `<div class="campos">${c.campos.map((k) => `<div><span>${esc(k)}</span><i></i></div>`).join('')}</div>`;
+}
+
 function tabelaConciliacao() {
   const linha = '<tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>';
   return `<table class="t-preencher">
@@ -130,11 +139,12 @@ function caso(c) {
     </dl>
     <p class="obj"><b>Objetivo.</b> ${rico(c.objetivo)}</p>
     <p class="pre"><b>Antes de começar.</b> ${c.pre.map(rico).join(' ')}</p>
+    ${itensDoCaso(c)}${camposDoCaso(c)}
     <table class="passos">
       <thead><tr><th class="n">#</th><th>Ação</th><th>Resultado esperado</th><th class="ok">OK</th></tr></thead>
       <tbody>${c.passos.map((p, i) => `<tr><td class="n">${i + 1}</td><td>${rico(p[0])}</td><td>${rico(p[1])}</td><td class="ok"><span class="cx"></span></td></tr>`).join('')}</tbody>
     </table>
-    ${c.tabela ? tabelaConciliacao() : ''}
+    ${c.tabela === 'conciliacao' ? tabelaConciliacao() : c.tabela === 'lote' ? tabelaLote() : ''}
     ${c.nota ? `<p class="nota ${c.conhecido || ''}">${rico(c.nota)}</p>` : ''}
     ${caixas(c.id)}
   </article>`;
@@ -165,7 +175,7 @@ function reteste() {
       <tbody>
         <tr><td class="n">1</td><td>No Anexo A, separe os defeitos marcados como corrigidos.</td><td>Lista do reteste, em ordem de severidade.</td><td class="ok"><span class="cx"></span></td></tr>
         <tr><td class="n">2</td><td>Para cada um, repita o caso inteiro, não só o passo que falhou.</td><td>O caso passa do início ao fim.</td><td class="ok"><span class="cx"></span></td></tr>
-        <tr><td class="n">3</td><td>Rode de novo CT-08 e CT-16.</td><td>Mesmos números de antes: a correção não mexeu no cálculo-base nem no lote.</td><td class="ok"><span class="cx"></span></td></tr>
+        <tr><td class="n">3</td><td>Rode de novo CT-08 e CT-16.</td><td>Mesmos números anotados na primeira execução: a correção não mexeu no cálculo-base nem no lote.</td><td class="ok"><span class="cx"></span></td></tr>
         <tr><td class="n">4</td><td>Atualize a coluna «Reteste» do Anexo A.</td><td>Cada defeito como fechado ou reaberto.</td><td class="ok"><span class="cx"></span></td></tr>
       </tbody>
     </table>
@@ -281,6 +291,16 @@ tr{break-inside:avoid}
 .ln{display:inline-block;width:18mm;border-bottom:.8px solid #8F877C;height:3.6mm}
 .ln.lg{width:52mm}.ln.sm{width:8mm}
 .t-preencher{margin:3mm 0 0}
+.t-itens td{padding:1.1mm 2mm;font-size:8.6pt}
+.t-itens td.campo{border:.6px solid var(--linha);height:7.6mm}
+.t-itens td.id{color:var(--ouro-d);font-weight:600}
+.t-itens tr.grupo td{font-size:7.6pt;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--suave);background:var(--claro);padding:1.3mm 2mm}
+.itens{padding:0 4mm 2.4mm;font-size:8.8pt}
+.itens .it{display:inline-block;font-family:'PlexMono';font-weight:600;font-size:8.4pt;color:var(--ouro-d);border:1px solid var(--ouro);border-radius:2px;padding:0 1.6mm;margin-right:1mm}
+.itens .dica{color:var(--suave);font-size:8pt;margin-left:1.5mm}
+.campos{display:grid;grid-template-columns:repeat(auto-fill,minmax(36mm,1fr));gap:2mm;padding:0 4mm 3mm}
+.campos div{border:1px solid var(--linha);border-radius:2px;padding:1.2mm 2mm 0;height:11mm;background:#fff}
+.campos span{display:block;font-size:6.8pt;text-transform:uppercase;letter-spacing:.06em;color:var(--suave)}
 .t-preencher th{padding-left:4mm}
 .t-preencher td{height:9mm;border:.6px solid var(--linha)}
 .caso .t-preencher{width:calc(100% - 8mm);margin:3mm 4mm 0}
@@ -320,7 +340,7 @@ function documento() {
     <div><b>10</b><span>testes do relatório consolidado cobertos</span></div>
     <div><b>3½</b><span>dias, de segunda a quinta de manhã</span></div>
   </div>
-  <p class="rod">Os valores esperados valem para a base de referência recém-criada (carga de demonstração). Documento de trabalho da homologação: não define responsáveis.</p>
+  <p class="rod">Os produtos e insumos dos testes são escolhidos pelas áreas e anotados na tabela 3.1 antes do início. Documento de trabalho da homologação: não define responsáveis.</p>
 </section>
 
 <section class="secao">
@@ -380,18 +400,41 @@ function documento() {
 </section>
 
 <section class="secao">
-  <h2>2. A semana e a base de referência</h2>
+  <h2>2. A semana</h2>
   <p class="lead">Segunda a quarta em período integral; quinta só de manhã, véspera de Natal. A única janela de correção é quarta à noite.</p>
   <table class="semana">
     <thead><tr><th style="width:24%">Dia</th><th style="width:14%">Hora</th><th>Bloco</th><th style="width:22%">Casos</th></tr></thead>
     <tbody>${['seg', 'ter', 'qua', 'qui'].map((k) => CRONOGRAMA[k].map((b, i) => `<tr class="${i === 0 ? 'ini' : ''}"><td>${i === 0 ? `<b>${DIAS[k].nome}</b> · ${DIAS[k].data}<br><span style="color:var(--suave);font-size:8.4pt">${esc(DIAS[k].titulo)}</span>` : ''}</td><td class="h">${b[0]}</td><td>${esc(b[1])}</td><td class="c" style="text-align:left">${b[2]}</td></tr>`).join('')).join('')}</tbody>
   </table>
 
-  <h4>2.1 Valores de referência da base</h4>
-  <p style="font-size:8.8pt;color:#4A443F;margin-bottom:2mm">Num cenário novo, sem nenhuma alteração. Câmbio: USD 5,42 · EUR 5,88 · GBP 6,95 · CHF 6,12. Gatilho de reemissão: 5 p.p. Se um cenário novo não mostrar estes números, pare e confira a base antes de seguir.</p>
-  <table class="t-num">
-    <thead><tr><th>Código</th><th>Produto</th><th>CI%</th><th>Alíquota</th><th>FCI vigente</th></tr></thead>
-    <tbody>${REFERENCIA.map((r) => `<tr><td class="mono">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('')}</tbody>
+  <h4>2.1 Regra de faixas</h4>
+  <p style="font-size:8.8pt;color:#4A443F;margin-bottom:2mm">É a regra que os resultados esperados mandam conferir. Fator é o peso com que um intermediário entra na parcela importada do produto que o usa.</p>
+  <table class="t-simples">
+    <thead><tr><th>CI%</th><th>Faixa</th><th>Fator na cascata</th><th>Alíquota interestadual</th></tr></thead>
+    <tbody>
+      <tr><td>Até 40%</td><td>Nacional · Nacional com conteúdo de importação</td><td class="mono">0</td><td>7% ou 12%, conforme o destino</td></tr>
+      <tr><td>Acima de 40% até 70%</td><td>Nacional com CI acima de 40%</td><td class="mono">0,5</td><td>4%</td></tr>
+      <tr><td>Acima de 70%</td><td>Equiparado a importado</td><td class="mono">1</td><td>4%</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="secao">
+  <h2>3. Itens de teste</h2>
+  <h4 style="margin-top:0">3.1 Itens escolhidos pelas áreas</h4>
+  <p class="lead">Preenchida antes de segunda, com itens que já estejam carregados no ambiente de homologação. Os casos citam os itens pelo identificador da primeira coluna. A coluna «Área» indica quem escolhe.</p>
+  <table class="t-itens">
+    <thead><tr><th style="width:6%">ID</th><th style="width:47%">O que escolher</th><th style="width:11%">Área</th><th style="width:13%">Código</th><th>Descrição</th></tr></thead>
+    <tbody>${ITENS.map((it) => it.grupo
+      ? `<tr class="grupo"><td colspan="5">${esc(it.grupo)}</td></tr>`
+      : `<tr><td class="mono id">${it.id}</td><td>${esc(it.o)}</td><td>${esc(it.area)}</td><td class="campo"></td><td class="campo"></td></tr>`).join('')}</tbody>
+  </table>
+
+  <h4>3.2 Ponto de partida</h4>
+  <p style="font-size:8.8pt;color:#4A443F;margin-bottom:2mm">Preenchido no CT-02, no cenário «HML · Base», sem nenhuma alteração. Vários casos comparam o resultado com estes valores.</p>
+  <table class="t-itens">
+    <thead><tr><th style="width:7%">ID</th><th style="width:15%">Código</th><th style="width:13%">CI%</th><th>Faixa</th><th style="width:12%">Alíquota</th><th style="width:14%">FCI vigente</th></tr></thead>
+    <tbody>${['P1', 'P2', 'P3', 'P4', 'P5', 'P6'].map((id) => `<tr><td class="mono id">${id}</td><td class="campo"></td><td class="campo"></td><td class="campo"></td><td class="campo"></td><td class="campo"></td></tr>`).join('')}</tbody>
   </table>
 </section>
 
