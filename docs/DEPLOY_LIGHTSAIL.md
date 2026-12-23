@@ -218,7 +218,7 @@ sudo -u fci npm install --include=dev && sudo -u fci npm test
 
 O seed deve relatar as cinco sincronizações iniciais (`protheus`,
 `portal_custos`, `precos`, `cambio`, `compras`) e a bateria de testes deve
-fechar **98/98**. As migrações usam `IF NOT EXISTS` em todas as criações, então
+fechar **113/113**. As migrações usam `IF NOT EXISTS` em todas as criações, então
 reexecutá-las é seguro e não destrói dados.
 
 
@@ -231,10 +231,47 @@ reexecutá-las é seguro e não destrói dados.
 | Logs em tempo real | `sudo journalctl -u fci-simulador -f` |
 | Reiniciar aplicação | `sudo systemctl restart fci-simulador` |
 | Status app / banco | `systemctl status fci-simulador postgresql` |
-| **Atualizar versão** | `cd /tmp/p009fci && git pull && sudo bash scripts/install-vps.sh` |
+| **Atualizar versão** | ver **H-1** abaixo |
 | Backup do banco | `sudo -u postgres pg_dump fci_simulador > fci_$(date +%F).sql` |
 | Backup completo | Lightsail → instância → **Snapshots** (manual ou automático diário) |
 | Testes de aceite na VPS | `cd /opt/simulador-fci && sudo -u fci npm install --include=dev && sudo -u fci npm test` |
+
+### H-1 · Atualizar para uma versão nova
+
+```bash
+# 1. Snapshot da instância (recomendado): Lightsail → instância → Snapshots → Create snapshot
+
+# 2. Código novo na pasta do clone (o /tmp é limpo a cada reinicialização)
+cd /tmp/p009fci 2>/dev/null && git pull --ff-only \
+  || git clone -b claude/affectionate-hawking-u71hh8 \
+       https://SEU_TOKEN@github.com/melhorartecnologia-arch/P009FCI.git /tmp/p009fci
+cd /tmp/p009fci
+
+# 3. Atualizar: backup do banco + instalador + reinício + conferência de saúde
+sudo bash scripts/atualizar-vps.sh
+```
+
+O script grava o backup em `/var/backups/fci-simulador/` (banco em `pg_dump`
+e cópia do `.env`) e registra a versão anterior e a nova em `historico.log`.
+Termina com `Atualização concluída` e a resposta de `/api/saude`.
+
+**O que a atualização preserva:** cenários, histórico, validações,
+comparações, senhas dos usuários, parâmetros já ajustados e a conexão das
+fontes de dados. **O que ela redefine:** o schema de demonstração
+`erp_demo` (recriado com os dados originais), o mapeamento de campos das
+fontes de demonstração e a área e o perfil dos 10 usuários padrão. Em
+seguida as cinco fontes são sincronizadas de novo.
+
+**Reverter**, se a versão nova der problema:
+
+```bash
+B=/var/backups/fci-simulador; ls -t $B/*.dump | head -3     # escolha o backup
+sudo systemctl stop fci-simulador
+sudo -u postgres pg_restore --clean --if-exists -d fci_simulador $B/fci_simulador_AAAAMMDD-HHMMSS.dump
+cd /tmp/p009fci && git checkout <versão anterior do historico.log> && sudo bash scripts/install-vps.sh
+```
+
+Ou restaure o snapshot do passo 1 (Lightsail → Snapshots → Create new instance).
 
 **Segurança:** o `.env` (em `/opt/simulador-fci/.env`, permissão 600) guarda
 a chave que cifra as credenciais das integrações — não copie nem versione;

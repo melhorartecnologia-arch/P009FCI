@@ -99,7 +99,10 @@ sudo -u fci npm run seed
 # ----------------------------------------------------------------------------
 cp "$APP_DIR/scripts/fci-simulador.service" "/etc/systemd/system/$SERVICO.service"
 systemctl daemon-reload
-systemctl enable --now "$SERVICO"
+systemctl enable "$SERVICO"
+# restart (e não enable --now): numa atualização o processo antigo precisa
+# ser trocado para carregar o código novo; na 1ª instalação equivale a start.
+systemctl restart "$SERVICO"
 sleep 2
 systemctl --no-pager status "$SERVICO" | head -6
 
